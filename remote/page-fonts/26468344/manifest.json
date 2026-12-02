@@ -1,0 +1,42 @@
+{
+ "version": "26468344",
+ "letters": 2559,
+ "source": "github.com/google/fonts",
+ "commit": "c30b221beb0c1da59d563feb91ec8656a1fa972a",
+ "fonts": {
+  "myeongjo": {
+   "id": "gowunbatang",
+   "family": "Gowun Batang",
+   "name": "BN Page 1",
+   "file": "gowunbatang-700.woff2",
+   "weight": 700,
+   "bytes": 173156,
+   "sha256": "20eea4797111eaa2a269969ad46c58d0654944f9c0d2463259595b0cfd8051c1",
+   "license": "ofl",
+   "rfn": "",
+   "copyright": "Copyright 2021 The Gowun Batang Project Authors (https://github.com/yangheeryu/Gowun-Batang)",
+   "from": "ofl/gowunbatang",
+   "original": "GowunBatang-Bold.ttf",
+   "originalBytes": 8178712,
+   "repository": "https://github.com/yangheeryu/Gowun-Batang",
+   "upstreamCommit": "4e73f5a9a004927220354f4b68a4c720da538147"
+  },
+  "round": {
+   "id": "gowundodum",
+   "family": "Gowun Dodum",
+   "name": "BN Page 2",
+   "file": "gowundodum-400.woff2",
+   "weight": 400,
+   "bytes": 157888,
+   "sha256": "dfbecede12fe9b71ba5eebfc7a0b4e9dce0c89cd82012347cf603223bd078a81",
+   "license": "ofl",
+   "rfn": "",
+   "copyright": "Copyright 2021 The Gowun Dodum Project Authors (https://github.com/yangheeryu/Gowun-Dodum)",
+   "from": "ofl/gowundodum",
+   "original": "GowunDodum-Regular.ttf",
+   "originalBytes": 7229088,
+   "repository": "https://github.com/yangheeryu/Gowun-Dodum",
+   "upstreamCommit": "6d9ef10fc745cf3b0a4aba02dad1c740f94d029b"
+  }
+ }
+}
