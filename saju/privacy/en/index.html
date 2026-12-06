@@ -15,7 +15,7 @@
 <main>
 <nav class="lang"><a href="../">한국어</a> · <a href="./" aria-current="page">English</a> · <a href="../ja/">日本語</a> · <a href="../zh-Hant/">繁體中文</a></nav>
 <h1>OMYORA Privacy Policy</h1>
-<p class="meta">App name: OMYORA (오묘라) · Draft 0.3 (2026-12-06) · Effective: app launch date</p>
+<p class="meta">App name: OMYORA (오묘라) · Draft 0.4 (2026-12-06) · Effective: app launch date</p>
 <p class="draft">This is a pre-launch draft and a translation of the Korean original. If the two differ, the Korean original prevails unless the law of your country requires otherwise.</p>
 
 <p>OMYORA (the "app") calculates a Four Pillars of Destiny (saju) chart from your date, time and place of birth and offers interpretations written by AI based on that chart. This policy explains what information the app and the compatibility invitation web page collect, how it is used and when it is deleted.</p>
@@ -24,12 +24,13 @@
 <ul>
 <li>Your account is created automatically per device. We do not ask for a phone number or e-mail address.</li>
 <li>To calculate your chart we collect a name (a nickname is fine), date of birth, time of birth (optional), solar or lunar calendar, gender and city of birth. These are stored encrypted on our servers.</li>
-<li>When AI writes an interpretation, we send the AI provider (Anthropic, USA) only the calculated chart (the stems, branches and their relationships) and the worries or questions you type. We never send your name or your raw date of birth. Our AI relay server does not store that content and keeps only usage figures (token counts and cost).</li>
+<li>When AI writes an interpretation, we send the AI provider (Anthropic, USA) only the calculated chart (the stems, branches and their relationships) and the worries or questions you type. We never send your name or your raw date of birth. Our AI relay server does not store that content and keeps only usage figures (token counts and cost). If you contact support, your message (with names and contact details masked) is also used to classify it and draft a reply.</li>
 <li>Your first free reading and the daily flow are pre-written texts, so nothing is sent to the AI provider for them.</li>
 <li>There are no ads and no advertising or analytics SDKs.</li>
 <li>You must meet the minimum age for your country (section 7).</li>
 <li>You can download your data as a single file (JSON) in the app.</li>
-<li>When you delete your account, your profiles, reports, questions, character chats and invitation records are deleted immediately. Only payment records are kept for 5 years as required by law.</li>
+<li>When you delete your account, your profiles, reports, questions, character chats and invitation records are deleted immediately. Only payment records (5 years) and support requests (3 years after closing) are kept as required by law.</li>
+<li>To improve answer quality, we may keep counseling conversations for research after masking names, contact details and similar parts and replacing your account with a pseudonymous number. Users in Korea take part by default and can turn it off at any time in <strong>Settings → Help improve conversations</strong>; turning it off also deletes what we already kept. Users in other countries take part only if they turn it on. Conversations about a hard time are never included.</li>
 </ul>
 
 <h2>2. Information we collect, why, and for how long</h2>
@@ -39,7 +40,7 @@
 <tr><td>Age confirmation, time you accepted the AI/entertainment notice, push notification consent</td><td>Eligibility check, legal notices</td><td>Until you delete your account</td></tr>
 <tr><td>Work pattern (optional): whether you work shifts</td><td>Suggesting morning and evening notification times; usage statistics by work pattern (aggregated, not identifying anyone)</td><td>Until you change or remove it, or delete your account</td></tr>
 <tr><td>Language, country and time zone (read from your device settings by the app, or chosen by you)</td><td>Language of texts and notifications, crisis helplines and minimum age for your country, notification times and when your day changes</td><td>Until you change them or delete your account</td></tr>
-<tr><td>Google account identifier (an irreversibly transformed value, only if you link a Google account; we do not receive your e-mail address, name or photo)</td><td>Keeping your records when you change devices or reinstall</td><td>Until you unlink it or delete your account</td></tr>
+<tr><td>Google account identifier (an irreversibly transformed value, only if you link a Google account; we do not store your e-mail address, name or photo; the e-mail address Google has verified at sign-in is used only on the spot to check it against the tester list and is then discarded)</td><td>Keeping your records when you change devices or reinstall</td><td>Until you unlink it or delete your account</td></tr>
 <tr><td>Profiles: name (nickname), relationship (self, partner, family, etc.), date and time of birth, solar/lunar/leap month and lunar system (Korean or Chinese), gender, place of birth (a city, or a longitude and time zone you enter), calculation settings</td><td>Calculating charts; providing reports, compatibility and the daily flow</td><td>Until you delete the profile or your account</td></tr>
 <tr><td>Worries you type (up to 600 characters), follow-up questions (up to 500 characters) and AI answers; what you ask for when rewriting a report (up to 200 characters) and earlier versions</td><td>Writing personalised reports and answers, rewrites, re-opening them in your library</td><td>Until you delete the report or your account</td></tr>
 <tr><td>Character chats: your messages and the character's replies, summaries of older conversation, number of messages per day</td><td>Continuing conversations, daily usage limits</td><td>Until you delete the chat or your account (daily message counts: 90 days)</td></tr>
@@ -56,8 +57,17 @@
 <tr><td>Push notification token (a per-device delivery address)</td><td>Sending notifications</td><td>Deleted after 270 days without renewal, and immediately on sign-out or account deletion</td></tr>
 <tr><td>AI output reports: what you reported and why, your note (up to 500 characters), a copy of the AI text at the time of reporting</td><td>Reviewing and improving problematic AI output</td><td>1 year from the report; immediately on account deletion</td></tr>
 <tr><td>Usage records: events such as sign-up, previews, payments, invitation views and responses with timestamps; AI usage</td><td>Improving the service, preventing abuse, managing costs</td><td>Up to 1 year</td></tr>
+<tr><td>Conversation improvement data (pseudonymized): one chat turn (your message and the character's reply) and follow-up questions and answers, with names, phone numbers, e-mail addresses, street addresses, birth dates, account, card and ID-number patterns, links and handles masked; a pseudonymous number; language; character; automatic labels (topic, sentiment, safety, misuse). Never included: conversations with crisis expressions, Mind Rest conversations and "write it down and let go" notes</td><td>Research to improve the service and answers (rating answers, improving counseling rules and wording, preventing misuse)</td><td>2 years; deleted immediately when you turn participation off or delete your account</td></tr>
+<tr><td>Support requests: your messages and our replies (masked, then encrypted), category and summary, app version</td><td>Answering you and fixing the underlying issue</td><td>3 years after the request is closed (Korean e-commerce law: consumer complaint and dispute records)</td></tr>
+<tr><td>Misuse signals: rule name and count, internal reference numbers (no message text), irreversibly transformed IP value</td><td>Preventing fraud and misuse</td><td>1 year</td></tr>
+<tr><td>Tester and app-review access (only people an operator registers): the e-mail address the operator registered (encrypted) and a lookup value, the access code (only an irreversibly transformed value), tier and expiry, the accounts using it and when they were added</td><td>Opening paid features for pre-release testing and app-store review</td><td>90 days after it is revoked or expires</td></tr>
+<tr><td>Restriction records: level (chat, AI, all), reason, period</td><td>Restricting accounts that misuse the service, handling appeals</td><td>Until the restriction ends or you delete your account</td></tr>
+<tr><td>Service operation logs: request path and result (success, failure, time taken), app version, irreversibly transformed IP value, error details (with names and contact details masked)</td><td>Handling outages, security</td><td>Request log 14 days, 5-minute metrics 30 days, error groups 90 days</td></tr>
+<tr><td>In-app screen and action logs: screens opened, features used, time taken (no text you typed)</td><td>Improving the service</td><td>Up to 1 year</td></tr>
 </table>
 <p>Payment methods such as card numbers are handled by Google Play; the app never receives them. Names, birth data, worries, notes, chats, memories, decisions, rewrite requests, report notes and copies, and push tokens are stored encrypted. Personal calibration of predictions is not stored; it is calculated from your daily log when needed. Characters do not remember sensitive topics such as health, religion or politics. If you write anything suggesting self-harm or suicide (in a report, chat or note), the app shows support services for your country instead of a reading, does not store that text, and records only the fact and the date. Notifications and proactive messages pause for that day.</p>
+
+<p>Conversation improvement data is pseudonymized information (Korean Personal Information Protection Act, Article 28-2, scientific research). The key linking pseudonymous numbers to accounts is stored separately; operators must give a reason and re-authenticate to open any text, and this is logged. We do not share this data with other companies or combine it with other information.</p>
 
 <h2>3. Compatibility invitation web page</h2>
 <p>Someone who receives your invitation link can enter a name (nickname) and date and time of birth on the web, without installing the app, to see a compatibility summary. We ask for consent before entry, and the result is shared with the person who sent the invitation. Respondents can ask us to delete their data at any time using the contact in section 8. Only the first letter of the inviter's name is shown.</p>
@@ -65,7 +75,7 @@
 <h2>4. Processors and international transfers</h2>
 <table>
 <tr><th>Recipient</th><th>Country</th><th>Task</th><th>Information sent</th><th>Retention</th></tr>
-<tr><td>Anthropic PBC<br>548 Market St, PMB 90375, San Francisco, CA 94104 / privacy@anthropic.com</td><td>USA</td><td>Generating AI interpretations and character replies</td><td>The calculated chart (stems and branches, five elements, ten gods, luck cycles), worries, questions, chat content and chat summaries. For subscribers also: chat and note sentences used to extract memories, yesterday's log and note for the morning message, your mood scores (1–5) and mission check-offs from the last 7 days for character replies (never the note text), and the decision for the decision checklist. Never your name or raw date of birth</td><td>Per the provider's policy (API use, not used for training)</td></tr>
+<tr><td>Anthropic PBC<br>548 Market St, PMB 90375, San Francisco, CA 94104 / privacy@anthropic.com</td><td>USA</td><td>Generating AI interpretations and character replies; classifying support requests and drafting replies; suggesting labels for improvement data</td><td>The calculated chart (stems and branches, five elements, ten gods, luck cycles), worries, questions, chat content and chat summaries. For subscribers also: chat and note sentences used to extract memories, yesterday's log and note for the morning message, your mood scores (1–5) and mission check-offs from the last 7 days for character replies (never the note text), and the decision for the decision checklist. Never your name or raw date of birth. For operations: support messages (masked; billing, privacy and crisis requests are answered by a person) and masked improvement data when an operator asks for label suggestions. The operations assistant receives totals only, never your text or account.</td><td>Per the provider's policy (API use, not used for training)</td></tr>
 <tr><td>Google LLC</td><td>USA</td><td>In-app payments and subscriptions; Google sign-in (if you link it)</td><td>Purchase token, product. Sign-in happens directly between your device and Google; our server only verifies the token Google issues using Google's public keys</td><td>Per the provider's policy</td></tr>
 <tr><td>Google LLC (Firebase Cloud Messaging)</td><td>USA</td><td>Sending morning, evening and character notifications</td><td>Push token and notification text (never text you wrote)</td><td>Per the provider's policy</td></tr>
 <tr><td>Cloudflare, Inc.<br>101 Townsend St., San Francisco, CA 94107 / contact: see Cloudflare's privacy policy</td><td>USA and other countries</td><td>Running the app server and database (Workers, D1), relaying AI requests</td><td>The information in section 2 (names, birth data, worries and chats are encrypted)</td><td>As in section 2</td></tr>
@@ -77,14 +87,16 @@
 <li>Names, birth data, worries, questions and character chats are encrypted on the server with AES-256-GCM.</li>
 <li>All connections use HTTPS. Purchase tokens and device identifiers are stored only as irreversible hashes.</li>
 <li>Operator access is limited to the minimum number of people and is logged.</li>
+<li>The operator console can be opened only with a passkey. Viewing your text, exporting data or restricting an account requires a written reason and a second passkey check. Records of operators viewing or exporting personal information (who, when, why, which pseudonymous number) are kept for 2 years.</li>
 </ul>
 
 <h2>6. Your rights and deletion</h2>
 <ul>
-<li>In the app you can view and delete profiles, reports, daily notes, what the character remembers and decision records, and turn notifications off in settings. Deleting your account in settings immediately deletes the information in section 2 (except payment records).</li>
+<li>In the app you can view and delete profiles, reports, daily notes, what the character remembers and decision records, and turn notifications off in settings. Deleting your account in settings immediately deletes the information in section 2 (except payment records, support requests, and misuse signals, operation logs and usage records, which are kept for the periods stated in section 2).</li>
 <li>With "Download my data" you get your profiles, reports and follow-ups, character chats, daily log, memories, decisions, points and credits, payment records and AI output reports in a single JSON file. Irreversibly transformed values such as purchase tokens and device identifiers, and operational usage records, are not included.</li>
 <li>You can request access, correction, deletion or restriction in the app or through the contact in section 8; we respond within 10 days.</li>
 <li>Expired information is deleted automatically once a day; copies in disaster-recovery backups disappear within 30 days.</li>
+<li>You can turn participation off at any time in Settings → Help improve conversations, and the improvement data we kept is deleted at once. Some rights (such as access and correction) do not apply to pseudonymized information under Korean law, but OMYORA honors opt-out and account deletion immediately.</li>
 </ul>
 
 <h2>7. Minimum age</h2>
@@ -107,6 +119,7 @@
 <li>Your rights: access, rectification, erasure, restriction, objection, data portability ("Download my data"), withdrawal of consent, and lodging a complaint with the data protection authority where you live.</li>
 <li>International transfers: the Republic of Korea is covered by adequacy decisions of the EU and the UK. Transfers to US providers follow the safeguards in section 4.</li>
 <li>EU and UK representative (Art. 27): we will appoint one and list it here before the app is offered in those regions.</li>
+<li>Conversation improvement is opt-in and based on consent (Art. 6(1)(a)); you can turn it off at any time and the data is deleted at once. Handling support requests is contract performance (Art. 6(1)(b)); misuse signals, restrictions, operation logs and tester and app-review access are legitimate interests (Art. 6(1)(f)).</li>
 </ul>
 <h3>California, USA (CCPA, CPRA)</h3>
 <ul>
@@ -114,11 +127,13 @@
 <li>We do not sell your personal information or share it for cross-context behavioural advertising, including that of users under 16.</li>
 <li>We use sensitive personal information only to provide the service.</li>
 <li>You have the right to know, to delete, to correct, to limit the use of sensitive personal information, and not to be discriminated against for exercising your rights. Make a request in the app or through the contact in section 8; we respond within 45 days after verifying your identity. You may use an authorised agent.</li>
+<li>Conversation improvement data is collected only if you turn it on, and is never sold or used for targeted advertising.</li>
 </ul>
 <h3>Japan (Act on the Protection of Personal Information)</h3>
 <ul>
 <li>We entrust processing to the US providers in section 4. The USA has no comprehensive federal privacy law equivalent to Japan's Act; there are state laws and sector-specific laws. Each provider protects personal information through contracts and its own policies.</li>
 <li>You can request disclosure, correction, suspension of use or deletion of your retained personal data in the app or through the contact in section 8.</li>
+<li>Conversation improvement takes part only if you turn it on, and turning it off deletes the data at once.</li>
 </ul>
 <h3>Taiwan and Hong Kong</h3>
 <ul>
