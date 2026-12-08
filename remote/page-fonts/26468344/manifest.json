@@ -37,6 +37,57 @@
    "originalBytes": 7229088,
    "repository": "https://github.com/yangheeryu/Gowun-Dodum",
    "upstreamCommit": "6d9ef10fc745cf3b0a4aba02dad1c740f94d029b"
+  },
+  "bold": {
+   "id": "blackhansans",
+   "family": "Black Han Sans",
+   "name": "BN Page 3",
+   "file": "blackhansans-400.woff2",
+   "weight": 400,
+   "bytes": 81892,
+   "sha256": "2cf31d647237803d59f5a04665b9b5dee9c0eaa28fda4c6599ca137586b90768",
+   "license": "ofl",
+   "rfn": "",
+   "copyright": "Copyright 2015 The Black Han Sans Project Authors (https://github.com/zesstype/Black-Han-Sans)",
+   "from": "ofl/blackhansans",
+   "original": "BlackHanSans-Regular.ttf",
+   "originalBytes": 998424,
+   "repository": "https://github.com/googlefonts/blackhansans",
+   "upstreamCommit": "41b7d933d1c5d9c570f9f2a71affc5c2f8142818"
+  },
+  "brush": {
+   "id": "eastseadokdo",
+   "family": "East Sea Dokdo",
+   "name": "BN Page 4",
+   "file": "eastseadokdo-400.woff2",
+   "weight": 400,
+   "bytes": 220652,
+   "sha256": "fe9ff31978c98f1dc8940e778979dbfff01877ff857a892f48752eb12158b6b8",
+   "license": "ofl",
+   "rfn": "",
+   "copyright": "Copyright (c) YoonDesign Inc. All Rights Reserved.",
+   "from": "ofl/eastseadokdo",
+   "original": "EastSeaDokdo-Regular.ttf",
+   "originalBytes": 3178684,
+   "repository": "https://github.com/googlefonts/eastseadokdo",
+   "upstreamCommit": "7826832c41f58f84cc819f5c4353ad989db69b49"
+  },
+  "pen": {
+   "id": "gaegu",
+   "family": "Gaegu",
+   "name": "BN Page 5",
+   "file": "gaegu-400.woff2",
+   "weight": 400,
+   "bytes": 79892,
+   "sha256": "fa78dc5a3ba63251a6658e83c2546e29ab3e1bac25e52537e764b63d7df301f9",
+   "license": "ofl",
+   "rfn": "",
+   "copyright": "Copyright 2018 The Gaegu Project Authors",
+   "from": "ofl/gaegu",
+   "original": "Gaegu-Regular.ttf",
+   "originalBytes": 3165816,
+   "repository": "",
+   "upstreamCommit": ""
   }
  }
 }
