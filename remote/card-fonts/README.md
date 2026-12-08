@@ -1,10 +1,10 @@
 # 장터 카드 글꼴 (밤낮 앱이 쓰는 공개 글꼴의 고친 판)
 
-밤낮 앱의 장터는 작품마다 예시 폰 그림(카드)을 그려요. 작품이 공개 글꼴을 쓰면 카드도 그 글꼴로 그리는데, 카드에 나오는 글자 513자(숫자·영문·기호 139자와 한글 374자)만 담은 작은 글꼴을 여기에 둬요. 앱은 장터를 볼 때 이 파일만 받고, 글꼴 전체는 사용자가 그 글꼴을 고르거나 그 글꼴을 쓰는 작품을 입을 때만 받아요.
+밤낮 앱의 장터는 작품마다 예시 폰 그림(카드)을 그려요. 작품이 공개 글꼴을 쓰면 카드도 그 글꼴로 그리는데, 카드에 나오는 글자 515자(숫자·영문·기호 139자와 한글 376자)만 담은 작은 글꼴을 여기에 둬요. 앱은 장터를 볼 때 이 파일만 받고, 글꼴 전체는 사용자가 그 글꼴을 고르거나 그 글꼴을 쓰는 작품을 입을 때만 받아요.
 
-- 폴더: `4cf371a3/` (카드에 나오는 글자 목록이 바뀌면 판 번호가 바뀌어 새 폴더가 생겨요). 앱은 `remote/card-fonts/<판>/<id>-r.ttf`(보통 굵기)와 `-b.ttf`(굵게)를 받고, 앱에 적힌 sha256과 같을 때만 써요.
-- `4cf371a3/manifest.json`: 파일마다 원본 파일, 굵기, 크기, sha256, 출처.
-- `4cf371a3/licenses/<id>.txt`: 그 글꼴의 라이선스 원문(저작권 줄 포함). 글꼴 파일 안의 저작권(name 0)·라이선스(name 13·14) 칸도 그대로 두었어요.
+- 폴더: `f08e69f7/` (지금 판, 2026-12 '잠 빚'·'졸음 조심'의 '빚'·'졸'을 더함)와 `4cf371a3/` (그 전 판, 이미 나간 앱이 받아요. 지우지 않아요). 카드에 나오는 글자 목록이 바뀌면 판 번호가 바뀌어 새 폴더가 생겨요. 앱은 `remote/card-fonts/<판>/<id>-r.ttf`(보통 굵기)와 `-b.ttf`(굵게)를 받고, 앱에 적힌 sha256과 같을 때만 써요.
+- `<판>/manifest.json`: 파일마다 원본 파일, 굵기, 크기, sha256, 출처.
+- `<판>/licenses/<id>.txt`: 그 글꼴의 라이선스 원문(저작권 줄 포함). 글꼴 파일 안의 저작권(name 0)·라이선스(name 13·14) 칸도 그대로 두었어요.
 
 ## 무엇을 바꿨나요 (고친 판)
 
@@ -23,43 +23,43 @@
 
 | 번호·바꾼 이름 | 원본 글꼴 | 라이선스 | 예약 이름(RFN) | 원본(google/fonts 폴더 · 위 저장소와 커밋) | 굵기·크기 | 함께 두는 글 |
 |---|---|---|---|---|---|---|
-| BN Card 01 | Noto Sans KR (`notosanskr`) | SIL OFL 1.1 | Source | `ofl/notosanskr` · [notofonts/noto-cjk](https://github.com/notofonts/noto-cjk) `523d033d6c` | 400 132 KB · 700 132 KB | `licenses/notosanskr.txt` |
-| BN Card 02 | Nanum Gothic (`nanumgothic`) | SIL OFL 1.1 | Nanum, Naver Nanum, NanumGothic, Naver NanumGothic, NanumMyeongjo, Naver NanumMyeongjo, NanumBrush, Naver NanumBrush, NanumPen, Naver NanumPen | `ofl/nanumgothic` · [googlefonts/nanumgothic](https://github.com/googlefonts/nanumgothic) `1893597aed` | 400 121 KB · 700 122 KB | `licenses/nanumgothic.txt` |
+| BN Card 01 | Noto Sans KR (`notosanskr`) | SIL OFL 1.1 | Source | `ofl/notosanskr` · [notofonts/noto-cjk](https://github.com/notofonts/noto-cjk) `523d033d6c` | 400 132 KB · 700 133 KB | `licenses/notosanskr.txt` |
+| BN Card 02 | Nanum Gothic (`nanumgothic`) | SIL OFL 1.1 | Nanum, Naver Nanum, NanumGothic, Naver NanumGothic, NanumMyeongjo, Naver NanumMyeongjo, NanumBrush, Naver NanumBrush, NanumPen, Naver NanumPen | `ofl/nanumgothic` · [googlefonts/nanumgothic](https://github.com/googlefonts/nanumgothic) `1893597aed` | 400 122 KB · 700 123 KB | `licenses/nanumgothic.txt` |
 | BN Card 03 | Gothic A1 (`gothica1`) | SIL OFL 1.1 | 없음 | `ofl/gothica1` · [hanyangfont/Gothic](https://github.com/hanyangfont/Gothic) `599d7e34ff` | 400 98 KB · 700 99 KB | `licenses/gothica1.txt` |
-| BN Card 04 | IBM Plex Sans KR (`ibmplexsanskr`) | SIL OFL 1.1 | Plex | `ofl/ibmplexsanskr` · [googlefonts/plex](https://github.com/googlefonts/plex) `1331d4514d` | 400 117 KB · 700 114 KB | `licenses/ibmplexsanskr.txt` |
-| BN Card 05 | Gowun Dodum (`gowundodum`) | SIL OFL 1.1 | 없음 | `ofl/gowundodum` · [yangheeryu/Gowun-Dodum](https://github.com/yangheeryu/Gowun-Dodum) `6d9ef10fc7` | 400 183 KB | `licenses/gowundodum.txt` |
-| BN Card 06 | Orbit (`orbit`) | SIL OFL 1.1 | 없음 | `ofl/orbit` · [JAMO-TYPEFACE/Orbit](https://github.com/JAMO-TYPEFACE/Orbit) `95122395c6` | 400 56 KB | `licenses/orbit.txt` |
-| BN Card 07 | Sunflower (`sunflower`) | SIL OFL 1.1 | 없음 | `ofl/sunflower` · [googlefonts/sunflower](https://github.com/googlefonts/sunflower) `ee6d06ce48` | 500 53 KB · 700 54 KB | `licenses/sunflower.txt` |
-| BN Card 08 | Noto Serif KR (`notoserifkr`) | SIL OFL 1.1 | 없음 | `ofl/notoserifkr` · [https://www.github.com/notofonts/noto-cjk](https://www.github.com/notofonts/noto-cjk) `985fa52c81` | 400 286 KB · 700 287 KB | `licenses/notoserifkr.txt` |
-| BN Card 09 | Nanum Myeongjo (`nanummyeongjo`) | SIL OFL 1.1 | Nanum, Naver Nanum, NanumGothic, Naver NanumGothic, NanumMyeongjo, Naver NanumMyeongjo, NanumBrush, Naver NanumBrush, NanumPen, Naver NanumPen | `ofl/nanummyeongjo` · [googlefonts/googlefontdirectory-hg](https://github.com/googlefonts/googlefontdirectory-hg) `52f780bc9d` | 400 163 KB · 700 168 KB | `licenses/nanummyeongjo.txt` |
-| BN Card 10 | Gowun Batang (`gowunbatang`) | SIL OFL 1.1 | 없음 | `ofl/gowunbatang` · [yangheeryu/Gowun-Batang](https://github.com/yangheeryu/Gowun-Batang) `4e73f5a9a0` | 400 212 KB · 700 211 KB | `licenses/gowunbatang.txt` |
-| BN Card 11 | Song Myung (`songmyung`) | SIL OFL 1.1 | 없음 | `ofl/songmyung` · [googlefonts/songmyung](https://github.com/googlefonts/songmyung) `34d21808dd` | 400 169 KB | `licenses/songmyung.txt` |
-| BN Card 12 | Hahmlet (`hahmlet`) | SIL OFL 1.1 | 없음 | `ofl/hahmlet` · [hyper-type/hahmlet/](https://github.com/hyper-type/hahmlet/) `1065411449` | 400 203 KB · 700 204 KB | `licenses/hahmlet.txt` |
-| BN Card 13 | Diphylleia (`diphylleia`) | SIL OFL 1.1 | 없음 | `ofl/diphylleia` · [JAMO-TYPEFACE/Diphylleia](https://github.com/JAMO-TYPEFACE/Diphylleia) `6a20531aa2` | 400 177 KB | `licenses/diphylleia.txt` |
-| BN Card 14 | Jua (`jua`) | SIL OFL 1.1 | 없음 | `ofl/jua` · [googlefonts/jua](https://github.com/googlefonts/jua) `9dce1f1706` | 400 207 KB | `licenses/jua.txt` |
-| BN Card 15 | Dongle (`dongle`) | SIL OFL 1.1 | 없음 | `ofl/dongle` · [yangheeryu/Dongle](https://github.com/yangheeryu/Dongle) `f7127c4d24` | 400 119 KB · 700 121 KB | `licenses/dongle.txt` |
+| BN Card 04 | IBM Plex Sans KR (`ibmplexsanskr`) | SIL OFL 1.1 | Plex | `ofl/ibmplexsanskr` · [googlefonts/plex](https://github.com/googlefonts/plex) `1331d4514d` | 400 118 KB · 700 114 KB | `licenses/ibmplexsanskr.txt` |
+| BN Card 05 | Gowun Dodum (`gowundodum`) | SIL OFL 1.1 | 없음 | `ofl/gowundodum` · [yangheeryu/Gowun-Dodum](https://github.com/yangheeryu/Gowun-Dodum) `6d9ef10fc7` | 400 184 KB | `licenses/gowundodum.txt` |
+| BN Card 06 | Orbit (`orbit`) | SIL OFL 1.1 | 없음 | `ofl/orbit` · [JAMO-TYPEFACE/Orbit](https://github.com/JAMO-TYPEFACE/Orbit) `95122395c6` | 400 57 KB | `licenses/orbit.txt` |
+| BN Card 07 | Sunflower (`sunflower`) | SIL OFL 1.1 | 없음 | `ofl/sunflower` · [googlefonts/sunflower](https://github.com/googlefonts/sunflower) `ee6d06ce48` | 500 54 KB · 700 54 KB | `licenses/sunflower.txt` |
+| BN Card 08 | Noto Serif KR (`notoserifkr`) | SIL OFL 1.1 | 없음 | `ofl/notoserifkr` · [https://www.github.com/notofonts/noto-cjk](https://www.github.com/notofonts/noto-cjk) `985fa52c81` | 400 287 KB · 700 288 KB | `licenses/notoserifkr.txt` |
+| BN Card 09 | Nanum Myeongjo (`nanummyeongjo`) | SIL OFL 1.1 | Nanum, Naver Nanum, NanumGothic, Naver NanumGothic, NanumMyeongjo, Naver NanumMyeongjo, NanumBrush, Naver NanumBrush, NanumPen, Naver NanumPen | `ofl/nanummyeongjo` · [googlefonts/googlefontdirectory-hg](https://github.com/googlefonts/googlefontdirectory-hg) `52f780bc9d` | 400 163 KB · 700 169 KB | `licenses/nanummyeongjo.txt` |
+| BN Card 10 | Gowun Batang (`gowunbatang`) | SIL OFL 1.1 | 없음 | `ofl/gowunbatang` · [yangheeryu/Gowun-Batang](https://github.com/yangheeryu/Gowun-Batang) `4e73f5a9a0` | 400 213 KB · 700 212 KB | `licenses/gowunbatang.txt` |
+| BN Card 11 | Song Myung (`songmyung`) | SIL OFL 1.1 | 없음 | `ofl/songmyung` · [googlefonts/songmyung](https://github.com/googlefonts/songmyung) `34d21808dd` | 400 170 KB | `licenses/songmyung.txt` |
+| BN Card 12 | Hahmlet (`hahmlet`) | SIL OFL 1.1 | 없음 | `ofl/hahmlet` · [hyper-type/hahmlet/](https://github.com/hyper-type/hahmlet/) `1065411449` | 400 204 KB · 700 205 KB | `licenses/hahmlet.txt` |
+| BN Card 13 | Diphylleia (`diphylleia`) | SIL OFL 1.1 | 없음 | `ofl/diphylleia` · [JAMO-TYPEFACE/Diphylleia](https://github.com/JAMO-TYPEFACE/Diphylleia) `6a20531aa2` | 400 178 KB | `licenses/diphylleia.txt` |
+| BN Card 14 | Jua (`jua`) | SIL OFL 1.1 | 없음 | `ofl/jua` · [googlefonts/jua](https://github.com/googlefonts/jua) `9dce1f1706` | 400 209 KB | `licenses/jua.txt` |
+| BN Card 15 | Dongle (`dongle`) | SIL OFL 1.1 | 없음 | `ofl/dongle` · [yangheeryu/Dongle](https://github.com/yangheeryu/Dongle) `f7127c4d24` | 400 120 KB · 700 122 KB | `licenses/dongle.txt` |
 | BN Card 16 | Cute Font (`cutefont`) | SIL OFL 1.1 | 없음 | `ofl/cutefont` · [googlefonts/cutefont](https://github.com/googlefonts/cutefont) `759c5c5d25` | 400 90 KB | `licenses/cutefont.txt` |
-| BN Card 17 | Stylish (`stylish`) | SIL OFL 1.1 | 없음 | `ofl/stylish` · [googlefonts/stylish](https://github.com/googlefonts/stylish) `e0b178c4cb` | 400 155 KB | `licenses/stylish.txt` |
-| BN Card 18 | Gamja Flower (`gamjaflower`) | SIL OFL 1.1 | 없음 | `ofl/gamjaflower` · [googlefonts/gamjaflower](https://github.com/googlefonts/gamjaflower) `c98981a4f4` | 400 174 KB | `licenses/gamjaflower.txt` |
+| BN Card 17 | Stylish (`stylish`) | SIL OFL 1.1 | 없음 | `ofl/stylish` · [googlefonts/stylish](https://github.com/googlefonts/stylish) `e0b178c4cb` | 400 156 KB | `licenses/stylish.txt` |
+| BN Card 18 | Gamja Flower (`gamjaflower`) | SIL OFL 1.1 | 없음 | `ofl/gamjaflower` · [googlefonts/gamjaflower](https://github.com/googlefonts/gamjaflower) `c98981a4f4` | 400 175 KB | `licenses/gamjaflower.txt` |
 | BN Card 19 | Hi Melody (`himelody`) | SIL OFL 1.1 | 없음 | `ofl/himelody` · [googlefonts/himelody](https://github.com/googlefonts/himelody) `a322a95b16` | 400 172 KB | `licenses/himelody.txt` |
 | BN Card 20 | Poor Story (`poorstory`) | SIL OFL 1.1 | 없음 | `ofl/poorstory` · [googlefonts/poorstory](https://github.com/googlefonts/poorstory) `b2d4c0cc67` | 400 66 KB | `licenses/poorstory.txt` |
-| BN Card 21 | Single Day (`singleday`) | SIL OFL 1.1 | 없음 | `ofl/singleday` · (METADATA에 없음) | 400 91 KB | `licenses/singleday.txt` |
-| BN Card 22 | Nanum Pen Script (`nanumpen`) | SIL OFL 1.1 | Nanum, Naver Nanum, NanumGothic, Naver NanumGothic, NanumMyeongjo, Naver NanumMyeongjo, NanumBrush, Naver NanumBrush, NanumPen, Naver NanumPen | `ofl/nanumpenscript` · [googlefonts/nanumpenscript](https://github.com/googlefonts/nanumpenscript) `404860478f` | 400 181 KB | `licenses/nanumpen.txt` |
-| BN Card 23 | Nanum Brush Script (`nanumbrush`) | SIL OFL 1.1 | Nanum, Naver Nanum, NanumGothic, Naver NanumGothic, NanumMyeongjo, Naver NanumMyeongjo, NanumBrush, Naver NanumBrush, NanumPen, Naver NanumPen | `ofl/nanumbrushscript` · [googlefonts/nanumbrushscript](https://github.com/googlefonts/nanumbrushscript) `5b703ee26d` | 400 226 KB | `licenses/nanumbrush.txt` |
-| BN Card 24 | Gaegu (`gaegu`) | SIL OFL 1.1 | 없음 | `ofl/gaegu` · (METADATA에 없음) | 400 240 KB · 700 246 KB | `licenses/gaegu.txt` |
-| BN Card 25 | Yeon Sung (`yeonsung`) | SIL OFL 1.1 | 없음 | `ofl/yeonsung` · [googlefonts/yeonsung](https://github.com/googlefonts/yeonsung) `8979fd9bff` | 400 220 KB | `licenses/yeonsung.txt` |
-| BN Card 26 | Dokdo (`dokdo`) | SIL OFL 1.1 | 없음 | `ofl/dokdo` · [googlefonts/dokdo](https://github.com/googlefonts/dokdo) `47a91e8d46` | 400 215 KB | `licenses/dokdo.txt` |
-| BN Card 27 | East Sea Dokdo (`eastseadokdo`) | SIL OFL 1.1 | 없음 | `ofl/eastseadokdo` · [googlefonts/eastseadokdo](https://github.com/googlefonts/eastseadokdo) `7826832c41` | 400 483 KB | `licenses/eastseadokdo.txt` |
-| BN Card 28 | Kirang Haerang (`kiranghaerang`) | SIL OFL 1.1 | 없음 | `ofl/kiranghaerang` · [woowabros/KirangHaerang](https://github.com/woowabros/KirangHaerang) `544ae6224f` | 400 462 KB | `licenses/kiranghaerang.txt` |
-| BN Card 29 | Black And White Picture (`bwpicture`) | SIL OFL 1.1 | 없음 | `ofl/blackandwhitepicture` · [googlefonts/blackandwhitepicture](https://github.com/googlefonts/blackandwhitepicture) `75469c6eb2` | 400 342 KB | `licenses/bwpicture.txt` |
+| BN Card 21 | Single Day (`singleday`) | SIL OFL 1.1 | 없음 | `ofl/singleday` · (METADATA에 없음) | 400 92 KB | `licenses/singleday.txt` |
+| BN Card 22 | Nanum Pen Script (`nanumpen`) | SIL OFL 1.1 | Nanum, Naver Nanum, NanumGothic, Naver NanumGothic, NanumMyeongjo, Naver NanumMyeongjo, NanumBrush, Naver NanumBrush, NanumPen, Naver NanumPen | `ofl/nanumpenscript` · [googlefonts/nanumpenscript](https://github.com/googlefonts/nanumpenscript) `404860478f` | 400 182 KB | `licenses/nanumpen.txt` |
+| BN Card 23 | Nanum Brush Script (`nanumbrush`) | SIL OFL 1.1 | Nanum, Naver Nanum, NanumGothic, Naver NanumGothic, NanumMyeongjo, Naver NanumMyeongjo, NanumBrush, Naver NanumBrush, NanumPen, Naver NanumPen | `ofl/nanumbrushscript` · [googlefonts/nanumbrushscript](https://github.com/googlefonts/nanumbrushscript) `5b703ee26d` | 400 227 KB | `licenses/nanumbrush.txt` |
+| BN Card 24 | Gaegu (`gaegu`) | SIL OFL 1.1 | 없음 | `ofl/gaegu` · (METADATA에 없음) | 400 241 KB · 700 247 KB | `licenses/gaegu.txt` |
+| BN Card 25 | Yeon Sung (`yeonsung`) | SIL OFL 1.1 | 없음 | `ofl/yeonsung` · [googlefonts/yeonsung](https://github.com/googlefonts/yeonsung) `8979fd9bff` | 400 221 KB | `licenses/yeonsung.txt` |
+| BN Card 26 | Dokdo (`dokdo`) | SIL OFL 1.1 | 없음 | `ofl/dokdo` · [googlefonts/dokdo](https://github.com/googlefonts/dokdo) `47a91e8d46` | 400 217 KB | `licenses/dokdo.txt` |
+| BN Card 27 | East Sea Dokdo (`eastseadokdo`) | SIL OFL 1.1 | 없음 | `ofl/eastseadokdo` · [googlefonts/eastseadokdo](https://github.com/googlefonts/eastseadokdo) `7826832c41` | 400 485 KB | `licenses/eastseadokdo.txt` |
+| BN Card 28 | Kirang Haerang (`kiranghaerang`) | SIL OFL 1.1 | 없음 | `ofl/kiranghaerang` · [woowabros/KirangHaerang](https://github.com/woowabros/KirangHaerang) `544ae6224f` | 400 464 KB | `licenses/kiranghaerang.txt` |
+| BN Card 29 | Black And White Picture (`bwpicture`) | SIL OFL 1.1 | 없음 | `ofl/blackandwhitepicture` · [googlefonts/blackandwhitepicture](https://github.com/googlefonts/blackandwhitepicture) `75469c6eb2` | 400 343 KB | `licenses/bwpicture.txt` |
 | BN Card 30 | Black Han Sans (`blackhansans`) | SIL OFL 1.1 | 없음 | `ofl/blackhansans` · [googlefonts/blackhansans](https://github.com/googlefonts/blackhansans) `41b7d933d1` | 400 53 KB | `licenses/blackhansans.txt` |
 | BN Card 31 | Do Hyeon (`dohyeon`) | SIL OFL 1.1 | 없음 | `ofl/dohyeon` · [googlefonts/dohyeon](https://github.com/googlefonts/dohyeon) `8607d13340` | 400 61 KB | `licenses/dohyeon.txt` |
 | BN Card 32 | Gugi (`gugi`) | SIL OFL 1.1 | 없음 | `ofl/gugi` · [googlefonts/gugi](https://github.com/googlefonts/gugi) `cb3b662a31` | 400 84 KB | `licenses/gugi.txt` |
-| BN Card 33 | Bagel Fat One (`bagelfatone`) | SIL OFL 1.1 | 없음 | `ofl/bagelfatone` · [JAMO-TYPEFACE/BagelFat](https://github.com/JAMO-TYPEFACE/BagelFat) `d8dd4e8b5d` | 400 123 KB | `licenses/bagelfatone.txt` |
+| BN Card 33 | Bagel Fat One (`bagelfatone`) | SIL OFL 1.1 | 없음 | `ofl/bagelfatone` · [JAMO-TYPEFACE/BagelFat](https://github.com/JAMO-TYPEFACE/BagelFat) `d8dd4e8b5d` | 400 124 KB | `licenses/bagelfatone.txt` |
 | BN Card 34 | Gasoek One (`gasoekone`) | SIL OFL 1.1 | 없음 | `ofl/gasoekone` · [JAMO-TYPEFACE/Gasoek](https://github.com/JAMO-TYPEFACE/Gasoek) `f6b875c95a` | 400 73 KB | `licenses/gasoekone.txt` |
-| BN Card 35 | Moirai One (`moiraione`) | SIL OFL 1.1 | 없음 | `ofl/moiraione` · [JAMO-TYPEFACE/Moirai](https://github.com/JAMO-TYPEFACE/Moirai) `2da4839590` | 400 178 KB | `licenses/moiraione.txt` |
+| BN Card 35 | Moirai One (`moiraione`) | SIL OFL 1.1 | 없음 | `ofl/moiraione` · [JAMO-TYPEFACE/Moirai](https://github.com/JAMO-TYPEFACE/Moirai) `2da4839590` | 400 179 KB | `licenses/moiraione.txt` |
 | BN Card 36 | Grandiflora One (`grandifloraone`) | SIL OFL 1.1 | 없음 | `ofl/grandifloraone` · [JAMO-TYPEFACE/Grandiflora](https://github.com/JAMO-TYPEFACE/Grandiflora) `5e5d39d3d4` | 400 153 KB | `licenses/grandifloraone.txt` |
-| BN Card 37 | Nanum Gothic Coding (`nanumgothiccoding`) | SIL OFL 1.1 | Nanum, Naver Nanum, NanumGothic, Naver NanumGothic, NanumMyeongjo, Naver NanumMyeongjo, NanumBrush, Naver NanumBrush, NanumPen, Naver NanumPen | `ofl/nanumgothiccoding` · [naver/nanumfont](https://github.com/naver/nanumfont) `770142018d` | 400 109 KB · 700 110 KB | `licenses/nanumgothiccoding.txt` |
+| BN Card 37 | Nanum Gothic Coding (`nanumgothiccoding`) | SIL OFL 1.1 | Nanum, Naver Nanum, NanumGothic, Naver NanumGothic, NanumMyeongjo, Naver NanumMyeongjo, NanumBrush, Naver NanumBrush, NanumPen, Naver NanumPen | `ofl/nanumgothiccoding` · [naver/nanumfont](https://github.com/naver/nanumfont) `770142018d` | 400 110 KB · 700 111 KB | `licenses/nanumgothiccoding.txt` |
 | BN Card 38 | Bebas Neue (`bebasneue`) | SIL OFL 1.1 | 없음 | `ofl/bebasneue` · [dharmatype/Bebas-Neue](https://github.com/dharmatype/Bebas-Neue) `686d14af64` | 400 17 KB | `licenses/bebasneue.txt` |
 | BN Card 39 | Oswald (`oswald`) | SIL OFL 1.1 | 없음 | `ofl/oswald` · [googlefonts/OswaldFont](https://github.com/googlefonts/OswaldFont) `89795261ac` | 400 18 KB · 700 18 KB | `licenses/oswald.txt` |
 | BN Card 40 | Anton (`anton`) | SIL OFL 1.1 | 없음 | `ofl/anton` · [googlefonts/AntonFont](https://github.com/googlefonts/AntonFont) `beb92fcad8` | 400 22 KB | `licenses/anton.txt` |
@@ -96,5 +96,5 @@
 
 ## 크기
 
-- 모두 70개 글꼴, 파일 100개, 9.4 MB(원본 229 MB에서). 한글 글꼴 하나는 보통 굵기 50~480 KB, 영문 글꼴은 10~60 KB예요.
+- 모두 70개 글꼴, 파일 100개, 9.5 MB(원본 229 MB에서). 한글 글꼴 하나는 보통 굵기 50~480 KB, 영문 글꼴은 10~60 KB예요.
 - 휴대폰은 글꼴마다 한 번 받아 장터 캐시에 두고 모든 카드가 같이 써요. 1.39 장터 작품 181개 가운데 151개가 공개 글꼴을 쓰고, 한 작품이 쓰는 글꼴은 보통 합쳐 0.3 MB(가장 많으면 1.2 MB), 테마 첫 화면(작품 12개)을 다 보면 글꼴 22개 3.7 MB쯤이에요. 안드로이드 '데이터 절약'을 켠 채 모바일 데이터면 받지 않고 휴대폰 글꼴로 그려요.
