@@ -1,8 +1,12 @@
 User-agent: *
 Allow: /
-Disallow: /r/
+# 레시피 링크 쪽(/r/)은 막지 않아요: 막으면 검색 로봇이 그 쪽의 noindex를 못 읽어 제목 없는 주소가 남을 수 있어요.
 # 앱이 읽는 회사별 교대 자료는 검색에 내보내지 않아요(앱은 robots와 상관없이 읽어요).
 Disallow: /remote/v1/cycles.json
 # 장터 카드 글꼴은 앱만 받아요.
 Disallow: /remote/card-fonts/
 Sitemap: https://bamnat.app/sitemap.xml
+# 업체 홈페이지(플랫폼 서버)와 찾기 칸. 깃발 pf.pages 전에는 404라 검색엔진이 나중에 다시 와요.
+Sitemap: https://bamnat.app/pro/sitemap.xml
+Sitemap: https://bamnat.app/find/sitemap.xml
+# 다음 웹마스터도구 소유 확인 줄(#DaumWebMasterTool:…)은 사용자가 받은 핀코드로 이 아래에 넣어요(docs/platform/검색-등록.md).
