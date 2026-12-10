@@ -607,12 +607,15 @@ table.lines.hol { --sun: #C92A2A; }
 table.lines.hol tr.sun th { color: var(--sun); }
 table.lines.hol tr.sat th { color: var(--accent-ink); }
 table.lines.hol tr.past th, table.lines.hol tr.past td { color: var(--text-2); font-weight: 400; }
-ul.runs { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-ul.runs li { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: var(--radius-s); background: var(--accent-soft); }
+/* 판 Sky204 새 판: 사흘 이상 연휴는 흰 카드 한 장 안의 줄(60 이상, 줄 사이 선). 날 범위 700 15/22 먹색 · 이름 13/19,
+   오른쪽 'n일'은 알약 없이 700 15/22 주색 글. 글은 그대로예요. */
+ul.runs { list-style: none; margin: 12px 0; padding: 4px 20px; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow-1); }
+ul.runs li { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 0; box-sizing: border-box; box-shadow: inset 0 -1px 0 var(--line); }
+ul.runs li:last-child { box-shadow: none; }
 ul.runs .r { flex: 1; min-width: 0; }
-ul.runs b { display: block; font-size: 15px; line-height: 22px; font-weight: 700; color: var(--accent-ink); }
-ul.runs .r span { display: block; font-size: 13px; line-height: 19px; color: var(--text); }
-ul.runs strong { flex: none; height: 26px; padding: 0 10px; border-radius: 13px; background: var(--surface); color: var(--accent-ink); font-size: 13px; line-height: 26px; font-weight: 700; }
+ul.runs b { display: block; font-size: 15px; line-height: 22px; font-weight: 700; color: var(--text); }
+ul.runs .r span { display: block; font-size: 13px; line-height: 19px; color: var(--text-2); }
+ul.runs strong { flex: none; font-size: 15px; line-height: 22px; font-weight: 700; color: var(--accent-ink); }
 .note.sec { margin: -4px 8px 12px; line-height: 22px; }
 /* [DQ-SW-7 답 3] 넣는 칸은 카드 안쪽 560 아래 한 줄에 하나씩(순서 → 첫날, 사이 12, shift/ 쪽과 같게), 560부터 나란히(순서 2 : 첫날 1). */
 .hol-split .two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
