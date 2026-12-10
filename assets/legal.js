@@ -1,6 +1,6 @@
 /* 2.3 법 문서 틀의 작은 스크립트: 머리(상표 · 지금 읽는 항 · 목차 · 읽은 만큼), 목차 시트(넓은 화면은 왼쪽 목차), 맨 위로,
-   휴대폰에서 표의 줄마다 한 장. 글은 하나도 바꾸지 않아요: 있는 마디에 이름표(class · data-label · id)를 달고 '한눈에 보기'를 카드로
-   묶기만 해요. 스크립트가 꺼져 있어도 글은 다 보여요. 바깥 요청 · 쿠키 · 저장은 없어요. */
+   휴대폰에서 표의 줄마다 한 장. 글은 하나도 바꾸지 않아요: 있는 마디에 이름표(class · data-label · id)만 달고 마디는 옮기지 않아요.
+   스크립트가 꺼져 있어도 글은 다 보여요. 바깥 요청 · 쿠키 · 저장은 없어요. */
 (function () {
   'use strict';
   var main = document.querySelector('main');
@@ -40,14 +40,11 @@
     }
   });
 
-  // 5 한눈에 보기: 그 h2와 다음 h2 앞까지를 카드 하나로 묶어요(마디는 옮기기만).
+  // 5 한눈에 보기: 그 h2와 다음 h2 앞까지에 이름표만 달아 카드 한 장처럼(마디는 옮기지 않아요: 옮기면 다시 그려 첫 그림이 늦어져요).
   heads.forEach(function (h) {
     if (text(h) !== '한눈에 보기' || h.parentNode !== main) return;
-    var box = document.createElement('section');
-    box.className = 'lg-glance';
-    h.parentNode.insertBefore(box, h);
-    var el = h;
-    while (el && !(el !== h && el.tagName === 'H2')) { var next = el.nextSibling; box.appendChild(el); el = next; }
+    h.classList.add('lg-glance-h');
+    for (var el = h.nextElementSibling; el && el.tagName !== 'H2'; el = el.nextElementSibling) el.classList.add('lg-glance-b');
   });
 
   // 7 표: 첫 줄이 칸 이름(th)이면 줄마다 칸 이름을 달아 휴대폰에서 한 장씩(폭 699 아래).
