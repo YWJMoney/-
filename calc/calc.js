@@ -688,7 +688,7 @@
     var id = input.id + '-say', el = document.getElementById(id);
     if (!el) {
       el = document.createElement('span'); el.id = id; el.className = 'say'; el.setAttribute('aria-live', 'polite');
-      input.insertAdjacentElement('afterend', el);
+      (input.closest('.well') || input).insertAdjacentElement('afterend', el);
       var d = input.getAttribute('aria-describedby');
       input.setAttribute('aria-describedby', (d ? d + ' ' : '') + id);
     }
@@ -892,18 +892,20 @@
         wrapMoney(el);
       }).observe(el, { childList: true, characterData: true, subtree: true });
     });
-    // 휴대폰 아래 받기 띠: 머리 그림을 지나 내려가면 나오고, 아래 앱 카드·앱에서 이어지는 것·바닥이 보이거나 입력 중(자판이 열림)이면 숨어요.
-    // 첫 화면은 assets/home.js가 따로 다뤄요. 인쇄할 때는 늘 숨어요(calc.css).
+    // 휴대폰 아래 받기 띠(판 Sky200): 본문 앱 받기 단추(data-app)가 화면 위로 지나간 뒤에만 나오고, 그 단추가 보이거나
+    // 아직 닿기 전이면 숨어요. 입력 중(자판이 열림)에도 숨고, 닫으면 그 방문(같은 탭) 동안 다시 나오지 않아요. 첫 화면은 assets/home.js가 따로 다뤄요.
     var dock = document.getElementById('dock');
     if (dock && !document.body.classList.contains('home') && 'IntersectionObserver' in window) {
-      var vis = { hero: true, cta: false, next: false, foot: false }, typing = false;
+      var app = document.querySelector('[data-app]'), passed = false, typing = false, KEY = 'bamnat.dock.x';
+      var shut = false; try { shut = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
       var upd = function () {
-        var on = !vis.hero && !vis.cta && !vis.next && !vis.foot && !typing;
+        var on = passed && !typing && !shut;
         dock.classList.toggle('on', on); dock.setAttribute('aria-hidden', on ? 'false' : 'true');
-        dock.querySelector('a').tabIndex = on ? 0 : -1;
+        dock.querySelectorAll('a, button').forEach(function (el) { el.tabIndex = on ? 0 : -1; });
       };
-      var watch = function (el, key) { if (el) new IntersectionObserver(function (e) { vis[key] = e[0].isIntersecting; upd(); }).observe(el); };
-      watch(document.querySelector('.page-hero'), 'hero'); watch(document.querySelector('.cta'), 'cta'); watch(document.querySelector('.app-next'), 'next'); watch(document.querySelector('.site-footer'), 'foot');
+      if (app) new IntersectionObserver(function (e) { passed = !e[0].isIntersecting && e[0].boundingClientRect.bottom <= 0; upd(); }).observe(app);
+      var x = dock.querySelector('[data-close]');
+      if (x) x.addEventListener('click', function () { shut = true; try { sessionStorage.setItem(KEY, '1'); } catch (e) {} upd(); });
       document.addEventListener('focusin', function (e) { if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) { typing = true; upd(); } });
       document.addEventListener('focusout', function () { typing = false; setTimeout(upd, 150); });
     }
