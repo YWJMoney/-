@@ -9,47 +9,71 @@
   src: local('Noto Sans CJK KR'), local('NotoSansCJKkr-Regular'), local('Noto Sans KR'), local('NotoSansKR-Regular'), local('Source Han Sans K'), local('SourceHanSansK-Regular'), local('Source Han Sans KR');
   size-adjust: 93.7%;
 }
+/* 2.3 새 옷 '하늘'(본 S): 값만 플랫폼-새-옷.md 3절 표로 바꿨어요(이름은 그대로). --ink · --ivory · --gold는 결과 카드(2단계 --hero)까지만 남아요. */
 :root {
-  --ink: #15192b; --ink-2: #1d2340; --ink-3: #262d52;
+  --ink: #14162B; --ink-2: #1d2340; --ink-3: #262d52;
   --ivory: #f2ece1; --ivory-2: #f7f3ea; --gold: #c2a36b; --gold-2: #e2c48a;
-  --bg: #f6f3ec; --surface: #ffffff; --surface-2: #f2eee5; --surface-3: #ebe5d8;
-  --text: #15192b; --text-2: #5d6175; --text-3: #676b82;
-  --line: rgba(21, 25, 43, 0.1); --line-2: rgba(21, 25, 43, 0.16);
-  --accent: #3f4fd8; --accent-soft: #e9ebfd; --on-accent: #ffffff;
+  --bg: #F4F1EA; --surface: #FFFFFF; --surface-2: #F4F1EA; --surface-3: #ECE8DF;
+  --text: #14162B; --text-2: #4B4F66; --text-3: #676B82;
+  --line: #ECE8DF; --line-2: rgba(20, 22, 43, 0.16);
+  --accent: #2F3BD0; --accent-soft: #E6E8FF; --accent-ink: #1C2690; --on-accent: #FFFFFF;
   --day: #3a6ff0; --eve: #ee9417; --night: #6a4ce0; --off: #9aa0ad; --duty: #e05252;
-  --good: #1f8a5b; --caution: #9a5200;
+  /* 좋음 · 조심은 앱 · 플랫폼과 같은 값(디자인 답 12-10, 옛 #1f8a5b는 흰 카드 위 대비 4.33) */
+  --good: #12703F; --caution: #8F5A00;
   /* 근무 칩: 바탕과 글자 대비 4.5 이상(오후·비번은 어두운 글자). 앱 칩과 같은 색 줄기. */
   --chip-D: #2f63e0; --chip-D-on: #ffffff; --chip-E: #ee9417; --chip-E-on: #15192b; --chip-N: #6a4ce0; --chip-N-on: #ffffff;
   --chip-X: #c93838; --chip-X-on: #ffffff; --chip-B: #9aa0ad; --chip-B-on: #15192b;
-  --radius: 18px; --radius-s: 12px;
-  --shadow-1: 0 1px 2px rgba(21, 25, 43, 0.05), 0 2px 8px rgba(21, 25, 43, 0.05);
-  --shadow-2: 0 2px 6px rgba(21, 25, 43, 0.06), 0 18px 40px -12px rgba(21, 25, 43, 0.18);
+  --radius: 20px; --radius-s: 16px;
+  --shadow-1: 0 10px 30px rgba(20, 22, 43, 0.08);
+  --shadow-2: 0 10px 30px rgba(20, 22, 43, 0.08);
+  --pill: rgba(255, 255, 255, 0.6); --dot: #FFB020;
+  --hero: radial-gradient(120% 150% at 100% 0%, #333DC4 0%, #1E2370 36%, #14162B 74%); --hero-2: #C5C8DC;
+  --sky: radial-gradient(120% 100% at 88% 0%, #FFCB66 0%, #FFE3AE 26%, rgba(244, 241, 234, 0) 66%);
+  /* 첫 쪽(판 Sky140~142)이 쓰는 새 옷 값: 호박 · 노을 옅은 칸(아이콘 바탕), 일요일 빨강, 휴대폰 그림의 테 · 하늘 · 아래 메뉴, 마지막 하늘 카드 */
+  --amber-soft: #FFE7B8; --amber-ink: #6A4200; --dusk-soft: #FFE0D6; --dusk-ink: #9A2D18; --red: #C92A2A;
+  --phone-frame: #0B0D1A; --nav-bg: #FFFFFF; --nav-shadow: 0 10px 34px rgba(20, 22, 43, 0.16);
+  --app-sky: radial-gradient(130% 135% at 82% 16%, #FFC24D 0%, #FFD98A 18%, #FFEFD0 44%, #F4F1EA 74%);
+  --sky-card: radial-gradient(120% 130% at 88% 0%, #FFCB66 0%, #FFE3AE 32%, #FFF7E6 74%);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --font: 'Pretendard Variable', Pretendard, 'Pretendard Fallback', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', system-ui, sans-serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #0c0f1c; --surface: #141a2e; --surface-2: #1b2139; --surface-3: #232a46;
-    --text: #efeadf; --text-2: #a6a9bb; --text-3: #9499b8;
-    --line: rgba(255, 255, 255, 0.08); --line-2: rgba(255, 255, 255, 0.14);
-    --accent: #9aa4ff; --accent-soft: #232a52; --on-accent: #0c0f1c;
-    --day: #5c8cff; --eve: #f3aa45; --night: #9a83ff; --off: #6d7385; --duty: #ff7676; --good: #4cc38a; --caution: #f3b25e;
+    --bg: #0A0C1F; --surface: #15193A; --surface-2: #1C2150; --surface-3: #262B55;
+    --text: #F1F2FA; --text-2: #B9BDD6; --text-3: #9499B8;
+    --line: #262B55; --line-2: rgba(255, 255, 255, 0.14);
+    --accent: #93A0FF; --accent-soft: #232A66; --accent-ink: #C9D0FF; --on-accent: #0A0C1F;
+    --day: #5c8cff; --eve: #f3aa45; --night: #9a83ff; --off: #6d7385; --duty: #ff7676; --good: #7BE0A8; --caution: #FFC766;
     --chip-D: #5c8cff; --chip-D-on: #0c0f1c; --chip-E: #f3aa45; --chip-E-on: #0c0f1c; --chip-N: #9a83ff; --chip-N-on: #0c0f1c;
     --chip-X: #ff7676; --chip-X-on: #0c0f1c; --chip-B: #6d7385; --chip-B-on: #ffffff;
-    --shadow-1: none; --shadow-2: 0 20px 50px -20px rgba(0, 0, 0, 0.6);
+    --shadow-1: none; --shadow-2: none;
+    --pill: rgba(255, 255, 255, 0.12); --dot: #FFC766;
+    --hero: radial-gradient(120% 150% at 100% 0%, #3A44C0 0%, #2A3192 40%, #232A66 80%); --hero-2: #C9D0FF;
+    --sky: radial-gradient(120% 100% at 88% 0%, #3B44C4 0%, #1B1F5E 30%, rgba(10, 12, 31, 0) 68%);
+    --amber-soft: #FFC766; --amber-ink: #3A2600; --dusk-soft: #FF9E86; --dusk-ink: #3A0F05; --red: #FF8A80;
+    --phone-frame: #2A2F5C; --nav-bg: #191E45; --nav-shadow: 0 10px 34px rgba(0, 0, 0, 0.5);
+    --app-sky: radial-gradient(130% 135% at 82% 16%, #4852DC 0%, #2B3199 18%, #15184C 44%, #0A0C1F 74%);
+    --sky-card: radial-gradient(120% 130% at 88% 0%, #3B44C4 0%, #262B7A 36%, #15193A 78%);
     color-scheme: dark;
   }
 }
 :root[data-theme='dark'] {
-  --bg: #0c0f1c; --surface: #141a2e; --surface-2: #1b2139; --surface-3: #232a46;
-  --text: #efeadf; --text-2: #a6a9bb; --text-3: #9499b8;
-  --line: rgba(255, 255, 255, 0.08); --line-2: rgba(255, 255, 255, 0.14);
-  --accent: #9aa4ff; --accent-soft: #232a52; --on-accent: #0c0f1c;
-  --day: #5c8cff; --eve: #f3aa45; --night: #9a83ff; --off: #6d7385; --duty: #ff7676; --good: #4cc38a; --caution: #f3b25e;
+  --bg: #0A0C1F; --surface: #15193A; --surface-2: #1C2150; --surface-3: #262B55;
+  --text: #F1F2FA; --text-2: #B9BDD6; --text-3: #9499B8;
+  --line: #262B55; --line-2: rgba(255, 255, 255, 0.14);
+  --accent: #93A0FF; --accent-soft: #232A66; --accent-ink: #C9D0FF; --on-accent: #0A0C1F;
+  --day: #5c8cff; --eve: #f3aa45; --night: #9a83ff; --off: #6d7385; --duty: #ff7676; --good: #7BE0A8; --caution: #FFC766;
   --chip-D: #5c8cff; --chip-D-on: #0c0f1c; --chip-E: #f3aa45; --chip-E-on: #0c0f1c; --chip-N: #9a83ff; --chip-N-on: #0c0f1c;
   --chip-X: #ff7676; --chip-X-on: #0c0f1c; --chip-B: #6d7385; --chip-B-on: #ffffff;
-  --shadow-1: none; --shadow-2: 0 20px 50px -20px rgba(0, 0, 0, 0.6);
+  --shadow-1: none; --shadow-2: none;
+  --pill: rgba(255, 255, 255, 0.12); --dot: #FFC766;
+  --hero: radial-gradient(120% 150% at 100% 0%, #3A44C0 0%, #2A3192 40%, #232A66 80%); --hero-2: #C9D0FF;
+  --sky: radial-gradient(120% 100% at 88% 0%, #3B44C4 0%, #1B1F5E 30%, rgba(10, 12, 31, 0) 68%);
+  --amber-soft: #FFC766; --amber-ink: #3A2600; --dusk-soft: #FF9E86; --dusk-ink: #3A0F05; --red: #FF8A80;
+  --phone-frame: #2A2F5C; --nav-bg: #191E45; --nav-shadow: 0 10px 34px rgba(0, 0, 0, 0.5);
+  --app-sky: radial-gradient(130% 135% at 82% 16%, #4852DC 0%, #2B3199 18%, #15184C 44%, #0A0C1F 74%);
+  --sky-card: radial-gradient(120% 130% at 88% 0%, #3B44C4 0%, #262B7A 36%, #15193A 78%);
   color-scheme: dark;
 }
 
@@ -71,35 +95,37 @@ a:hover { text-decoration-thickness: 2px; }
 .skip:focus { left: 8px; }
 
 /* ---------- 머리 (모든 쪽 공통) ---------- */
+/* 하늘(본 S, 판 Sky199 · Sky205): 낮은 하늘 위 상표 줄 60(다이얼 28 + '밤낮' 18/900) + 메뉴 48, 넓은 화면(1024~)은 72에 길 넷 + 옅은 '앱 받기'. */
+body.sky { background: var(--sky) 0 0 / 100% 300px no-repeat, var(--bg); }
 .site-header {
-  position: sticky; top: 0; z-index: 50;
-  color: var(--ivory);
-  background: rgba(21, 25, 43, 0);
-  transition: background 0.3s var(--ease), box-shadow 0.3s var(--ease), backdrop-filter 0.3s;
+  position: sticky; top: 0; z-index: 50; color: var(--text);
+  transition: background 0.3s var(--ease), box-shadow 0.3s var(--ease);
 }
 .site-header.scrolled, .site-header.open {
-  background: rgba(17, 21, 38, 0.82);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
   -webkit-backdrop-filter: saturate(160%) blur(16px); backdrop-filter: saturate(160%) blur(16px);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 -1px 0 var(--line);
 }
-.site-header .in { max-width: 1160px; margin: 0 auto; height: 60px; padding: 0 16px; display: flex; align-items: center; gap: 12px; }
-.brand { display: inline-flex; align-items: center; gap: 9px; color: inherit; text-decoration: none; font-weight: 800; font-size: 19px; letter-spacing: -0.03em; }
-.brand svg { width: 30px; height: 30px; flex: none; }
+.site-header .in { max-width: 1160px; margin: 0 auto; height: 60px; padding: 6px 4px 0 16px; display: flex; align-items: center; gap: 8px; }
+.brand { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; color: inherit; text-decoration: none; font-weight: 900; font-size: 18px; line-height: 24px; letter-spacing: -0.3px; }
+.brand svg { width: 28px; height: 28px; flex: none; }
+svg .dot { fill: var(--dot); }
 .brand:hover .dial-day { transform: rotate(-12deg); }
 .dial-day { transform-origin: 50% 50%; transition: transform 0.6s var(--ease); }
-.site-nav { display: none; margin-left: 18px; gap: 4px; }
-.site-nav a { color: rgba(242, 236, 225, 0.78); text-decoration: none; font-size: 15px; font-weight: 500; padding: 7px 12px; border-radius: 999px; transition: color 0.2s, background 0.2s; }
-.site-nav a:hover, .site-nav a[aria-current='page'] { color: var(--ivory); background: rgba(255, 255, 255, 0.08); }
+.site-nav { display: none; margin-left: 16px; gap: 0; }
+.site-nav a { display: inline-flex; align-items: center; height: 48px; padding: 0 14px; color: var(--text-2); text-decoration: none; font-size: 15px; font-weight: 500; }
+.site-nav a:hover { color: var(--text); }
+.site-nav a[aria-current='page'] { color: var(--text); font-weight: 700; }
 .site-header .grow { flex: 1; }
 .get {
   display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
-  background: var(--ivory); color: var(--ink); text-decoration: none; font-weight: 700; font-size: 14px;
-  padding: 8px 14px; border-radius: 999px; transition: transform 0.2s var(--ease), box-shadow 0.2s;
+  background: var(--accent); color: var(--on-accent); text-decoration: none; font-weight: 700; font-size: 14px;
+  height: 44px; padding: 0 18px; border-radius: 22px;
 }
-.get:hover { transform: translateY(-1px); box-shadow: 0 6px 18px -6px rgba(226, 196, 138, 0.7); }
+.get.light { background: var(--pill); color: var(--accent-ink); }
 .get svg { width: 14px; height: 14px; }
-.menu-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 12px; background: rgba(255, 255, 255, 0.08); color: var(--ivory); cursor: pointer; }
-.menu-btn svg { width: 20px; height: 20px; }
+.menu-btn { display: inline-grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 24px; background: transparent; color: inherit; cursor: pointer; }
+.menu-btn svg { width: 24px; height: 24px; }
 .menu-btn .x { display: none; }
 .site-header.open .menu-btn .x { display: block; }
 .site-header.open .menu-btn .bars { display: none; }
@@ -110,203 +136,212 @@ a:hover { text-decoration-thickness: 2px; }
 .site-header.open .menu { grid-template-rows: 1fr; }
 /* 접힌 메뉴의 링크는 자판 초점·화면 낭독기가 지나가지 않아요(calc.js가 inert도 함께 걸어요). */
 .site-header.open .menu > div { visibility: visible; transition: visibility 0s; }
-.menu ul { list-style: none; margin: 0 auto; padding: 4px 16px 18px; max-width: 1160px; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px; }
-.menu li a { display: block; color: rgba(242, 236, 225, 0.86); text-decoration: none; padding: 10px 2px; font-size: 15px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
-.menu li a:hover { color: #fff; }
-.menu .grp { grid-column: 1 / -1; color: var(--gold-2); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; padding: 14px 2px 2px; }
-@media (min-width: 900px) {
+.menu ul { list-style: none; margin: 0 auto; padding: 4px 20px 18px; max-width: 1160px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+.menu li a { display: flex; align-items: center; min-height: 48px; color: var(--text); text-decoration: none; font-size: 15px; box-shadow: inset 0 -1px 0 var(--line); }
+.menu li a[aria-current='page'] { color: var(--accent-ink); font-weight: 700; }
+.menu .grp { grid-column: 1 / -1; color: var(--text-3); font-size: 12px; line-height: 17px; font-weight: 700; padding: 16px 0 4px; }
+/* DQ-SW-5: 폭 1024 아래 상표 줄 안의 길(상표 › 바로 윗쪽 이름 …… 메뉴). 마디 13/700 주색, 누르는 높이 48, 사이 8 + '›' + 8.
+   글자 200%처럼 좁아 메뉴 단추에 닿으면 마디를 숨기고 상표만(줄을 넘긴 마디는 48 줄 밖으로 숨어요). */
+.vh { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.crumbs.top { flex: 0 1 auto; min-width: 0; height: 48px; min-height: 48px; flex-wrap: wrap; overflow: hidden; gap: 8px; }
+.crumbs.top .up { display: inline-flex; align-items: center; gap: 8px; height: 48px; }
+.crumbs.top a { min-height: 48px; }
+@media (max-width: 299px) { .crumbs.top .up { display: none; } }
+@media (min-width: 1024px) {
+  .crumbs.top { display: none; }
+  .site-header .in { height: 64px; padding: 0 32px; }
+  .brand { font-size: 20px; }
+  .brand svg { width: 30px; height: 30px; }
   .site-nav { display: flex; }
   .menu-btn { display: none; }
   .menu { display: none; }
 }
+@media (max-width: 1023px) { .site-header .get.light { display: none; } }
 
-/* ---------- 쪽 머리 띠 (계산기·달력 쪽) ---------- */
-.page-hero {
-  position: relative; isolation: isolate; overflow: hidden;
-  /* 2.0.0 조건 1: 머리 띠를 낮춰 계산기·목록(주인공)이 380×840·840×900·1440×900에서 위 25% 안에서 시작해요. */
-  margin-top: -60px; padding: 70px 16px 42px;
-  background:
-    radial-gradient(1200px 400px at 85% -10%, rgba(106, 76, 224, 0.35), transparent 60%),
-    radial-gradient(900px 380px at 0% 130%, rgba(58, 111, 240, 0.25), transparent 60%),
-    linear-gradient(180deg, #121629 0%, #1b2141 100%);
-  color: var(--ivory);
-}
-.page-hero::before {
-  content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0.55;
-  background-image:
-    radial-gradient(1px 1px at 12% 22%, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 28% 68%, #fff 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 44% 18%, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 61% 54%, #fff 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 74% 30%, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 88% 72%, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 93% 14%, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 6% 84%, #fff 50%, transparent 51%);
-  animation: twinkle 6s ease-in-out infinite alternate;
-}
-.page-hero::after {
-  content: ''; position: absolute; right: -120px; top: 40px; width: 380px; height: 380px; z-index: -1;
-  border-radius: 50%; border: 1px solid rgba(242, 236, 225, 0.12);
-  background: radial-gradient(circle at 50% 50%, transparent 54%, rgba(242, 236, 225, 0.05) 55%, transparent 56%);
-  -webkit-mask: linear-gradient(180deg, #000 50%, transparent 50%); mask: linear-gradient(180deg, #000 50%, transparent 50%);
-}
-@keyframes twinkle { from { opacity: 0.3; } to { opacity: 0.7; } }
-.page-hero .in { max-width: 760px; margin: 0 auto; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; align-items: center; }
-.page-hero .in > * { grid-column: 1 / -1; }
-.crumbs { font-size: 13.5px; color: rgba(242, 236, 225, 0.65); margin-bottom: 6px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.crumbs a { color: var(--gold-2); text-decoration: none; }
+/* ---------- 쪽 머리: 낮은 하늘 (판 Sky199 · Sky201 · Sky205) ---------- */
+/* 하늘빛은 그림 파일 없이 바탕(body.sky) 위 300에만, 어두운 화면은 남빛 + 별 점. 머리 띠는 길 줄 13 → h1 24/32 → 이끄는 글 14/22 → 알약 28 셋까지. */
+.page-hero { position: relative; isolation: isolate; padding: 0 20px; color: var(--text); }
+.page-hero .in { max-width: 760px; margin: 0 auto; }
+.crumbs { display: flex; align-items: center; gap: 6px; min-height: 44px; font-size: 13px; line-height: 18px; white-space: nowrap; color: var(--text-2); }
+.crumbs a { display: inline-flex; align-items: center; min-height: 44px; flex: none; color: var(--accent-ink); font-weight: 700; text-decoration: none; }
 .crumbs a:hover { text-decoration: underline; }
-.crumbs .sep { opacity: 0.45; }
-.page-hero h1 { font-size: clamp(25px, 4.6vw, 33px); line-height: 1.2; letter-spacing: -0.035em; margin: 0 0 6px; font-weight: 800; }
-.page-hero .lead { color: rgba(242, 236, 225, 0.8); font-size: clamp(14.5px, 2vw, 16px); line-height: 1.55; margin: 0; max-width: 640px; }
-/* 머리 띠의 꼬리표는 넓은 화면에서 위치 줄 오른쪽에, 좁은 화면에서는 숨겨요(같은 말이 바닥에 있어요). */
-.page-hero .in > .crumbs { grid-column: 1; grid-row: 1; }
-.page-hero .tags { grid-column: 2; grid-row: 1; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; margin: 0 0 4px; }
-.page-hero .tags span { font-size: 12px; padding: 2px 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.1); color: rgba(242, 236, 225, 0.85); }
-
-@media (max-width: 599px) {
-  .page-hero { padding-top: 74px; }
-  .page-hero .crumbs, .page-hero .tags { display: none; }
+.crumbs .sep { color: var(--text-3); }
+.crumbs [aria-current] { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.page-hero h1 { margin: 2px 0 0; font-size: 24px; line-height: 32px; font-weight: 900; letter-spacing: -0.4px; }
+.page-hero .lead { margin: 8px 0 0; font-size: 14px; line-height: 22px; color: var(--text-2); }
+.page-hero .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
+.page-hero .tags span { height: 28px; padding: 0 11px; border-radius: 14px; background: var(--pill); font-size: 12px; line-height: 28px; font-weight: 700; color: var(--text-2); white-space: nowrap; }
+/* DQ-SW-5(판 Sky199 · Sky205 다시 그림): 1024 아래는 길 줄을 상표 줄에 넣고(머리 띠의 길 줄은 숨김) h1 위 8 → 이끄는 글 위 8 → 첫 카드 위 16,
+   알약은 폭 600부터. 1024부터는 길 줄 44(오른쪽 끝에 알약) → h1 30/38 → 이끄는 글 15/23(위 6, 720 안) → 첫 카드 위 20. 답 카드는 380에서 y 168(h1 두 줄 200), 넓은 화면 195. */
+.page-hero .crumbs { display: none; }
+.page-hero h1 { margin-top: 8px; }
+@media (max-width: 599px) { .page-hero .tags { display: none; } }
+@media (min-width: 1024px) {
+  .page-hero { padding: 0 32px; }
+  .page-hero .in { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; align-items: center; }
+  .page-hero .crumbs { display: flex; grid-column: 1; grid-row: 1; min-width: 0; }
+  .page-hero .tags { grid-column: 2; grid-row: 1; margin: 0; flex-wrap: nowrap; }
+  .page-hero h1, .page-hero .lead { grid-column: 1 / -1; }
+  .page-hero h1 { margin-top: 0; font-size: 30px; line-height: 38px; letter-spacing: -0.5px; }
+  .page-hero .lead { margin-top: 6px; font-size: 15px; line-height: 23px; max-width: 720px; }
+  .page-hero + main.tool { margin-top: 20px; }
+}
+/* 어두운 화면의 별(CSS 점, 머리 하늘 안에만) */
+.page-hero::before { content: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .page-hero::before { content: ''; } }
+:root[data-theme='dark'] .page-hero::before { content: ''; }
+.page-hero::before {
+  position: absolute; left: 0; right: 0; top: -72px; height: 220px; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(circle at 7% 20%, rgba(255, 255, 255, 0.7) 1.1px, transparent 1.6px),
+    radial-gradient(circle at 16% 34%, rgba(255, 255, 255, 0.5) 0.8px, transparent 1.3px),
+    radial-gradient(circle at 29% 16%, rgba(255, 255, 255, 0.6) 1px, transparent 1.5px),
+    radial-gradient(circle at 45% 18%, rgba(255, 255, 255, 0.7) 1.2px, transparent 1.7px),
+    radial-gradient(circle at 60% 22%, rgba(255, 255, 255, 0.5) 0.8px, transparent 1.3px),
+    radial-gradient(circle at 76% 37%, rgba(255, 255, 255, 0.45) 0.9px, transparent 1.4px),
+    radial-gradient(circle at 85% 18%, rgba(255, 255, 255, 0.7) 1.1px, transparent 1.6px),
+    radial-gradient(circle at 93% 52%, rgba(255, 255, 255, 0.5) 0.8px, transparent 1.3px),
+    radial-gradient(circle at 6% 58%, rgba(255, 255, 255, 0.4) 0.8px, transparent 1.3px),
+    radial-gradient(circle at 69% 60%, rgba(255, 255, 255, 0.35) 0.6px, transparent 1.1px);
 }
 
 /* ---------- 본문 ---------- */
-main { max-width: 760px; margin: 0 auto; padding: 0 16px 56px; position: relative; }
-main.tool { margin-top: -34px; }
-h2 { font-size: 21px; line-height: 1.35; letter-spacing: -0.03em; margin: 44px 0 12px; font-weight: 800; }
+/* 흰 카드 20(안 20 · 옆 12, 그림자 하나, 어두운 화면은 그림자 없음), 구획 제목 h2 18/26 900(위 36). */
+main { max-width: 760px; margin: 0 auto; padding: 0 12px 56px; position: relative; }
+main.tool { margin-top: 16px; }
+h2 { font-size: 18px; line-height: 26px; letter-spacing: -0.2px; margin: 36px 8px 12px; font-weight: 900; }
 h3 { font-size: 17px; letter-spacing: -0.02em; }
 p.lead { color: var(--text-2); margin: 0 0 18px; }
 .muted { color: var(--text-2); }
 .note { color: var(--text-2); font-size: 14px; }
+main > p.note:last-child, main > .note.after { margin: 20px 8px 0; font-size: 13px; line-height: 19px; color: var(--text-3); }
 
 .card {
-  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 22px; margin: 14px 0; box-shadow: var(--shadow-1);
+  background: var(--surface); border: 0; border-radius: var(--radius);
+  padding: 20px; margin: 12px 0; box-shadow: var(--shadow-1);
 }
-main.tool > .card:first-child { box-shadow: var(--shadow-2); }
-label { display: block; font-weight: 650; font-size: 15px; margin: 18px 0 7px; }
+main.tool > .card:first-child { margin-top: 0; }
+/* 넣는 칸(판 Sky199 · Sky201): 이름 13/18 700 → 우물 칸 56(모서리 16, 바탕 --surface-2, 숫자 700 18/24, 단위는 칸 오른쪽 14) · 칩 44(모서리 22) */
+label { display: block; font-size: 13px; line-height: 18px; font-weight: 700; color: var(--text-2); margin: 14px 0 6px; }
 label:first-child { margin-top: 0; }
-.hint { display: block; font-weight: 400; color: var(--text-2); font-size: 13px; line-height: 1.5; margin-top: 2px; }
+.hint { display: block; font-weight: 400; color: var(--text-3); font-size: 13px; line-height: 19px; margin-top: 10px; }
 input, select {
-  width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border-radius: var(--radius-s);
-  border: 1.5px solid var(--line); background: var(--surface-2); color: var(--text);
+  width: 100%; min-height: 56px; font: inherit; font-size: 18px; line-height: 24px; font-weight: 700; font-variant-numeric: tabular-nums;
+  padding: 0 16px; border-radius: var(--radius-s); border: 1.5px solid transparent; background: var(--surface-2); color: var(--text);
   transition: border-color 0.2s, background 0.2s, box-shadow 0.2s; -webkit-appearance: none; appearance: none;
 }
 select {
-  padding-right: 40px; cursor: pointer;
+  font-size: 16px; padding-right: 44px; cursor: pointer;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23676b82' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
-  background-repeat: no-repeat; background-position: right 15px center;
+  background-repeat: no-repeat; background-position: right 16px center;
 }
 input:hover, select:hover { border-color: var(--line-2); }
 input:focus, select:focus { outline: none; border-color: var(--accent); background: var(--surface); box-shadow: 0 0 0 4px var(--accent-soft); }
-input[type='date'], input[type='time'] { min-height: 50px; }
-.row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+input[type='date'], input[type='time'] { min-height: 56px; font-size: 16px; }
+.well { position: relative; display: block; }
+.well input { padding-right: calc(24px + var(--u, 1) * 1em); }
+.well .u { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 14px; line-height: 20px; font-weight: 400; color: var(--text-2); pointer-events: none; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-top: 14px; }
 .row > div { min-width: 0; }
 input { min-width: 0; }
 .chips + .row, .chips + label { margin-top: 14px; }
-.row > div > label:first-child { margin-top: 18px; }
-.card > .row:first-child > div > label:first-child { margin-top: 0; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.row > div > label:first-child { margin-top: 0; }
+.card > .row:first-child { margin-top: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .chip {
-  border: 1.5px solid var(--line); background: var(--surface); color: var(--text);
-  border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 14px; font-weight: 550; cursor: pointer;
-  text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
-  transition: transform 0.15s var(--ease), border-color 0.2s, background 0.2s, color 0.2s;
+  border: 0; background: var(--surface-2); color: var(--text);
+  border-radius: 22px; min-height: 44px; padding: 0 16px; font: inherit; font-size: 14px; line-height: 20px; font-weight: 500; cursor: pointer;
+  text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  transition: transform 0.15s var(--ease), background 0.2s, color 0.2s;
 }
-.chip:hover { border-color: var(--line-2); transform: translateY(-1px); }
+.chip:hover { background: var(--surface-3); }
 .chip:active { transform: scale(0.97); }
-.chip[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--ivory); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .chip[aria-pressed='true'] { background: var(--ivory); border-color: var(--ivory); color: var(--ink); } }
-:root[data-theme='dark'] .chip[aria-pressed='true'] { background: var(--ivory); border-color: var(--ivory); color: var(--ink); }
+.chip[aria-pressed='true'] { background: var(--text); color: var(--surface); font-weight: 700; }
+/* 최저시급 두 칩은 한 줄에 반씩(좁으면 줄을 바꿔요) */
+#years.chips > .chip { flex: 1 1 9.5em; min-width: 0; font-size: 13px; }
 .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 450; cursor: pointer; margin: 12px 0 0; }
 .check input {
   width: 22px; height: 22px; min-height: 0; flex: none; margin: 1px 0 0; padding: 0; border-radius: 7px; cursor: pointer;
   display: grid; place-items: center; background: var(--surface-2);
 }
-.check input:checked { background: var(--ink); border-color: var(--ink); }
-.check input:checked::after { content: ''; width: 10px; height: 6px; border: 2px solid var(--ivory); border-top: 0; border-right: 0; transform: translateY(-1px) rotate(-45deg); }
+.check input:checked { background: var(--text); border-color: var(--text); }
+.check input:checked::after { content: ''; width: 10px; height: 6px; border: 2px solid var(--surface); border-top: 0; border-right: 0; transform: translateY(-1px) rotate(-45deg); }
 
-/* 결과 카드: 밤하늘 위 금빛 숫자 */
+/* 결과 카드 주인공 카드(--hero, 판 Sky199 · Sky201): 이름 13/18 700 → 숫자 34/44 700 → 값 줄 44(이름 14/20, 값 600 16/22, 줄 사이 옅은 선) */
 .result {
-  position: relative; overflow: hidden; isolation: isolate;
-  background: linear-gradient(160deg, #171c34 0%, #232a52 100%); border-color: transparent; color: var(--ivory);
-  box-shadow: 0 24px 50px -24px rgba(21, 25, 43, 0.55);
+  position: relative; overflow: hidden;
+  background: var(--hero); color: #FFFFFF; padding: 20px 20px 12px;
+  box-shadow: 0 14px 34px rgba(20, 22, 43, 0.22);
 }
-.result::before {
-  content: ''; position: absolute; z-index: -1; width: 260px; height: 260px; right: -80px; top: -120px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(226, 196, 138, 0.28), transparent 65%);
-}
-.result .muted, .result .note { color: rgba(242, 236, 225, 0.66); }
-.result a { color: var(--gold-2); }
+.result .muted, .result .note { color: var(--hero-2); }
+.result > .muted:first-child { font-size: 13px; line-height: 18px; font-weight: 700; }
+.result a { color: #FFFFFF; }
 .big {
-  font-size: clamp(32px, 8vw, 44px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.15; margin: 4px 0 10px;
-  font-variant-numeric: tabular-nums; color: #fff;
+  font-size: 34px; font-weight: 700; letter-spacing: -0.5px; line-height: 44px; margin: 2px 0 8px;
+  font-variant-numeric: tabular-nums; color: #FFFFFF;
   overflow-wrap: normal; word-break: keep-all;
 }
 .card:not(.result) .big { color: var(--text); }
 .big.bump { animation: bump 0.45s var(--ease); }
 @keyframes bump { 0% { transform: translateY(6px); opacity: 0.35; } 100% { transform: none; opacity: 1; } }
-.result .big { background: linear-gradient(90deg, #fff 0%, #f6e6c4 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 table.lines { width: 100%; border-collapse: collapse; font-size: 15px; }
 table.lines td { padding: 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-.result table.lines td { border-bottom-color: rgba(255, 255, 255, 0.09); color: rgba(242, 236, 225, 0.86); }
+.result table.lines { font-size: 14px; line-height: 20px; }
+.result table.lines td { padding: 12px 0; border-bottom-color: rgba(255, 255, 255, 0.14); color: #FFFFFF; vertical-align: middle; }
+.result table.lines td:last-child { font-size: 16px; line-height: 22px; font-weight: 600; }
+.result table.lines tr:last-child th, .result table.lines tr:last-child td { border-bottom: 0; }
 table.lines td:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: 12px; }
 table.lines td[colspan] { white-space: normal; text-align: left; }
 table.lines.info td:first-child { white-space: nowrap; color: var(--text-2); padding-right: 14px; }
 table.lines.info td:last-child { white-space: normal; }
 table.lines tr.sum td { font-weight: 750; border-bottom: 0; padding-top: 12px; }
-.result table.lines tr.sum td { color: #fff; }
-.result table.lines tr.sum td:last-child { color: var(--gold-2); }
+.result table.lines tr.sum td { color: #FFFFFF; }
 
-/* 앱으로 이어 가기 카드 */
+/* 앱으로 이어 가기 카드 옅은 주색 카드(판 Sky199): 제목 16/23 주색 글 → 글 14/21 → 채운 단추 56(data-app) → 휴대폰 그림 자리 214 */
 .cta {
-  position: relative; overflow: hidden; isolation: isolate;
-  display: grid; grid-template-columns: 1fr; gap: 6px;
-  margin: 40px 0 8px; padding: 26px 24px 0; border-radius: 24px;
-  background: radial-gradient(500px 240px at 100% 0%, rgba(106, 76, 224, 0.4), transparent 60%), linear-gradient(160deg, #141932, #20274a);
-  color: var(--ivory);
+  margin: 16px 0 0; padding: 20px; border-radius: var(--radius); overflow: hidden;
+  background: var(--accent-soft); color: var(--text);
 }
-.cta strong { display: block; font-size: 21px; line-height: 1.35; letter-spacing: -0.03em; margin-bottom: 4px; }
-.cta .muted { color: rgba(242, 236, 225, 0.72); font-size: 15px; }
-.cta .shot { margin: 18px auto 0; width: min(260px, 72%); aspect-ratio: 9 / 8; overflow: hidden; border-radius: 18px 18px 0 0; box-shadow: 0 -10px 40px -10px rgba(0, 0, 0, 0.5); transform: translateY(8px); transition: transform 0.5s var(--ease); }
-.cta:hover .shot { transform: translateY(0); }
-.cta .shot img { display: block; width: 100%; height: auto; }
-.cta .acts { padding-bottom: 4px; }
-@media (min-width: 640px) {
-  .cta { grid-template-columns: 1.3fr 1fr; align-items: end; padding: 30px 0 0 30px; }
-  .cta .acts { padding-bottom: 30px; }
-  .cta .shot { width: 88%; margin: 0 0 0 auto; border-radius: 18px 0 0 0; }
-}
+.cta strong { display: block; font-size: 16px; line-height: 23px; font-weight: 700; color: var(--accent-ink); }
+.cta .muted { display: block; margin-top: 6px; color: var(--text); font-size: 14px; line-height: 21px; }
+.cta .acts .btn { display: flex; width: 100%; margin-top: 14px; }
+.cta .shot { margin: 18px -20px -20px; height: 214px; overflow: hidden; border-radius: 0 0 var(--radius) var(--radius); }
+.cta .phone { margin: 0 auto; width: 232px; height: 274px; padding: 6px 6px 0; border-radius: 34px 34px 0 0; background: #0B0D1A; box-shadow: 0 18px 44px rgba(20, 22, 43, 0.26); }
+.cta .phone img { display: block; width: 220px; height: auto; border-radius: 28px 28px 0 0; background: var(--bg); }
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-  margin-top: 16px; background: var(--ivory); color: var(--ink); text-decoration: none; font-weight: 750; font-size: 16px;
-  padding: 14px 20px; border-radius: 14px; border: 0; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  margin-top: 16px; min-height: 56px; padding: 0 24px; border: 0; border-radius: 28px; cursor: pointer;
+  background: var(--accent); color: var(--on-accent); text-decoration: none; font-weight: 700; font-size: 16px;
+  box-shadow: 0 10px 24px rgba(47, 59, 208, 0.27);
   transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
-.btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px -10px rgba(226, 196, 138, 0.65); }
+.btn:hover { transform: translateY(-1px); }
 .btn:active { transform: scale(0.98); }
-.btn svg { width: 18px; height: 18px; flex: none; }
-.card .btn, main > p > .btn { background: var(--ink); color: var(--ivory); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .card .btn, :root:not([data-theme='light']) main > p > .btn { background: var(--ivory); color: var(--ink); } }
-:root[data-theme='dark'] .card .btn, :root[data-theme='dark'] main > p > .btn { background: var(--ivory); color: var(--ink); }
+.btn svg { width: 20px; height: 20px; flex: none; }
+/* 옅은 단추(쪽에 채운 단추가 따로 있을 때): 주색 글, 바탕은 옅은 주색 */
+.btn.light { min-height: 48px; background: var(--accent-soft); color: var(--accent-ink); box-shadow: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .btn { box-shadow: none; } }
+:root[data-theme='dark'] .btn { box-shadow: none; }
 .btn + .chip, p > .chip { margin-top: 16px; margin-left: 6px; }
 
-/* 자주 묻는 것 */
-details { border-bottom: 1px solid var(--line); padding: 0; }
-details:first-of-type { border-top: 1px solid var(--line); }
+/* 자주 묻는 것 카드 한 장에 줄 60(질문 15/22 700, 꺾쇠), 답 14/22 */
+.card.faq { padding: 4px 20px; }
+details { box-shadow: inset 0 -1px 0 var(--line); padding: 0; }
+details:last-child { box-shadow: none; }
 summary {
-  list-style: none; cursor: pointer; font-weight: 650; padding: 17px 36px 17px 2px; position: relative;
-  transition: color 0.2s;
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px;
+  min-height: 60px; padding: 8px 0; font-size: 15px; line-height: 22px; font-weight: 700;
 }
 summary::-webkit-details-marker { display: none; }
 summary::after {
-  content: ''; position: absolute; right: 6px; top: 50%; width: 12px; height: 12px; margin-top: -6px;
-  background: linear-gradient(currentColor, currentColor) center / 12px 1.8px no-repeat, linear-gradient(currentColor, currentColor) center / 1.8px 12px no-repeat;
-  color: var(--text-3); transition: transform 0.3s var(--ease);
+  content: ''; flex: none; width: 24px; height: 24px; margin-left: auto; background: currentColor; color: var(--text);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / 24px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / 24px no-repeat;
+  transition: transform 0.3s var(--ease);
 }
-details[open] summary::after { transform: rotate(135deg); color: var(--accent); }
-summary:hover { color: var(--accent); }
-details p { margin: 0 0 18px; color: var(--text-2); padding-right: 24px; animation: rise 0.35s var(--ease); }
-@keyframes rise { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+details[open] > summary::after { transform: rotate(180deg); }
+summary:hover { color: var(--accent-ink); }
+details p { margin: -4px 0 0; padding: 0 0 16px; font-size: 14px; line-height: 22px; color: var(--text-2); }
 
 /* 목록 링크 (모음·순서별·회사별) */
 ul.links { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 8px; }
@@ -343,27 +378,30 @@ ul.links li .muted { font-size: 14px; }
 .cal .d .s { font-weight: 700; text-align: center; border-radius: 7px; font-size: 13px; padding: 2px 0; }
 .s.D { background: var(--chip-D); color: var(--chip-D-on); } .s.E { background: var(--chip-E); color: var(--chip-E-on); } .s.N { background: var(--chip-N); color: var(--chip-N-on); }
 .s.O { background: transparent; color: var(--text-2) !important; box-shadow: inset 0 0 0 1.5px var(--line-2); } .s.X { background: var(--chip-X); color: var(--chip-X-on); } .s.B { background: var(--chip-B); color: var(--chip-B-on); }
-.month-title { font-weight: 800; font-size: 17px; letter-spacing: -0.02em; margin: 22px 0 10px; }
+.month-title { font-weight: 800; font-size: 17px; line-height: 1.65; letter-spacing: -0.02em; margin: 22px 0 10px; }  /* 달 이름은 h2(모양은 h3 때 그대로) */
 .month-title:first-child { margin-top: 6px; }
 
-/* ---------- 바닥 (모든 쪽 공통) ---------- */
-.site-footer { background: #0e1122; color: rgba(242, 236, 225, 0.66); font-size: 14px; margin-top: 24px; }
-.site-footer .in { max-width: 1160px; margin: 0 auto; padding: 48px 16px calc(28px + env(safe-area-inset-bottom)); }
-.site-footer a { color: rgba(242, 236, 225, 0.86); text-decoration: none; }
-.site-footer a:hover { color: #fff; text-decoration: underline; }
-.site-footer .top { display: grid; gap: 28px; grid-template-columns: 1fr 1fr; }
-.site-footer .about { grid-column: 1 / -1; }
-.site-footer .about p { margin: 10px 0 0; max-width: 340px; }
-.site-footer .brand { color: var(--ivory); }
-/* 바닥 묶음 제목은 h2(본문 h2 다음에 h4로 건너뛰지 않게), 모양은 작게 그대로. */
-.site-footer h2 { color: var(--gold-2); font-size: 13px; line-height: 1.5; letter-spacing: 0.04em; margin: 0 0 10px; font-weight: 700; }
-.site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
-.site-footer .biz { margin-top: 36px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.08); font-size: 12.5px; line-height: 1.8; color: rgba(242, 236, 225, 0.5); }
-.site-footer .biz a { color: rgba(242, 236, 225, 0.7); text-decoration: underline; }
-.site-footer .safe { margin-top: 6px; }
-@media (min-width: 760px) {
-  .site-footer .top { grid-template-columns: 1.6fr 1fr 1fr 1fr; }
-  .site-footer .about { grid-column: auto; }
+/* ---------- 바닥 (모든 쪽 공통) 바탕 위 선 하나(판 Sky199 · Sky205): 상표 + 한 줄 13 → 길 묶음 셋(제목 12 · 줄 44) → 문의 · 사업자 정보(글 그대로) ---------- */
+.site-footer { margin-top: 44px; color: var(--text-2); box-shadow: inset 0 1px 0 var(--line); }
+.site-footer .in { max-width: 1160px; margin: 0 auto; padding: 28px 20px calc(28px + env(safe-area-inset-bottom)); }
+.site-footer a { color: var(--text); text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
+.site-footer .top { display: grid; gap: 20px; grid-template-columns: 1fr; }
+.site-footer .about p { margin: 8px 0 0; max-width: 340px; font-size: 13px; line-height: 19px; }
+.site-footer .brand { color: var(--text); min-height: 0; }
+/* 바닥 묶음 제목은 h2(본문 h2 다음에 h4로 건너뛰지 않게), 모양은 작게. */
+.site-footer h2 { margin: 0; font-size: 12px; line-height: 17px; font-weight: 700; color: var(--text-3); letter-spacing: 0; }
+.site-footer ul { list-style: none; margin: 2px -10px 0; padding: 0; display: flex; flex-wrap: wrap; }
+.site-footer ul a { display: flex; align-items: center; min-height: 44px; padding: 0 10px; font-size: 14px; line-height: 20px; font-weight: 500; white-space: nowrap; }
+.site-footer .biz { margin-top: 20px; padding-top: 16px; box-shadow: inset 0 1px 0 var(--line); font-size: 12px; line-height: 18px; color: var(--text-3); }
+.site-footer .biz a { color: var(--text-2); text-decoration: underline; }
+.site-footer .safe { margin-top: 18px; }
+@media (min-width: 1024px) {
+  .site-footer { margin-top: 56px; }
+  .site-footer .in { padding: 32px; }
+  .site-footer .top { grid-template-columns: 260px 1fr 1fr 1fr; gap: 32px; }
+  .site-footer ul { display: block; margin: 0; }
+  .site-footer ul a { min-height: 36px; padding: 0; }
 }
 
 /* 나타나기 디자인 답 DQ-SEO-2(홈페이지-검색-디자인.md 3절 11번): 쪽을 연 때 첫 화면에 조금이라도 걸친 것은 움직임 없이 처음부터 보여요.
@@ -382,27 +420,131 @@ ul.links li .muted { font-size: 14px; }
   body { font-family: var(--font); }
 }
 
-/* ---------- 휴대폰 아래 받기 띠 ---------- */
-.dock {
-  position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 40;
-  display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 14px; border-radius: 20px;
-  background: rgba(17, 21, 38, 0.9); color: var(--ivory); -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%);
-  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
-  transform: translateY(140%); transition: transform 0.5s var(--ease);
+/* ---------- 계산기 쪽 넓은 화면(1024~, 판 Sky205): 왼쪽 넣는 칸 + 앱으로 잇기, 오른쪽 결과. 같이 보는 것은 두 줄 카드, 자주 묻는 것은 760 안 ---------- */
+@media (min-width: 1024px) {
+  .k-calc .page-hero .in, .k-calc main.tool { max-width: 960px; }
+  .k-calc main.tool { padding: 0 0 56px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
+  .k-calc main.tool > * { grid-column: 1 / -1; }
+  .k-calc main.tool > .card:not(.result):not(.see):not(.rows):not(.faq), .k-calc main.tool > .cta { grid-column: 1; }
+  .k-calc main.tool > .result { grid-column: 2; grid-row: 1 / span 4; margin-top: 0; }
+  .k-calc main.tool > .cta .shot { display: none; }
+  .k-calc main.tool > h2 { margin-left: 0; margin-right: 0; }
+  .k-calc .card.see { padding: 0; background: none; box-shadow: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .k-calc .see > a, .k-calc .see .more > a { min-height: 72px; padding: 12px 20px; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-1); }
+  .k-calc .see details { grid-column: 1 / -1; }
+  .k-calc .see summary { padding: 0 20px; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-1); }
+  .k-calc .see .more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .k-calc main.tool > .card.faq, .k-calc main.tool > .note.after { max-width: 728px; }
+  .k-calc main.tool > .note.after { margin-left: 0; }
 }
-.dock.on { transform: none; }
+
+/* ---------- 휴대폰 아래 받기 띠 판 Sky200: 높이 64 흰 알약(아이콘 34 + 짧은 글 + '받기' 48 + 닫기 48) ----------
+   본문 앱 받기 단추(data-app)가 화면 위로 지나간 뒤에만 나오고, 닫으면 그 방문(같은 탭) 동안 안 나와요(calc.js). */
+.dock {
+  position: fixed; left: 8px; right: 8px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 40;
+  display: flex; align-items: center; gap: 8px; height: 64px; padding: 0 0 0 14px; border-radius: 32px;
+  background: var(--surface); color: var(--text); box-shadow: 0 10px 34px rgba(20, 22, 43, 0.16);
+  transform: translateY(140%); transition: transform 0.4s var(--ease); visibility: hidden;
+}
+.dock.on { transform: none; visibility: visible; }
 .dock svg.logo, .dock img.logo { width: 34px; height: 34px; flex: none; }
-.dock .t { flex: 1; min-width: 0; line-height: 1.3; }
-.dock .t strong { display: block; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.dock .t span { font-size: 12.5px; color: rgba(242, 236, 225, 0.65); }
-.dock .btn { margin: 0; padding: 11px 16px; font-size: 15px; border-radius: 13px; }
-@media (min-width: 900px) { .dock { display: none; } }
+.dock .t { flex: 1; min-width: 0; }
+.dock .t strong { display: block; font-size: 14px; line-height: 20px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dock .t span { display: block; font-size: 12px; line-height: 17px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dock .btn { flex: none; margin: 0; min-height: 48px; height: 48px; padding: 0 20px; border-radius: 24px; font-size: 15px; box-shadow: none; }
+.dock .x { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border: 0; padding: 0; background: transparent; color: var(--text); cursor: pointer; border-radius: 24px; }
+.dock .x svg { width: 20px; height: 20px; }
+/* 띠 제목은 16자 안(5-1절)이고 잘리지 않아요. 한 줄에 다 안 들어가면(360보다 좁은 폰, 글꼴이 늦게 온 때) 두 줄까지 접어요
+   (14/20 두 줄 + 아래 줄 17 = 57, 띠 64 안). 좁은 폰은 '받기' 옆 여백을 줄여요. */
+.dock .t strong { white-space: normal; word-break: keep-all; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+@media (max-width: 359.98px) { .dock .btn { padding: 0 14px; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .dock { box-shadow: 0 0 0 1px var(--line) inset; } }
+:root[data-theme='dark'] .dock { box-shadow: 0 0 0 1px var(--line) inset; }
+@media (min-width: 1024px) { .dock { display: none; } }
 /* [I50c-03 길에 찾음] 글자 200%로 좁아진 폭(접은 폴드 380dp의 절반)에서는 떠 있는 받기 막대의 글이 낱말마다 세로로 서고 본문을 가려요(조건 9·12).
-   이 폭에서는 쪽 맨 아래 받기 카드(채운 단추 하나)로 받아요. */
+   이 폭에서는 쪽의 앱으로 잇기 카드(채운 단추 하나)로 받아요. */
 @media (max-width: 300px) { .dock { display: none; } }
 
+/* ---------- 같이 보는 것 판 Sky199: 카드 한 장에 가는 길 줄(64, 제목 16/23 + 한 줄 13/19, 오른쪽 꺾쇠), 넷을 넘으면 '더 보기' ---------- */
+.card.see, .card.rows { padding: 4px 20px; }
+.rows > a, .see a, .see summary { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 0; color: var(--text); text-decoration: none; box-shadow: inset 0 -1px 0 var(--line); }
+.rows > a:last-child, .see > a:last-child, .see details:not([open]) > summary, .see .more > a:last-child { box-shadow: none; }
+.rows .tx, .see .tx { flex: 1; min-width: 0; }
+.rows .t, .see .t { display: block; font-size: 16px; line-height: 23px; font-weight: 700; }
+.rows .d, .see .d { display: block; font-size: 13px; line-height: 19px; color: var(--text-2); }
+.rows > a::after, .see a::after {
+  content: ''; flex: none; width: 18px; height: 18px; background: currentColor; color: var(--text-3);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center / 24px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center / 24px no-repeat;
+}
+.rows > a::after, .see a::after { -webkit-mask-size: 18px; mask-size: 18px; }
+.rows > a:hover .t, .see a:hover .t { text-decoration: underline; }
+.see details { box-shadow: none; }
+/* 접은 줄 단추(판 Sky202 '다른 순서 8가지 더 보기'): 56, 14/700 주색 글, 아래 꺾쇠 18 */
+.see summary { min-height: 56px; padding: 8px 0; font-size: 14px; line-height: 20px; font-weight: 700; color: var(--accent-ink); }
+.see summary::after { width: 18px; height: 18px; color: var(--accent-ink); -webkit-mask-size: 18px; mask-size: 18px; }
+.see details[open] > summary { display: none; }
+
+/* ---------- 근무표 쪽 판 Sky202 ---------- */
+/* 순서 값 카드: 값 줄 44(이름 14/20 둘째 글 · 값 15/22 굵게) */
+.card.info { padding: 4px 20px; }
+.card.info table.lines th { font-size: 14px; line-height: 20px; font-weight: 400; color: var(--text-2); padding: 12px 12px 12px 0; vertical-align: middle; }
+.card.info table.lines td { font-size: 15px; line-height: 22px; font-weight: 700; padding: 11px 0; vertical-align: middle; }
+.card.info table.lines tr:last-child th, .card.info table.lines tr:last-child td { border-bottom: 0; }
+.card.info table.lines + .note { margin: 0; padding: 12px 0 0; box-shadow: inset 0 1px 0 var(--line); }
+.card.info .note:last-child { padding-bottom: 16px; }
+.card.info + h2 { margin-top: 24px; }
+/* 4주 미리 보기: 흰 카드(안 14 · 10)에 7칸 × 4줄, 칸 48, 날짜 12/16 셋째 글 + 알약 34×22(근무는 근무 색 채움, 쉬는 날은 글만) */
+.card.peek { padding: 14px 10px; }
+.peek .cal { gap: 6px 0; }
+.peek .cal .d { background: none; min-height: 48px; height: 48px; padding: 0; align-items: center; justify-content: center; gap: 2px; }
+.peek .cal .d:hover { transform: none; }
+.peek .cal .d .n { padding: 0; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--text-3); }
+.peek .cal .d .s { width: 34px; height: 22px; padding: 0; border-radius: 11px; font-size: 12px; line-height: 22px; }
+.peek .s.X { background: var(--accent); color: var(--on-accent); }
+.peek .s.O, .peek .s.B { background: none; box-shadow: none; color: var(--text-2); }
+.see + .note { margin: 12px 8px 0; font-size: 13px; line-height: 19px; }
+/* 업종별 쪽 근무 방식 카드: 값 줄 48(4-2절), 카드 제목 h2가 위에 있어 안 여백 20 */
+.card.info.ways { padding: 20px 20px 16px; }
+.card.ways table.lines th { padding: 14px 12px 14px 0; }
+.card.ways table.lines td { padding: 13px 0; }
+.card.ways .note:last-child { padding-bottom: 0; }
+/* 단추 둘 쌓기: 채운 56 + 옅은 48(사이 8), 폭 가득 */
+.btns.stack { flex-direction: column; align-items: stretch; gap: 8px; margin-top: 14px; }
+.btns.stack .btn { display: flex; width: 100%; margin: 0; }
+.btns.stack .btn.light { font-size: 14px; }
+/* 옅은 단추 둘 나란히(인쇄 달력 '하루 당기기 · 밀기', 4-2절) */
+.btns.pair .btn { flex: 1 1 9.5em; min-width: 0; margin: 0; padding: 0 12px; font-size: 14px; }  /* 글자 200%처럼 좁으면 한 줄에 하나씩 */
+/* 나눠 고르는 줄(새-옷-하늘.md 5절): 우물 바탕 알약 안에 고른 칸만 카드색으로 떠요(40 + 위아래 4) */
+.chips.seg { display: flex; flex-wrap: nowrap; gap: 0; padding: 4px; border-radius: 24px; background: var(--surface-2); }
+.chips.seg > .chip { flex: 1 1 0; min-width: 0; min-height: 40px; margin: 0; padding: 0 10px; border-radius: 20px; background: none; color: var(--text-2); font-weight: 600; box-shadow: none; justify-content: center; text-align: center; }
+.chips.seg > .chip[aria-pressed='true'] { background: var(--surface); color: var(--text); font-weight: 700; box-shadow: 0 2px 8px rgba(20, 22, 43, 0.12); }
+/* 앱으로 잇기의 옅은 단추(채운 단추가 쪽에 따로 있을 때): 옅은 주색 카드 위 흰 바탕 52 */
+.cta .btn.light { min-height: 52px; border-radius: 26px; background: var(--surface); color: var(--accent-ink); font-size: 15px; }
+.cta .btn.light svg { width: 16px; height: 16px; }
+
 /* 웹 달력 다음, 앱에서 이어지는 것 */
-.app-next .t { display: block; font-size: 19px; letter-spacing: -0.02em; margin-bottom: 6px; }
+.app-next .t { display: block; font-size: 16px; line-height: 23px; font-weight: 700; color: var(--accent-ink); margin-bottom: 6px; }
+/* 달력 만들기의 앱으로 잇기 카드(옅은 주색 .cta): 채운 단추 '앱 받고 같은 순서 고르기'가 이 쪽의 하나(4-2절) */
+.app-next .btn { display: flex; width: 100%; margin-top: 14px; }
+/* 달력 카드의 일 단추(넘기기 셋 · 바꾸기 · 보내기 · 홈 화면에 더하기)는 옅은 단추 48 */
+.mine-row .btn, .share .btn { flex: none; margin: 0; padding: 0 16px; font-size: 14px; }
+.calnav .btn { flex: 1 1 auto; min-width: 0; margin: 0; padding: 0 12px; font-size: 14px; white-space: nowrap; }
+/* ---------- 길잡이 쪽 판 없음(홈페이지-검색-디자인.md 4-2절, DQ-SW-1) ----------
+   요약 카드('한눈에')는 글 16/26, 글 카드는 구획 제목 h2 18 + 글 15/24, 구획 사이 28, 예시 셈은 우물 상자(모서리 16) 안의 값 줄 44. */
+.card.sum .ticks { gap: 14px; }
+.card.sum .ticks b, .card.sum .ticks span { font-size: 16px; line-height: 26px; }
+.card.sum .ticks span { color: var(--text); }
+.card.sum .ticks li::before { top: 3px; }
+.card.sum .ticks li::after { top: 7px; }
+.card.prose > h2.in-card ~ h2.in-card { margin-top: 28px; }
+.card.prose .note, .card.prose ul.src li { font-size: 15px; line-height: 24px; }
+.card.prose .note { margin: 12px 0 0; }
+.ex-box { margin-top: 12px; padding: 0 16px; border-radius: var(--radius-s); background: var(--surface-2); }
+.ex-box table.lines th, .ex-box table.lines td { padding-top: 11px; padding-bottom: 11px; line-height: 22px; vertical-align: middle; }
+.ex-box table.lines tr:last-child th, .ex-box table.lines tr:last-child td { border-bottom: 0; }
+.ex-box table.lines tr.sum th, .ex-box table.lines tr.sum td { padding-top: 11px; border-bottom: 1px solid var(--line); }
+.ex-box table.lines tr.sum:last-child th, .ex-box table.lines tr.sum:last-child td { border-bottom: 0; }
 .ticks { list-style: none; padding: 0; margin: 10px 0 4px; display: grid; gap: 12px; }
 .ticks li { position: relative; padding-left: 30px; line-height: 1.45; }
 .ticks li::before { content: ''; position: absolute; left: 0; top: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--gold); }
@@ -414,10 +556,10 @@ ul.links li .muted { font-size: 14px; }
 /* ---------- 2.0.0 다듬기 ---------- */
 /* 결과·공휴일 표의 이름 칸은 줄 머리(th scope=row)예요. */
 table.lines th { text-align: left; font-weight: 450; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-.result table.lines th { color: rgba(242, 236, 225, 0.86); border-bottom-color: rgba(255, 255, 255, 0.09); }
+.result table.lines th { padding: 12px 12px 12px 0; color: var(--hero-2); font-weight: 400; border-bottom-color: rgba(255, 255, 255, 0.14); vertical-align: middle; }
 table.lines.info th { white-space: nowrap; color: var(--text-2); padding-right: 14px; }
 table.lines tr.sum th { font-weight: 750; border-bottom: 0; padding-top: 12px; }
-.result table.lines tr.sum th { color: #fff; }
+.result table.lines tr.sum th { color: var(--hero-2); font-weight: 700; padding-top: 12px; }
 table.lines tr.noterow td { text-align: left; white-space: normal; padding-left: 0; }
 /* [I50b-02] 좁은 칸(글자 200%·접은 폴드)에서는 이름 줄 아래에 값: 긴 금액이 이름을 세로로 세우지 않게(디자인 조건 12). 모든 계산기 결과 표. */
 .card { container-type: inline-size; }
@@ -441,10 +583,52 @@ table.lines tr.noterow td { text-align: left; white-space: normal; padding-left:
 tr.past th, tr.past td { color: var(--text-2); }
 tr.past th { font-weight: 400; }
 tr.past th::after { content: ' · 지남'; font-size: 12px; }
-.dday { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
-.dday .muted { flex-basis: 100%; font-size: 14px; }
-.dday .big { margin: 0; }
+/* [SW-007 · DQ-SW-7 답] 맨 위 공휴일 카드: 안 여백 16 · 20, 이름 13/19 옅은 글('다음 공휴일' · 'n년 첫 공휴일'), 수 36/44 900, 날 · 이름 16/24
+   (수와 밑줄을 맞추고 사이 12, 좁으면 아래 줄로). 채워지기 전에도 같은 높이(16 + 19 + 44 + 16 = 95)라 아래가 밀리지 않아요. */
+.card.dday { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; padding: 16px 20px; min-height: 95px; box-sizing: border-box; }
+.dday .l { flex-basis: 100%; font-size: 13px; line-height: 19px; color: var(--text-2); }
+.dday .big { margin: 0; font-size: 36px; line-height: 44px; font-weight: 900; }
+.dday .w { font-size: 16px; line-height: 24px; }
 h2.in-card { font-size: 18px; margin: 0 0 8px; }
+/* ---------- 공휴일 쪽 판 Sky204 ----------
+   날 목록 카드(안 여백 4 · 20, 제목 h2 18/26 + 아래 13/19) 값 줄 48: 날 600 15/22(일요일 빨강 · 토요일 주색, 요일 글자 함께) · 이름 700(대체공휴일 500 옅은 글).
+   사흘 이상 연휴는 옅은 주색 띠(모서리 16, 범위 700 15/22 주색 글 · 이름 13/19 · 흰 알약 26). 교대 근무자라면: 넣는 칸 둘 나란히 → 결과 타일 둘(우물색, 모서리 16). */
+.card.hol-card { padding: 4px 20px; }
+.hol-card h2.in-card { margin: 12px 0 0; line-height: 26px; }
+.hol-card .sub { margin: 2px 0 6px; font-size: 13px; line-height: 19px; color: var(--text-2); }
+table.lines.hol th, table.lines.hol td { height: 48px; padding: 0; vertical-align: middle; font-size: 15px; line-height: 22px; }
+table.lines.hol th { font-weight: 600; white-space: nowrap; }
+table.lines.hol td { padding-left: 12px; font-weight: 700; }
+table.lines.hol td.sub { font-weight: 500; color: var(--text-2); }
+table.lines.hol tr:last-child th, table.lines.hol tr:last-child td { border-bottom: 0; }
+table.lines.hol { --sun: #C92A2A; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) table.lines.hol { --sun: var(--duty); } }
+:root[data-theme='dark'] table.lines.hol { --sun: var(--duty); }
+table.lines.hol tr.sun th { color: var(--sun); }
+table.lines.hol tr.sat th { color: var(--accent-ink); }
+table.lines.hol tr.past th, table.lines.hol tr.past td { color: var(--text-2); font-weight: 400; }
+ul.runs { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+ul.runs li { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: var(--radius-s); background: var(--accent-soft); }
+ul.runs .r { flex: 1; min-width: 0; }
+ul.runs b { display: block; font-size: 15px; line-height: 22px; font-weight: 700; color: var(--accent-ink); }
+ul.runs .r span { display: block; font-size: 13px; line-height: 19px; color: var(--text); }
+ul.runs strong { flex: none; height: 26px; padding: 0 10px; border-radius: 13px; background: var(--surface); color: var(--accent-ink); font-size: 13px; line-height: 26px; font-weight: 700; }
+.note.sec { margin: -4px 8px 12px; line-height: 22px; }
+/* [DQ-SW-7 답 3] 넣는 칸은 카드 안쪽 560 아래 한 줄에 하나씩(순서 → 첫날, 사이 12, shift/ 쪽과 같게), 560부터 나란히(순서 2 : 첫날 1). */
+.hol-split .two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.hol-split .two label { margin-top: 0; }
+@container (min-width: 560px) { .hol-split .two { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
+.tiles { display: flex; gap: 10px; margin-top: 12px; }
+.tile { flex: 1; min-width: 0; border-radius: var(--radius-s); background: var(--surface-2); padding: 12px 14px; }
+.tile .l { display: block; font-size: 13px; line-height: 18px; color: var(--text-2); }
+.tile .v { display: block; font-size: 14px; line-height: 32px; font-weight: 700; }
+.tile .v b { font-size: 24px; margin-right: 1px; }
+.tile .c { display: block; font-size: 12px; line-height: 17px; color: var(--text-3); }
+/* [DQ-SW-7 답 2] 타일 아래 두 줄: 13/20 옅은 글, 이름 700 먹 · 뒤 8, 타일 아래 12 · 두 줄 사이 10, 날 하나가 한 덩이(덩이 안에서 줄이 안 바뀌어요). */
+.hol-list { margin: 12px 0 0; font-size: 13px; line-height: 20px; color: var(--text-2); }
+.hol-list + .hol-list { margin-top: 10px; }
+.hol-list strong { color: var(--text); font-weight: 700; margin-right: 8px; }
+.hol-list .d { white-space: nowrap; }
 /* 2.0.0 가게 세금 날 표: 날 옆(좁으면 아래)에 이름과 한 줄 설명, 왼쪽 맞춤 */
 table.lines.tax td:last-child { text-align: left; white-space: normal; }
 table.lines.tax td b { display: block; font-weight: 650; }
@@ -455,7 +639,7 @@ h2.in-card a { text-decoration: none; }
 .say { display: block; font-size: 13.5px; line-height: 1.5; color: var(--text-2); margin-top: 6px; }
 .say:empty { display: none; }
 .say.warn { color: var(--caution); font-weight: 600; }
-.result .say { color: rgba(242, 236, 225, 0.75); }
+.result .say { color: var(--hero-2); }
 input[aria-invalid] { border-color: var(--caution); }
 /* 칩 묶음의 이름(role=group의 aria-labelledby) */
 .glabel { display: block; font-weight: 650; font-size: 15px; margin: 18px 0 0; }
@@ -463,8 +647,8 @@ input[aria-invalid] { border-color: var(--caution); }
 /* 결과 링크 보내기 */
 .share { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 14px; }
 .share .say { margin: 0; }
-.result .chip { background: rgba(255, 255, 255, 0.07); color: var(--ivory); border-color: rgba(255, 255, 255, 0.2); }
-.result .chip:hover { border-color: rgba(255, 255, 255, 0.4); }
+.result .chip { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; }
+.result .chip:hover { background: rgba(255, 255, 255, 0.2); }
 .chip { min-height: 44px; }
 .chip svg { width: 16px; height: 16px; flex: none; }
 /* 교대 달력: 오늘 근무 큰 글씨, 앞뒤 석 달 */
@@ -495,9 +679,7 @@ input[aria-invalid] { border-color: var(--caution); }
 .mine-row .chip { flex: none; }
 .mine .today-big { font-size: 24px; }
 .mine .today-big .s { font-size: 22px; padding: 2px 12px; }
-.mine .page-hero { padding-top: 74px; padding-bottom: 40px; }
 .mine .page-hero .lead, .mine .page-hero .tags { display: none; }
-.mine .page-hero h1 { font-size: clamp(24px, 5vw, 34px); margin-bottom: 0; }
 .calnav { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 4px; }
 /* 알바: 요일 칩 */
 .wd .chip { min-width: 46px; justify-content: center; }
@@ -506,8 +688,10 @@ input[aria-invalid] { border-color: var(--caution); }
 .btns .btn, .btns .chip { margin: 0; }
 /* 아이폰: 받기 단추 대신 한 줄 */
 .ios-note { display: block; margin-top: 16px; padding: 12px 14px; border-radius: var(--radius-s); background: var(--surface-2); color: var(--text-2); font-size: 14.5px; line-height: 1.5; }
-.cta .ios-note, .hero .ios-note, .final .ios-note { background: rgba(255, 255, 255, 0.08); color: rgba(242, 236, 225, 0.86); }
-.cta .ios-note a, .hero .ios-note a, .final .ios-note a { color: var(--gold-2); }
+.hero .ios-note, .final .ios-note { background: rgba(255, 255, 255, 0.08); color: rgba(242, 236, 225, 0.86); }
+.hero .ios-note a, .final .ios-note a { color: var(--gold-2); }
+.cta .ios-note { background: var(--surface); color: var(--text-2); }
+.cta .ios-note a { color: var(--accent-ink); }
 /* 인쇄는 어두운 모드에서도 흰 종이에 밝은 색으로(검은 여백·흐린 글자 없이). */
 @media print {
   :root:not([data-theme='light']), :root[data-theme='dark'] {
@@ -515,7 +699,7 @@ input[aria-invalid] { border-color: var(--caution); }
     --bg: #ffffff; --surface: #ffffff; --surface-2: #f2eee5; --surface-3: #ebe5d8;
     --text: #15192b; --text-2: #5d6175; --text-3: #676b82;
     --line: rgba(21, 25, 43, 0.1); --line-2: rgba(21, 25, 43, 0.16);
-    --accent: #3f4fd8; --on-accent: #ffffff; --duty: #e05252; --caution: #9a5200;
+    --accent: #3f4fd8; --on-accent: #ffffff; --duty: #e05252; --caution: #8F5A00;
     --chip-D: #2f63e0; --chip-D-on: #ffffff; --chip-E: #ee9417; --chip-E-on: #15192b; --chip-N: #6a4ce0; --chip-N-on: #ffffff;
     --chip-X: #c93838; --chip-X-on: #ffffff; --chip-B: #9aa0ad; --chip-B-on: #15192b;
   }
@@ -563,8 +747,11 @@ ul.src a { color: inherit; }
    안쪽 여백을 줄여 글 상자가 네댓 글자씩 꺾이지 않게. 같은 부품(.btn·.card·.cta·main)을 쓰는 모든 쪽에 같이 적용돼요. */
 @media (max-width: 300px) {
   main { padding: 0 10px 48px; }
-  .card { padding: 16px 14px; }
-  .cta { padding: 22px 14px 0; }
+  .card:not(.see):not(.rows):not(.faq) { padding: 16px 14px; }
+  .card.see, .card.rows, .card.faq { padding: 4px 14px; }
+  .page-hero { padding: 0 14px; }
+  .cta { padding: 20px 14px; }
+  .cta .shot { margin: 18px -14px -20px; }
   .btn { display: flex; width: 100%; max-width: 100%; padding: 13px 12px; font-size: 15px; white-space: normal; text-align: center; }
   .btn svg { display: none; }
 }
