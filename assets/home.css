@@ -51,6 +51,8 @@ body.home::before {
 .hero .lede { margin: 12px 8px 0; font-size: 16px; line-height: 22px; color: var(--text-2); }
 .hero .acts { margin: 22px 8px 0; }
 .hero .acts .btn { display: flex; width: 100%; margin: 0; height: 56px; }
+/* 단추 글이 두 줄이 되면 줄 길이를 고르게('… 무료로 / 받기'처럼 끝줄에 낱말 하나만 남지 않게, DQ-SW-9 폭 320 ㉢) */
+.home .btn { text-wrap: balance; }
 .hero .acts .btn.light { height: 52px; min-height: 52px; margin-top: 10px; font-size: 15px; }
 .trust { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 14px 8px 0; padding: 0; }
 .trust li { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; line-height: 18px; color: var(--text-2); white-space: nowrap; }
@@ -218,6 +220,8 @@ body.home::before {
 .moment .pic { height: 200px; border-radius: 20px; background: var(--surface-2); overflow: hidden; }
 /* 그림은 스토어 화면 사진이라 위 머리글을 넘기고 앱 화면 부분을 보여요(2.3 화면 사진이 나오면 그대로 바꿔 끼움, DQ-SW-9) */
 .moment .pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 56%; }
+/* 2.3 하늘 화면 조각(home-pics.json에 자른 자리가 있는 것)은 자리 200 가운데에 다 보여요(DQ-SW-9 1번). 옛 화면(임시)은 위처럼 가운데 띠만. */
+.moment .pic.sky img { object-fit: contain; object-position: 50% 50%; }
 .moment h3 { margin: 14px 8px 0; font-size: 17px; line-height: 24px; font-weight: 700; }
 .moment p { margin: 2px 8px 0; font-size: 13px; line-height: 19px; color: var(--text-2); }
 .gfoot { display: flex; align-items: center; justify-content: space-between; margin: -12px 0 0 8px; }
@@ -248,7 +252,8 @@ body.home::before {
 .shift-card .tbtn { margin-top: 8px; }
 .quick > p { margin: 2px 0 0; font-size: 13px; line-height: 19px; color: var(--text-2); }
 .quick .row2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; margin-top: 12px; }
-.quick output { font-size: 34px; line-height: 40px; font-weight: 700; letter-spacing: -0.5px; font-variant-numeric: tabular-nums; }
+/* 숫자와 '원'은 한 덩이(줄바꿈 없음). 안 들어가는 좁은 폭(글자 200%의 접은 폭)에서는 숫자를 한 단계(28/34) 줄여요(DQ-SW-9 200% ㉠). */
+.quick output { font-size: 34px; line-height: 40px; font-weight: 700; letter-spacing: -0.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .quick output small { font-size: 18px; font-weight: 700; letter-spacing: 0; }
 .quick .per { font-size: 13px; line-height: 18px; color: var(--text-2); }
 .quick input[type='range'] {
@@ -267,7 +272,7 @@ body.home::before {
 .home .rows { padding: 4px 20px; }
 .home .rows .t { font-size: 15px; line-height: 22px; }
 .home .rows .d { color: var(--text-3); }
-@media (max-width: 299.98px) { .shift-card .top { flex-direction: column; } }
+@media (max-width: 299.98px) { .shift-card .top { flex-direction: column; } .quick output { font-size: 28px; line-height: 34px; } }
 
 /* ---------- 7. 자주 묻는 것: 카드 한 장(줄 60) ---------- */
 .hcard.faq { margin-top: 16px; padding: 4px 20px; }
@@ -291,8 +296,15 @@ body.home::before {
 @media (min-width: 600px) {
   .hero .intro { max-width: 600px; }
   .hero .acts { max-width: 420px; }
-  .try { max-width: 480px; margin-left: auto; margin-right: auto; }
   .moment { width: 286px; }
+}
+/* 600~899(태블릿 세로 · 펼친 폴드): 본문 폭 640 가운데, 카드는 모두 같은 폭(DQ-SW-9 8번 ㉡). 사이트 공통(calc.css)에는 이 구간의 폭 규칙이 없어요(검색 쪽 main은 760).
+   넘기는 카드 줄도 첫 카드가 본문 왼쪽 끝에서 시작해요. */
+@media (min-width: 600px) and (max-width: 899.98px) {
+  .home .wrap { max-width: 664px; }
+  .rail { padding-left: calc((100% - 640px) / 2); padding-right: calc((100% - 640px) / 2); scroll-padding: 0 calc((100% - 640px) / 2); }
+  .fade-x { margin-left: 0; margin-right: 0; }
+  .who-tabs { padding: 0; }
 }
 
 /* ---------- 넓은 화면(900~): 첫 화면 두 단, 다이얼 · 줄 나란히, 약속 넷, 계산기 격자 ---------- */
@@ -318,14 +330,18 @@ body.home::before {
   .who-tabs { padding: 0; flex-wrap: wrap; overflow: visible; }
   .fade-x::after, .who-tabs::after { display: none; }
   .who-card { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: center; padding: 32px 40px; margin-top: 16px; }
-  .who-card .pic { display: block; height: 420px; border-radius: 24px; overflow: hidden; background: var(--surface-2); }
-  .who-card .pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+  /* 그림은 잘리지 않게: 높이 420까지, 폭은 그림 비율대로(DQ-SW-9 4번 '위 머리부터 온전히') */
+  .who-card .pic { display: flex; justify-content: center; align-items: flex-start; }
+  .who-card .pic img { display: block; width: auto; height: auto; max-width: 100%; max-height: 420px; border-radius: 24px; background: var(--surface-2); }
   .who-card h3 { font-size: 28px; line-height: 38px; }
   .rail { padding: 0 max(32px, calc((100vw - 1160px) / 2 + 32px)) 24px; scroll-padding: 0 max(32px, calc((100vw - 1160px) / 2 + 32px)); margin-top: 24px; }
   .gfoot { margin-left: 0; }
   .promise .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
   .pcard { padding: 20px; }
-  .tgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; margin-top: 24px; }
+  /* 나란한 계산기 카드 둘은 같은 높이, 왼쪽 카드의 링크는 카드 맨 아래(DQ-SW-9 8번 ㉠) */
+  .tgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: stretch; margin-top: 24px; }
+  .shift-card { display: flex; flex-direction: column; }
+  .shift-card .tbtn { margin-top: auto; align-self: flex-start; }
   .tgrid > .hcard { margin-top: 0; }
   .tgrid > .rows { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
   .tgrid > .rows > a:nth-last-child(2) { box-shadow: none; }

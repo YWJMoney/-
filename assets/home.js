@@ -242,6 +242,16 @@
     { tab: '가족', tag: '가족과 근무 나누기', h: '아빠 지금 자요?<br>링크 하나로 알아요', img: '10-family', alt: '밤낮 앱의 가족과 나눈 근무 화면', li: [['같이 쉬는 날', '받은 근무표로 서로 겹치는 쉬는 날을 보여 줘요.'], ['지금 자는 중 · 몇 시쯤 깸', '보내는 사람이 링크마다 켜고 꺼요.'], ['내 달력과 오가며', '받은 달력과 내 달력을 한 앱에서 봐요.']], more: null }
   ];
   var whoTabs = $('whoTabs'), whoPanel = $('whoPanel');
+  // 2.3 앱 화면이 있는 사람은 assets/app/sky/who-<이름>(크기는 만든 쪽이 data-sky에 적어요), 없으면 옛 화면(첫 쪽 임시 그림).
+  var whoSky = {};
+  try { whoSky = JSON.parse((whoPanel && whoPanel.getAttribute('data-sky')) || '{}'); } catch (e) { whoSky = {}; }
+  // '·'으로 시작하는 줄이 생기지 않게 '·' 뒤에서만 꺾어요(만든 쪽의 dot_breaks와 같은 규칙).
+  var dots = function (t) { return String(t).replace(/ · /g, '&nbsp;· ').replace(/(\S)·(?=\S)/g, '$1\u2060·<wbr>'); };
+  function whoPic(w) {
+    var k = 'who-' + w.img, s = whoSky[k];
+    var dir = s ? 'assets/app/sky/who-' : 'assets/app/', wh = s || [360, 640];
+    return '<div class="pic"><img src="' + dir + w.img + '-360.webp" srcset="' + dir + w.img + '-360.webp 360w, ' + dir + w.img + '-720.webp 720w" sizes="300px" width="' + wh[0] + '" height="' + wh[1] + '" alt="' + w.alt + '" loading="lazy" decoding="async"></div>';
+  }
   function who(i, focus) {
     var w = WHO[i];
     whoTabs.querySelectorAll('button').forEach(function (b, k) {
@@ -249,10 +259,9 @@
       if (k === i) { if (focus) b.focus(); if (focus !== undefined) b.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); }
     });
     whoPanel.setAttribute('aria-labelledby', 'who-' + i);
-    whoPanel.innerHTML = '<div class="txt"><span class="tag">' + w.tag + '</span><h3>' + w.h + '</h3><ul>' +
-      w.li.map(function (x) { return '<li>' + ICON.check + '<span><b>' + x[0] + '</b><span>' + x[1] + '</span></span></li>'; }).join('') + '</ul>' +
-      (w.more ? '<a class="tbtn" href="' + w.more[0] + '">' + w.more[1] + ICON.chev.replace('<svg ', '<svg class="chev" ') + '</a>' : '') + '</div>' +
-      '<div class="pic"><img src="assets/app/' + w.img + '-360.webp" srcset="assets/app/' + w.img + '-360.webp 360w, assets/app/' + w.img + '-720.webp 720w" sizes="300px" width="360" height="640" alt="' + w.alt + '" loading="lazy" decoding="async"></div>';
+    whoPanel.innerHTML = '<div class="txt"><span class="tag">' + dots(w.tag) + '</span><h3>' + dots(w.h) + '</h3><ul>' +
+      w.li.map(function (x) { return '<li>' + ICON.check + '<span><b>' + dots(x[0]) + '</b><span>' + dots(x[1]) + '</span></span></li>'; }).join('') + '</ul>' +
+      (w.more ? '<a class="tbtn" href="' + w.more[0] + '">' + dots(w.more[1]) + ICON.chev.replace('<svg ', '<svg class="chev" ') + '</a>' : '') + '</div>' + whoPic(w);
   }
   if (whoTabs) {
     whoTabs.innerHTML = WHO.map(function (w, i) { return '<button type="button" role="tab" id="who-' + i + '" aria-controls="whoPanel">' + w.tab + '</button>'; }).join('');
