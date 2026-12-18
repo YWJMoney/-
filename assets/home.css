@@ -273,6 +273,22 @@ body.home::before {
 .home .rows .t { font-size: 15px; line-height: 22px; }
 .home .rows .d { color: var(--text-3); }
 @media (max-width: 299.98px) { .shift-card .top { flex-direction: column; } .quick output { font-size: 28px; line-height: 34px; } }
+/* 순서 띠 셋(DQ-SW-11 ① 답): 카드 둘이 나란할 때만(900~). 이름 13 둘째 글색 · 폭 72, 28칸이 남는 폭을 고르게(칸 12 · 사이 2 · 모서리 3),
+   줄 32 · 사이 8, 띠 아래 12에 범례 한 줄. 칸 색은 휴대폰 그림(.app .d i)과 같은 값. */
+.shift-card .strips { display: none; }
+.strips .srow { display: flex; align-items: center; gap: 8px; height: 32px; }
+.strips .srow + .srow { margin-top: 8px; }
+.strips .sn { flex: none; width: 72px; font-size: 13px; line-height: 18px; color: var(--text-2); white-space: nowrap; }
+.strips .sb { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(28, minmax(0, 1fr)); gap: 2px; }
+.strips .sb i { display: block; height: 12px; border-radius: 3px; background: var(--surface-2); }
+.strips i.D { background: var(--amber-soft); } .strips i.E { background: var(--dusk-soft); } .strips i.N { background: var(--accent); }
+.strips .skey { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 12px 0 0; font-size: 12px; line-height: 17px; color: var(--text-2); }
+.strips .skey i { display: inline-block; width: 8px; height: 8px; border-radius: 4px; }
+.strips .skey i.D { background: var(--amber-soft); } .strips .skey i.E { background: var(--dusk-soft); } .strips .skey i.N { background: var(--accent); }
+/* 쉬는 날은 채운 네모가 아니라 칸 가운데 가는 줄(높이 4 · 모서리 2 · --line-2): 밝은 화면에서 옅은 주간 칸과 밝기가 비슷해 리듬이 흐려지지 않게
+   (둘째 디자인 12-13 답). 밝은 · 어두운 같고, 범례의 쉬는 날도 같은 줄. */
+.strips .sb i.O { height: 4px; border-radius: 2px; align-self: center; background: var(--line-2); }
+.strips .skey i.O { height: 4px; border-radius: 2px; background: var(--line-2); }
 
 /* ---------- 7. 자주 묻는 것: 카드 한 장(줄 60) ---------- */
 .hcard.faq { margin-top: 16px; padding: 4px 20px; }
@@ -329,10 +345,14 @@ body.home::before {
   .fade-x { margin: 24px 0 0; }
   .who-tabs { padding: 0; flex-wrap: wrap; overflow: visible; }
   .fade-x::after, .who-tabs::after { display: none; }
-  .who-card { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: center; padding: 32px 40px; margin-top: 16px; }
+  /* 글(가장 넓어도 440) + 그림 280, 사이 48로 카드 가운데, 그림은 세로 가운데(둘째 디자인 12-13 모음 판정: 글과 그림 사이 250쯤 비던 것) */
+  /* 글 칸은 열 칸 가운데 가장 넓은 글의 폭(home.js가 --who-text로, 440까지): 칸을 바꿔도 그림이 옆으로 움직이지 않아요 */
+  .who-card { display: grid; grid-template-columns: var(--who-text, minmax(0, 440px)) 280px; gap: 48px; justify-content: center; align-items: center; padding: 32px 40px; margin-top: 16px; }
   /* 그림은 잘리지 않게: 높이 420까지, 폭은 그림 비율대로(DQ-SW-9 4번 '위 머리부터 온전히') */
   .who-card .pic { display: flex; justify-content: center; align-items: flex-start; }
-  .who-card .pic img { display: block; width: auto; height: auto; max-width: 100%; max-height: 420px; border-radius: 24px; background: var(--surface-2); }
+  /* 높이 420을 정해 두어 그림이 오기 전에도 width · height 값의 비율대로 자리가 잡혀요(늦게 부르는 칸에서 0 폭으로 접혔다 튀어나오지 않게).
+     비율이 다른 그림이 와도 찌그러지지 않게 contain. */
+  .who-card .pic img { display: block; width: auto; height: 420px; max-width: 100%; object-fit: contain; border-radius: 24px; background: var(--surface-2); }
   .who-card h3 { font-size: 28px; line-height: 38px; }
   .rail { padding: 0 max(32px, calc((100vw - 1160px) / 2 + 32px)) 24px; scroll-padding: 0 max(32px, calc((100vw - 1160px) / 2 + 32px)); margin-top: 24px; }
   .gfoot { margin-left: 0; }
@@ -340,8 +360,9 @@ body.home::before {
   .pcard { padding: 20px; }
   /* 나란한 계산기 카드 둘은 같은 높이, 왼쪽 카드의 링크는 카드 맨 아래(DQ-SW-9 8번 ㉠) */
   .tgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: stretch; margin-top: 24px; }
-  .shift-card { display: flex; flex-direction: column; }
-  .shift-card .tbtn { margin-top: auto; align-self: flex-start; }
+  .shift-card, .quick { display: flex; flex-direction: column; }
+  .shift-card .tbtn, .quick .tbtn { margin-top: auto; align-self: flex-start; }
+  .shift-card .strips { display: block; margin: 16px 0 12px; }
   .tgrid > .hcard { margin-top: 0; }
   .tgrid > .rows { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
   .tgrid > .rows > a:nth-last-child(2) { box-shadow: none; }

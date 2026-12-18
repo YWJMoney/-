@@ -108,10 +108,18 @@ body.sky { background: var(--sky) 0 0 / 100% 300px no-repeat, var(--bg); }
 }
 .site-header .in { max-width: 1160px; margin: 0 auto; height: 60px; padding: 6px 4px 0 16px; display: flex; align-items: center; gap: 8px; }
 .brand { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; color: inherit; text-decoration: none; font-weight: 900; font-size: 18px; line-height: 24px; letter-spacing: -0.3px; }
-.brand svg { width: 28px; height: 28px; flex: none; }
+/* 상표 물결 b(사용자 그림 그대로): 상자 32(1024부터 34) · 받기 띠 38. 밝은 바탕 = 타일(상자를 채움, 모서리 22%, 테두리 · 그림자 없음),
+   어두운 바탕 = 표시(가운데 28 · 30 · 34). 상자가 같아 밝은 · 어두운 사이에 글 자리 · 줄 높이가 안 바뀌어요(둘째 디자인 12-13). */
+.mark { display: inline-grid; place-items: center; flex: none; width: 32px; height: 32px; }
+.mark img { grid-area: 1 / 1; display: block; }
+.mark .lt { width: 100%; height: 100%; border-radius: 22%; }
+.mark .dk { display: none; width: 28px; height: 28px; }
+.dock .mark { width: 38px; height: 38px; }
+.dock .mark .dk { width: 34px; height: 34px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .mark .lt { display: none; } :root:not([data-theme='light']) .mark .dk { display: block; } }
+:root[data-theme='dark'] .mark .lt { display: none; }
+:root[data-theme='dark'] .mark .dk { display: block; }
 svg .dot { fill: var(--dot); }
-.brand:hover .dial-day { transform: rotate(-12deg); }
-.dial-day { transform-origin: 50% 50%; transition: transform 0.6s var(--ease); }
 .site-nav { display: none; margin-left: 16px; gap: 0; }
 .site-nav a { display: inline-flex; align-items: center; height: 48px; padding: 0 14px; color: var(--text-2); text-decoration: none; font-size: 15px; font-weight: 500; }
 .site-nav a:hover { color: var(--text); }
@@ -151,7 +159,8 @@ svg .dot { fill: var(--dot); }
   .crumbs.top { display: none; }
   .site-header .in { height: 64px; padding: 0 32px; }
   .brand { font-size: 20px; }
-  .brand svg { width: 30px; height: 30px; }
+  .brand .mark { width: 34px; height: 34px; }
+  .brand .mark .dk { width: 30px; height: 30px; }
   .site-nav { display: flex; }
   .menu-btn { display: none; }
   .menu { display: none; }
@@ -208,6 +217,11 @@ svg .dot { fill: var(--dot); }
 /* ---------- 본문 ---------- */
 /* 흰 카드 20(안 20 · 옆 12, 그림자 하나, 어두운 화면은 그림자 없음), 구획 제목 h2 18/26 900(위 36). */
 main { max-width: 760px; margin: 0 auto; padding: 0 12px 56px; position: relative; }
+/* 한 단으로 서는 동안(600~1023) 본문 640 가운데(둘째 디자인 12-13 답 (나), 첫 쪽 .home .wrap과 같은 규칙). 머리 글도 같은 폭에 맞춰요. */
+@media (min-width: 600px) and (max-width: 1023.98px) {
+  body.sky main { max-width: 664px; }
+  body.sky .page-hero .in { max-width: 640px; }
+}
 main.tool { margin-top: 16px; }
 h2 { font-size: 18px; line-height: 26px; letter-spacing: -0.2px; margin: 36px 8px 12px; font-weight: 900; }
 h3 { font-size: 17px; letter-spacing: -0.02em; }
@@ -243,6 +257,10 @@ input[type='date'], input[type='time'] { min-height: 56px; font-size: 16px; }
 .well .u { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 14px; line-height: 20px; font-weight: 400; color: var(--text-2); pointer-events: none; }
 .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-top: 14px; }
 .row > div { min-width: 0; }
+/* 날짜 칸 둘: 한국어 꼴(2025. 10. 13.)이 잘리지 않게 카드 안쪽 560 아래에서는 한 줄에 하나씩(DQ-SW-7 ③과 같은 규칙).
+   폭은 화면이 아니라 칸 묶음의 폭으로 재요(넓은 화면 두 단의 왼쪽 카드도 좁아요). */
+.dates { container-type: inline-size; }
+@container (max-width: 559.98px) { .dates > .row { grid-template-columns: minmax(0, 1fr); } }
 input { min-width: 0; }
 .chips + .row, .chips + label { margin-top: 14px; }
 .row > div > label:first-child { margin-top: 0; }
@@ -447,7 +465,6 @@ ul.links li .muted { font-size: 14px; }
   transform: translateY(140%); transition: transform 0.4s var(--ease); visibility: hidden;
 }
 .dock.on { transform: none; visibility: visible; }
-.dock svg.logo, .dock img.logo { width: 34px; height: 34px; flex: none; }
 .dock .t { flex: 1; min-width: 0; }
 .dock .t strong { display: block; font-size: 14px; line-height: 20px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dock .t span { display: block; font-size: 12px; line-height: 17px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -561,6 +578,19 @@ table.lines.info th { white-space: nowrap; color: var(--text-2); padding-right: 
 table.lines tr.sum th { font-weight: 750; border-bottom: 0; padding-top: 12px; }
 .result table.lines tr.sum th { color: var(--hero-2); font-weight: 700; padding-top: 12px; }
 table.lines tr.noterow td { text-align: left; white-space: normal; padding-left: 0; }
+/* 결과 줄은 줄마다 제 폭(둘째 디자인 12-13 14:25): 표의 칸 폭을 모든 줄이 나눠 쓰면 가장 긴 값 하나('44시간 (입사 1년까지 써요)')가
+   값 칸을 넓혀 모든 이름 칸이 좁아져요. 이름 칸이 남는 폭을 다 쓰고 값은 제 폭만(길면 줄의 60%까지 · 그 안에서 줄 바꿈), 날짜는 한 덩이(.nw).
+   사이 24(이름 12 + 값 12)는 그대로예요. 카드 안쪽 280 아래는 아래 @container가 이름 줄 아래 값으로 둬요(I50b-02). 표 뜻(줄 머리 · 칸)은 그대로. */
+.nw { white-space: nowrap; }
+@container (min-width: 280.02px) {
+  .result table.lines, .result table.lines tbody { display: block; }
+  .result table.lines tr { display: flex; align-items: center; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+  .result table.lines tr:last-child, .result table.lines tr.sum { border-bottom: 0; }
+  .result table.lines th, .result table.lines td { border-bottom: 0; }
+  .result table.lines th { flex: 1 1 0; min-width: 0; }
+  .result table.lines td:last-child { flex: 0 1 auto; max-width: 60%; box-sizing: border-box; white-space: normal; overflow-wrap: normal; }
+  .result table.lines tr.noterow td { flex: 1 1 auto; max-width: none; }
+}
 /* [I50b-02] 좁은 칸(글자 200%·접은 폴드)에서는 이름 줄 아래에 값: 긴 금액이 이름을 세로로 세우지 않게(디자인 조건 12). 모든 계산기 결과 표. */
 .card { container-type: inline-size; }
 @container (max-width: 280px) {
@@ -650,6 +680,10 @@ input[aria-invalid] { border-color: var(--caution); }
 /* 결과 링크 보내기 */
 .share { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 14px; }
 .share .say { margin: 0; }
+/* 결과 카드의 글자 단추 '인쇄 · PDF로 저장': 보내기 옆, 누르는 높이 48, 안 서면 둘째 줄 왼쪽(flex-wrap). 종이에는 .share째 숨어요. */
+.share .print { display: inline-flex; align-items: center; min-height: 48px; padding: 0 6px; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; font-size: 14px; line-height: 20px; font-weight: 700; cursor: pointer; }
+.share .print:hover { text-decoration: underline; }
+.share[hidden] { display: none; }
 .result .chip { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; }
 .result .chip:hover { background: rgba(255, 255, 255, 0.2); }
 .chip { min-height: 44px; }
