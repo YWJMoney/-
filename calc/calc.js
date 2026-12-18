@@ -745,7 +745,7 @@
   // (referrer)와 꼬리표(utm_source)는 여기서 무리로만 바꾸고 보내지 않아요. 쿠키 · 머리 없이(no-referrer) 글 본문 하나라 미리 묻기도 없어요.
   // 보내기 시작하는 날(한국 날짜): 3.22 7일 줄 시행일, 처리방침 페이지의 r322-p7과 같아야 해요(tools/legal_dates.py가 함께 옮기고
   // test/site-pages.test.mjs가 봐요). 비어 있으면 보내지 않아요. 서버도 그 전에는 받고 버려요(깃발 site.pages). 목록은 서버 site-pages.js와 같아요.
-  B.PG_FROM = '';
+  B.PG_FROM = '2026-12-25';
   B.PG_URL = 'https://api.bamnat.app/api/site/page';
   B.PG_KINDS = ['home', 'calc', 'shift', 'work', 'print', 'form', 'guide', 'holiday', 'other'];
   B.PG_SRCS = ['google', 'naver', 'daum', 'bing', 'search', 'social', 'app', 'inside', 'direct', 'other'];
