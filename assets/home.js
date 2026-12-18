@@ -252,6 +252,29 @@
     var dir = s ? 'assets/app/sky/who-' : 'assets/app/', wh = s || [360, 640];
     return '<div class="pic"><img src="' + dir + w.img + '-360.webp" srcset="' + dir + w.img + '-360.webp 360w, ' + dir + w.img + '-720.webp 720w" sizes="300px" width="' + wh[0] + '" height="' + wh[1] + '" alt="' + w.alt + '" loading="lazy" decoding="async"></div>';
   }
+  function whoTxt(w) {
+    return '<div class="txt"><span class="tag">' + dots(w.tag) + '</span><h3>' + dots(w.h) + '</h3><ul>' +
+      w.li.map(function (x) { return '<li>' + ICON.check + '<span><b>' + dots(x[0]) + '</b><span>' + dots(x[1]) + '</span></span></li>'; }).join('') + '</ul>' +
+      (w.more ? '<a class="tbtn" href="' + w.more[0] + '">' + dots(w.more[1]) + ICON.chev.replace('<svg ', '<svg class="chev" ') + '</a>' : '') + '</div>';
+  }
+  // 넓은 화면 글 칸 = 열 칸 가운데 가장 넓은 글의 폭(440까지). 보이지 않는 자리에 칸마다 그려 글자 끝을 재요(글꼴이 온 뒤 · 폭이 바뀌면 다시).
+  function whoWidth() {
+    if (!whoPanel || !(document.documentElement.clientWidth >= 900)) return;
+    var probe = document.createElement('div');
+    probe.className = whoPanel.className;
+    probe.setAttribute('aria-hidden', 'true');
+    probe.style.cssText = 'position:absolute;left:-9999px;top:0;width:2000px;display:block;visibility:hidden;padding:0';
+    document.body.appendChild(probe);
+    var max = 0;
+    WHO.forEach(function (w) {
+      probe.innerHTML = whoTxt(w);
+      var t = probe.firstChild; t.style.display = 'inline-block';
+      var left = t.getBoundingClientRect().left, walk = document.createTreeWalker(t, NodeFilter.SHOW_TEXT), n;
+      while ((n = walk.nextNode())) { var r = document.createRange(); r.selectNodeContents(n); [].forEach.call(r.getClientRects(), function (x) { max = Math.max(max, x.right - left); }); }
+    });
+    document.body.removeChild(probe);
+    if (max > 0) whoPanel.style.setProperty('--who-text', Math.min(440, Math.ceil(max) + 1) + 'px');
+  }
   function who(i, focus) {
     var w = WHO[i];
     whoTabs.querySelectorAll('button').forEach(function (b, k) {
@@ -259,9 +282,7 @@
       if (k === i) { if (focus) b.focus(); if (focus !== undefined) b.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); }
     });
     whoPanel.setAttribute('aria-labelledby', 'who-' + i);
-    whoPanel.innerHTML = '<div class="txt"><span class="tag">' + dots(w.tag) + '</span><h3>' + dots(w.h) + '</h3><ul>' +
-      w.li.map(function (x) { return '<li>' + ICON.check + '<span><b>' + dots(x[0]) + '</b><span>' + dots(x[1]) + '</span></span></li>'; }).join('') + '</ul>' +
-      (w.more ? '<a class="tbtn" href="' + w.more[0] + '">' + dots(w.more[1]) + ICON.chev.replace('<svg ', '<svg class="chev" ') + '</a>' : '') + '</div>' + whoPic(w);
+    whoPanel.innerHTML = whoTxt(w) + whoPic(w);
   }
   if (whoTabs) {
     whoTabs.innerHTML = WHO.map(function (w, i) { return '<button type="button" role="tab" id="who-' + i + '" aria-controls="whoPanel">' + w.tab + '</button>'; }).join('');
@@ -272,6 +293,10 @@
       if (go !== undefined) { e.preventDefault(); who(go, true); }
     });
     who(0);
+    whoWidth();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(whoWidth);
+    var wt = null;
+    window.addEventListener('resize', function () { clearTimeout(wt); wt = setTimeout(whoWidth, 150); });
   }
 
   /* ---------- 5. 근무 날의 모든 순간: 넘기는 카드 + '1 / 9'와 앞 · 다음 ---------- */

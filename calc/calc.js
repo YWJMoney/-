@@ -206,12 +206,27 @@
     return Math.max(0, tax - kid);
   };
   // 월 실수령: 세전 − 4대보험 − 근로소득세 − 지방소득세(소득세의 10%, 10원 미만 버림).
+  // share: 근로자가 고른 간이세액표 비율 80 · 100 · 120(소득세법 시행령 제194조 제1항). 10원 미만은 버려요(앱 core SlipTax cut10).
   F.takeHome = function (o) {
     var g = Math.max(0, Math.floor(o.gross || 0)), free = Math.min(Math.max(0, Math.floor(o.free || 0)), g), taxable = g - free;
+    var share = o.share === 80 || o.share === 120 ? o.share : 100;
     var x = F.insurance(taxable, o.day, o.off), tax = F.incomeTax(taxable, o.family || 1, o.kids || 0, o.day);
+    if (tax && share !== 100) tax = Math.floor(tax * share / 100 / 10) * 10;
     var local = tax ? Math.floor(tax / 100) * 10 : 0;
     var ded = x.pension + x.health + x.care + x.employment + (tax || 0) + local;
-    return { gross: g, free: free, taxable: taxable, ins: x, tax: tax, local: local, ded: ded, net: g - ded, notes: x.notes.slice() };
+    return { gross: g, free: free, taxable: taxable, share: share, ins: x, tax: tax, local: local, ded: ded, net: g - ded, notes: x.notes.slice() };
+  };
+  // 실수령 → 세전(기능 견줌 D): 실수령이 target 이상이 되는 가장 작은 세전 월급(10원 단위). o는 takeHome과 같은 값(gross 빼고).
+  // 간이세액표 칸이 바뀌는 곳에서는 세전이 늘어도 실수령이 조금 줄 수 있어(세액 계단), 둘로 나눠 찾은 뒤 3만 원 안쪽을 거꾸로 훑어요.
+  F.grossFor = function (target, o) {
+    target = Math.floor(target || 0);
+    if (target <= 0) return 0;
+    var net = function (g) { var x = {}; for (var k in o) x[k] = o[k]; x.gross = g; return F.takeHome(x).net; };
+    var lo = Math.floor(target / 10), hi = lo * 2 + 100000;
+    while (net(hi * 10) < target) hi *= 2;
+    while (lo < hi) { var mid = Math.floor((lo + hi) / 2); if (net(mid * 10) >= target) hi = mid; else lo = mid + 1; }
+    for (var k = lo - 1; k >= Math.max(1, lo - 3000); k--) if (net(k * 10) >= target) lo = k;
+    return lo * 10;
   };
   // 주휴: 1주 소정근로 15시간 이상이면 min(분 ÷ 5, 8시간). 한 달은 365 ÷ 7 ÷ 12 = 약 4.345주.
   F.WEEKS = 365 / 7 / 12;
@@ -220,6 +235,11 @@
     var hol = weekMin >= 900 ? Math.min(Math.floor(weekMin / 5), 480) : 0;
     var pay = hol / 60 * wage, monthHours = Math.round((weekMin + hol) / 60 * F.WEEKS);
     return { weekMin: weekMin, holMin: hol, pay: pay, monthPay: pay * F.WEEKS, monthHours: monthHours, monthTotal: monthHours * wage };
+  };
+  // 월급 → 시급(기능 견줌 I): 월급 ÷ 월 유급 시간(1주 근무 + 주휴, × 4.345주. 주 40시간이면 209시간). 월급에는 주휴가 들어 있어요.
+  F.hourlyOfMonth = function (month, weekMin) {
+    var hours = F.juhyu(1, weekMin).monthHours;
+    return { hours: hours, hourly: month > 0 && hours > 0 ? month / hours : 0 };
   };
   // 알바 월급. mode: none(안 뗌)·biz(3.3%)·ins(4대보험). weeks: 한 달 주 수(기본 4.345, 이번 달 달력이면 그달 날 수 ÷ 7).
   // 주 15시간 미만은 국민연금·건강보험이 빠지고, 고용보험은 3개월 넘게 일하면 떼요(고용보험법 제10조, 시행령 제3조).
@@ -268,6 +288,13 @@
     var employment = off.employment ? 0 : B.cut10(pay, ur / 2 + F.STABILITY);
     return { pension: pension, health: health, care: care, employment: employment, total: pension + health + care + employment,
       pensionRate: pr / 2, healthRate: hr / 2, employmentRate: ur / 2 + F.STABILITY };
+  };
+  // 월급 실수령의 회사 부담(기능 견줌 C): 국민연금 · 건강 · 장기요양은 근로자 몫과 같아요(같은 기준소득 · 보수월액을 반씩,
+  // 건강보험 상한 · 하한도 같음). 고용보험은 실업급여 몫 + 고용안정 · 직업능력개발 0.25%(150명 미만). 산재는 업종마다라 빼요.
+  F.employerOfPay = function (th, day) {
+    var ur = th.ins.employmentRate, employment = th.ins.employment ? B.cut10(th.taxable, ur / 2 + F.STABILITY) : 0;
+    var total = th.ins.pension + th.ins.health + th.ins.care + employment;
+    return { pension: th.ins.pension, health: th.ins.health, care: th.ins.care, employment: employment, total: total, cost: th.gross + total, employmentRate: ur / 2 + F.STABILITY };
   };
   // o: { month: 'YYYY-MM', wage, days: [[요일 1(월)~7(일), 출근 분, 퇴근 분], …], breaks: 법정 휴게 빼기, insured: 4대보험, shortOff: 주 15시간 미만이면 연금·건강 빼기 }
   // 그달 날마다 그 요일 근무를 더하고(시간 × 시급, 원 미만 반올림), 주휴는 1주 15시간 이상이면 min(1주 분 ÷ 5, 8시간) × 그달 일요일 수
@@ -356,6 +383,22 @@
   // 기본급만을 흔한 시수(180·209·226·243)로 나눈 값과 3% 안에서 맞는지 봐요(앱 core SlipRules의 시수 거꾸로 찾기와 같은 방법).
   F.SLIP = { ext: [1.5, 1.0], night: [0.5, 0], hol: [1.5, 1.0], hol8: [2.0, 1.0] };
   F.HOURS = [180, 209, 226, 243];
+  // 고정 연장수당(포괄, 기능 견줌 J): 고정 금액이 몇 시간치 연장인지(통상시급 × 1.5, 5명 미만은 × 1.0 근로기준법 제11조),
+  // want(그달 실제 연장 · 야간 · 휴일을 제56조대로 셈한 합)보다 적으면 그 차이(short).
+  F.fixedOT = function (o) {
+    if (!(o.fixed > 0) || !(o.hourly > 0)) return null;
+    var hours = Math.round(o.fixed / (o.hourly * (o.small ? 1 : 1.5)) * 10) / 10, want = Math.round(o.want || 0);
+    return { fixed: Math.round(o.fixed), hours: hours, want: want, short: Math.max(0, want - Math.round(o.fixed)) };
+  };
+  // 사장님께 물을 글(기능 견줌 K): 명세서가 이 식보다 적은 줄만, 근거 조문과 함께 한 덩이. 보내지 않고 복사만 해요.
+  F.askText = function (items, o) {
+    var hm = function (m) { m = Math.round(m); return Math.floor(m / 60) + '시간' + (m % 60 ? ' ' + (m % 60) + '분' : ''); };
+    var lines = (items || []).filter(function (x) { return x.mult > 0 && x.paid != null && Math.round(x.paid) < x.want - Math.max(100, x.want * 0.005); })
+      .map(function (x) { return '- ' + x.name + ' ' + hm(x.minutes) + ' × 통상시급 ' + B.won(o.hourly) + ' × ' + Math.round(x.mult * 100) + '%면 ' + B.won(x.want) + '인데 명세서에는 ' + B.won(x.paid) + '이에요.'; });
+    if (o.fixed > 0 && o.short > 0) lines.push('- 고정 연장수당 ' + B.won(o.fixed) + '은 ' + B.fmt(o.hours) + '시간치인데, 이번 달 연장 · 야간 · 휴일수당을 셈하면 ' + B.won(o.want) + '이라 ' + B.won(o.short) + '이 모자라요.');
+    if (!lines.length) return null;
+    return ['안녕하세요. 이번 달 급여명세서를 보다가 여쭤봐요.'].concat(lines, ['근로기준법 제56조(연장 · 야간 · 휴일 근로)대로 셈해 본 것이라, 통상임금에 드는 수당과 월 기준시간을 어떻게 정하셨는지 알려 주실 수 있을까요? 감사합니다.']).join('\n');
+  };
   F.slip = function (o) {
     var mult = F.SLIP[o.kind][o.small ? 1 : 0], want = Math.round(o.minutes / 60 * o.hourly * mult);
     var r = { mult: mult, want: want, diff: Math.round(o.paid) - want, ok: Math.abs(Math.round(o.paid) - want) <= Math.max(100, want * 0.005) };
@@ -432,16 +475,32 @@
     }
     return out;
   };
+  // 단시간 근로자 연차(기능 견줌 F): 통상 근로자 연차 일수 × (1주 소정시간 ÷ 40) × 8시간, 1시간 미만은 1시간(근로기준법
+  // 제18조 제2항, 시행령 제9조 제1항 별표 2). 1주 15시간 미만은 연차 없음(제18조 제3항). 40시간 이상은 하루 8시간 그대로.
+  F.leaveHours = function (days, weekHours) {
+    if (!(days > 0)) return 0;
+    if (!(weekHours < 40)) return Math.round(days * 8 * 100) / 100;
+    if (weekHours < 15) return 0;
+    return Math.ceil(Math.round(days * weekHours / 40 * 8 * 1e6) / 1e6);
+  };
+  // 연차수당(기능 견줌 E): 남은 연차 시간 × 통상시급(근로기준법 제60조). 원 미만 반올림.
+  F.leavePay = function (hours, hourly) { return hours > 0 && hourly > 0 ? Math.round(hours * hourly) : 0; };
   // 퇴직금(근로자퇴직급여 보장법 제8조): 1일 평균임금 × 30 × 재직일수 ÷ 365. 평균임금은 퇴직 전 3개월 임금(상여·연차수당은 3/12) ÷ 그 날수,
   // 통상임금이 더 높으면 통상임금(근로기준법 제2조 제2항). 달력으로 만 1년이 되어야 생겨요.
   F.severance = function (o) {
     if (!o.hire || !o.last || o.hire > o.last) return null;
     var days = D.between(o.hire, o.last) + 1, retire = D.plusDays(o.last, 1);
-    var n3 = Math.max(1, D.between(D.plusMonths(retire, -3), retire));
-    var total = o.monthPay * 3 + (o.bonus || 0) * 3 / 12 + (o.leavePay || 0) * 3 / 12;
-    var avg = Math.round(total / n3), ordinary = Math.round(o.ordinaryDaily || 0), daily = Math.max(avg, ordinary);
+    // exDays · exPay: 석 달 안의 빼는 기간(근로기준법 시행령 제2조 제1항)과 그동안 받은 임금. 석 달이 다 빠지면 그 기간이 시작되기
+    // 전 석 달로 셈해야 해서(고용노동부 행정해석) 여기서는 셈하지 않아요(allOut).
+    var full3 = Math.max(1, D.between(D.plusMonths(retire, -3), retire)), exDays = Math.min(Math.max(0, Math.floor(o.exDays || 0)), full3);
+    var n3 = full3 - exDays, allOut = n3 <= 0;
+    var total = o.monthPay * 3 - (exDays ? Math.max(0, o.exPay || 0) : 0) + (o.bonus || 0) * 3 / 12 + (o.leavePay || 0) * 3 / 12;
+    var avg = allOut ? 0 : Math.round(total / n3), ordinary = Math.round(o.ordinaryDaily || 0), daily = Math.max(avg, ordinary);
     var fullYear = !(D.plusYears(o.hire, 1) > retire);
-    return { days: days, n3: n3, total: total, avg: avg, daily: daily, byOrdinary: ordinary > avg, fullYear: fullYear, amount: fullYear ? Math.round(daily * 30 * days / 365) : 0 };
+    var out = { days: days, n3: allOut ? 0 : n3, total: total, avg: avg, daily: daily, byOrdinary: ordinary > avg, fullYear: fullYear, amount: fullYear && !allOut ? Math.round(daily * 30 * days / 365) : 0 };
+    if (exDays) { out.exDays = exDays; out.full3 = full3; }
+    if (allOut) out.allOut = true;
+    return out;
   };
 
   // ---------- 2.0.0 (검토 I50b-04) 그만두거나 쉴 때 ----------
@@ -681,6 +740,64 @@
     B.phoneSend(location, spStore || { getItem: function () { throw new Error('none'); }, setItem: function () {} }, fetch.bind(G), null, typeof navigator !== 'undefined' ? navigator : null);
   }
 
+  // ---------- 쪽 종류 · 들어온 곳 · 앱 받기 ----------
+  // 쪽을 열 때마다와 '앱 받기'를 누를 때 쪽 종류 · 들어온 곳 무리 · 일 세 값만 회사 서버에 보내요(처리방침 3.22 1-15항 P45, 7일 줄). 앞 쪽 주소
+  // (referrer)와 꼬리표(utm_source)는 여기서 무리로만 바꾸고 보내지 않아요. 쿠키 · 머리 없이(no-referrer) 글 본문 하나라 미리 묻기도 없어요.
+  // 보내기 시작하는 날(한국 날짜): 3.22 7일 줄 시행일, 처리방침 페이지의 r322-p7과 같아야 해요(tools/legal_dates.py가 함께 옮기고
+  // test/site-pages.test.mjs가 봐요). 비어 있으면 보내지 않아요. 서버도 그 전에는 받고 버려요(깃발 site.pages). 목록은 서버 site-pages.js와 같아요.
+  B.PG_FROM = '';
+  B.PG_URL = 'https://api.bamnat.app/api/site/page';
+  B.PG_KINDS = ['home', 'calc', 'shift', 'work', 'print', 'form', 'guide', 'holiday', 'other'];
+  B.PG_SRCS = ['google', 'naver', 'daum', 'bing', 'search', 'social', 'app', 'inside', 'direct', 'other'];
+  B.pageKind = function (p) {
+    p = String(p || '');
+    if (p === '/' || p === '/index.html') return 'home';
+    var m = /^\/(calc|shift|form|guide|holiday)\/(?:(work|print)\/)?/.exec(p);
+    return !m ? 'other' : m[1] === 'shift' && m[2] ? m[2] : m[1];
+  };
+  B.pageSrc = function (ref, search) {
+    var u = '', h = '', app;
+    try { u = String(new URLSearchParams(search || '').get('utm_source') || '').toLowerCase(); } catch (e) {}
+    if (/^bamnat/.test(u)) return 'app';
+    ref = String(ref || '');
+    if (!ref) return u ? 'other' : 'direct';
+    // 안드로이드 앱이 연 쪽은 앱 이름이 앞 쪽 주소예요(구글 앱 · 네이버 앱 · 다음 앱 · 카카오톡 · 밤낮).
+    app = /^android-app:\/\/([a-z0-9_.]+)/i.exec(ref);
+    if (app) {
+      h = app[1].toLowerCase();
+      return /^com\.bamnat\./.test(h) ? 'app' : /^com\.google\.android\.(googlequicksearchbox|gm)$/.test(h) ? 'google' : h === 'com.nhn.android.search' ? 'naver'
+        : h === 'net.daum.android.daum' ? 'daum' : /^com\.(kakao\.talk|instagram\.android|facebook\.katana|twitter\.android)$/.test(h) || h === 'com.nhn.android.band' ? 'social' : 'other';
+    }
+    try { h = new URL(ref).hostname.toLowerCase(); } catch (e) { return 'other'; }
+    var on = function (re) { return re.test(h); };
+    if (h === 'bamnat.app' || h === 'www.bamnat.app') return 'inside';
+    if (on(/(^|\.)google\.[a-z.]+$/)) return 'google';
+    if (on(/(^|\.)(blog|cafe|kin|in|post)\.naver\.com$/) || on(/(^|\.)(cafe|blog)\.daum\.net$/)) return 'social';
+    if (on(/(^|\.)naver\.com$/)) return 'naver';
+    if (on(/(^|\.)daum\.net$/)) return 'daum';
+    if (on(/(^|\.)bing\.com$/)) return 'bing';
+    if (on(/(^|\.)(duckduckgo\.com|zum\.com|ecosia\.org|baidu\.com|chatgpt\.com|perplexity\.ai|claude\.ai|copilot\.microsoft\.com)$/) || on(/(^|\.)(yahoo|yandex)\.[a-z.]+$/)) return 'search';
+    if (on(/(^|\.)(facebook\.com|instagram\.com|t\.co|x\.com|twitter\.com|youtube\.com|youtu\.be|threads\.net|band\.us|kakao\.com|tiktok\.com|linkedin\.com|reddit\.com|tistory\.com|brunch\.co\.kr)$/)) return 'social';
+    return 'other';
+  };
+  // store: 탭 저장소(sessionStorage). 그 탭이 처음 들어온 곳(bn_src)을 두어 앱 받기는 그 무리로 세요(못 쓰면 그 쪽의 무리로).
+  B.pageSend = function (loc, d, post, now, nav, store, ev) {
+    try {
+      if (!B.PG_FROM || B.kstDay(now || new Date()) < B.PG_FROM) return false;
+      if (!loc || loc.hostname !== 'bamnat.app' || (nav && nav.webdriver) || (ev !== 'open' && ev !== 'app_get')) return false;
+      var s = B.pageSrc(d && d.referrer, loc.search), first = '';
+      try { first = store.getItem('bn_src') || ''; if (!first && s !== 'inside') store.setItem('bn_src', s); } catch (e) { first = ''; }
+      if (ev === 'app_get' && B.PG_SRCS.indexOf(first) >= 0) s = first;
+      post(B.PG_URL, { method: 'POST', credentials: 'omit', keepalive: true, cache: 'no-store', referrerPolicy: 'no-referrer', body: 'k=' + B.pageKind(loc.pathname) + '&s=' + s + '&e=' + ev }).catch(function () {});
+      return true;
+    } catch (e) { return false; }
+  };
+  var pgStore = null;
+  if (hasDoc && typeof fetch === 'function') {
+    try { pgStore = sessionStorage; } catch (e) { pgStore = null; }
+    B.pageSend(location, document, fetch.bind(G), null, typeof navigator !== 'undefined' ? navigator : null, pgStore, 'open');
+  }
+
   // ---------- 칸·칩·결과 표 ----------
   B.$ = function (id) { return hasDoc ? document.getElementById(id) : null; };
   // 칸 아래 한 줄 안내(범위·숫자 아님·금액 읽어 주기). 칸 바로 뒤에 저절로 생겨요.
@@ -747,11 +864,29 @@
     });
     return B.chips(box, function (v) { onPick(+v); });
   };
+  // 최저시급 알림: 시급을 넣는 계산기(주휴 · 알바 · 한 주 · 사장님 인건비 · 야간수당)가 같은 줄을 써요. 수습 3개월 안(1년 이상
+  // 계약, 단순노무 아님)은 시간급 최저임금액에서 100분의 10을 뺀 금액까지 될 수 있어요(최저임금법 제5조 제2항, 시행령 제3조).
+  B.minWageNote = function (w, year) {
+    var min = B.rateOn(B.dayOf(year)).minimumHourlyWage;
+    if (!min || !w || w >= min) return null;
+    var p = Math.ceil(min * 0.9);
+    return { note: year + '년 최저시급 ' + B.won(min) + '보다 낮아요.' + (w >= p
+      ? ' 1년 이상 계약한 수습 3개월 안이면 90%(' + B.won(p) + ')까지 줄 수 있지만, 단순노무 일은 수습이어도 100%예요(최저임금법 제5조 제2항).'
+      : ' 수습 90%(' + B.won(p) + ')보다도 낮아요.'), warn: 1 };
+  };
+  // 날짜(2026. 10. 13. · 1월 1일, 괄호까지)는 한 덩이로 둬요: 좁은 이름 칸에서 '(2026. / 10. 13.)'처럼 줄 사이에서 나뉘지 않게.
+  // 태그 · 속성 안은 건드리지 않아요.
+  B.DATE_CHUNK = /\(?\d{4}\. ?\d{1,2}\. ?\d{1,2}\.\)?|\(?\d{4}\. ?\d{1,2}\.\)?|\(?\d{1,2}월 \d{1,2}일\)?/g;
+  B.dateChunks = function (html) {
+    return String(html).split(/(<[^>]*>)/).map(function (s, i) {
+      return i % 2 ? s : s.replace(B.DATE_CHUNK, function (m) { return '<span class="nw">' + m + '</span>'; });
+    }).join('');
+  };
   // 결과 표: [이름, 값, 꾸밈] 줄과 { note: '…' } 줄. 이름은 줄 머리(th)라 화면 낭독기가 '이름 – 값'으로 읽어요.
   B.rows = function (list) {
     return list.filter(Boolean).map(function (r) {
       if (r.note) return '<tr class="noterow"><td colspan="2" class="note' + (r.warn ? ' warn' : '') + '">' + r.note + '</td></tr>';
-      return '<tr' + (r[2] ? ' class="' + r[2] + '"' : '') + '><th scope="row">' + r[0] + '</th><td>' + (r[1] == null ? '' : r[1]) + '</td></tr>';
+      return '<tr' + (r[2] ? ' class="' + r[2] + '"' : '') + '><th scope="row">' + B.dateChunks(r[0]) + '</th><td>' + (r[1] == null ? '' : B.dateChunks(r[1])) + '</td></tr>';
     }).join('');
   };
   // 입력값을 주소 꼬리에 두어 '결과 링크 보내기'로 나눠요(서버로는 아무것도 가지 않아요).
@@ -826,7 +961,25 @@
   };
   B.shareButton = function (btn, title) {
     var msg = document.createElement('span'); msg.className = 'say'; msg.setAttribute('aria-live', 'polite');
-    btn.insertAdjacentElement('afterend', msg);
+    var row = btn.parentElement;
+    if (row && row.classList.contains('share')) row.appendChild(msg); else btn.insertAdjacentElement('afterend', msg);
+    // 같은 줄의 '인쇄 · PDF로 저장'은 브라우저 인쇄(종이 모양은 @media print). 결과가 없으면(큰 숫자 '-') 보내기 · 인쇄 줄을 숨겨요.
+    var pr = row && row.querySelector('.print');
+    if (pr) pr.addEventListener('click', function () { window.print(); });
+    var card = btn.closest && btn.closest('.result'), big = card && card.querySelector('.big');
+    if (row && row.classList.contains('share') && big) {
+      // 세금 표를 기다리는 동안(.pending, SE-012)은 끝 모양대로 자리를 잡아 둬요: 숨기지 않고 안 보이게만(자료가 와도 카드 높이 그대로).
+      var sync = function () {
+        var pend = card.classList.contains('pending');
+        row.hidden = !pend && /^-?$/.test(big.textContent.trim());
+        row.style.visibility = pend ? 'hidden' : '';
+      };
+      if (typeof MutationObserver !== 'undefined') {
+        new MutationObserver(sync).observe(big, { childList: true, characterData: true, subtree: true });
+        new MutationObserver(sync).observe(card, { attributes: true, attributeFilter: ['class'] });
+      }
+      sync();
+    }
     btn.addEventListener('click', function () {
       var u = location.href;
       if (navigator.share) navigator.share({ title: title, url: u }).catch(function () {});
@@ -855,7 +1008,7 @@
     }
     B.relink();
     // 받기를 누르는 그때의 설정을 실어요(계산하며 바뀐 시급·순서).
-    document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[data-play]'); if (a) a.href = B.playLink(a.dataset.play, a.dataset.medium); }, true);
+    document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[data-play]'); if (a) { a.href = B.playLink(a.dataset.play, a.dataset.medium); if (typeof fetch === 'function') B.pageSend(location, document, fetch.bind(G), null, typeof navigator !== 'undefined' ? navigator : null, pgStore, 'app_get'); } }, true);
     document.querySelectorAll('input[data-money]').forEach(B.money);
     B.ui();
   });
@@ -903,7 +1056,16 @@
         dock.classList.toggle('on', on); dock.setAttribute('aria-hidden', on ? 'false' : 'true');
         dock.querySelectorAll('a, button').forEach(function (el) { el.tabIndex = on ? 0 : -1; });
       };
-      if (app) new IntersectionObserver(function (e) { passed = !e[0].isIntersecting && e[0].boundingClientRect.bottom <= 0; upd(); }).observe(app);
+      if (app) {
+        new IntersectionObserver(function (e) { passed = !e[0].isIntersecting && e[0].boundingClientRect.bottom <= 0; upd(); }).observe(app);
+        // 단추에 걸치지 않고 건너뛰면(맨 위로 · 홈 키 · 상태 줄 누르기) IntersectionObserver가 부르지 않아 띠가 남았어요.
+        // 굴릴 때도 한 프레임에 한 번 단추 자리를 따져요.
+        var tick = false;
+        window.addEventListener('scroll', function () {
+          if (tick) return; tick = true;
+          requestAnimationFrame(function () { tick = false; var p = app.getBoundingClientRect().bottom <= 0; if (p !== passed) { passed = p; upd(); } });
+        }, { passive: true });
+      }
       var x = dock.querySelector('[data-close]');
       if (x) x.addEventListener('click', function () { shut = true; try { sessionStorage.setItem(KEY, '1'); } catch (e) {} upd(); });
       document.addEventListener('focusin', function (e) { if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) { typing = true; upd(); } });
