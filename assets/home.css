@@ -238,6 +238,14 @@ body.home::before {
 .pcard p { margin: 2px 0 0; font-size: 13px; line-height: 19px; color: var(--text-2); }
 @media (max-width: 299.98px) { .promise .cards { grid-template-columns: 1fr; } }
 
+/* ---------- 사장님이라면: 카드 둘(720부터 나란히) ---------- */
+.boss-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 16px; }
+.boss-grid > .hcard { display: flex; flex-direction: column; margin-top: 0; padding: 20px 20px 14px; }
+.boss-grid h3 { margin: 10px 0 0; font-size: 17px; line-height: 24px; font-weight: 700; }
+.boss-grid p { margin: 4px 0 0; font-size: 13px; line-height: 19px; color: var(--text-2); }
+.boss-grid .tbtn { margin-top: auto; align-self: flex-start; }
+@media (min-width: 720px) { .boss-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; } .boss-grid.one { grid-template-columns: minmax(0, 1fr); } }
+
 /* ---------- 6. 무료 도구: 교대 근무 달력 카드 → 주휴수당 카드 → 길 줄 열(줄 64) ---------- */
 .tgrid { margin-top: 16px; }
 .tgrid > .hcard:first-child { margin-top: 0; }
