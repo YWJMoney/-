@@ -125,6 +125,8 @@ svg .dot { fill: var(--dot); }
 .site-nav a:hover { color: var(--text); }
 .site-nav a[aria-current='page'] { color: var(--text); font-weight: 700; }
 .site-header .grow { flex: 1; }
+/* '사장님 로그인' 글 링크: 가로 줄이 보이는 1024부터 '앱 받기' 바로 왼쪽(아래 폭은 전체 메뉴의 줄). 머리의 본문 색(하늘 위 대비). */
+.site-header .boss-login { display: none; }
 .get {
   display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
   background: var(--accent); color: var(--on-accent); text-decoration: none; font-weight: 700; font-size: 14px;
@@ -162,6 +164,7 @@ svg .dot { fill: var(--dot); }
   .brand .mark { width: 34px; height: 34px; }
   .brand .mark .dk { width: 30px; height: 30px; }
   .site-nav { display: flex; }
+  .site-header .boss-login { display: inline-flex; align-items: center; height: 48px; padding: 0 14px; color: var(--text); text-decoration: none; font-size: 15px; font-weight: 500; white-space: nowrap; }
   .menu-btn { display: none; }
   .menu { display: none; }
 }

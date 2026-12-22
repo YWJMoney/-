@@ -357,5 +357,15 @@
     };
     new IntersectionObserver(function (e) { st.app = !e[0].isIntersecting && e[0].boundingClientRect.bottom <= 0; upd(); }).observe(appBtn);
     new IntersectionObserver(function (e) { st.fin = e[0].isIntersecting || e[0].boundingClientRect.bottom <= 0; upd(); }).observe(finalBtn);
+    // 단추에 걸치지 않고 한 번에 건너뛰면(End · 맨 위로) IntersectionObserver가 부르지 않아요(calc.js와 같이 굴릴 때도 한 프레임에 한 번).
+    var tick = false;
+    window.addEventListener('scroll', function () {
+      if (tick) return; tick = true;
+      requestAnimationFrame(function () {
+        tick = false;
+        var app = appBtn.getBoundingClientRect().bottom <= 0, fin = finalBtn.getBoundingClientRect().top < window.innerHeight;
+        if (app !== st.app || fin !== st.fin) { st.app = app; st.fin = fin; upd(); }
+      });
+    }, { passive: true });
   }
 })();
