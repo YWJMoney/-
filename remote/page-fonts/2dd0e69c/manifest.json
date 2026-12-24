@@ -1,0 +1,27 @@
+{
+ "version": "2dd0e69c",
+ "source": "github.com/orioncactus/pretendard",
+ "sourceSha256": "9599f12fd42fc0bce1cd50b47a0c022e108d7aa64dd0d1bb0ed44f3282d900b4",
+ "license": "SIL OFL 1.1",
+ "reserved": "Pretendard",
+ "weights": [
+  400,
+  800
+ ],
+ "fonts": {
+  "a": {
+   "family": "BN Sans",
+   "file": "bn-sans-a.woff2",
+   "letters": 1220,
+   "bytes": 146652,
+   "sha256": "c6a92590443f50b79724e0aad8b814f4f7d22919fc1023a68afbef418c709616"
+  },
+  "b": {
+   "family": "BN Sans Rest",
+   "file": "bn-sans-b.woff2",
+   "letters": 1348,
+   "bytes": 191380,
+   "sha256": "43a862b16939c68cdb6a09182380e7cb63f6f7a1768e7a17e01ff92ddb82b0d5"
+  }
+ }
+}

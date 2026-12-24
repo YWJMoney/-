@@ -1050,9 +1050,9 @@
     var dock = document.getElementById('dock');
     if (dock && !document.body.classList.contains('home') && 'IntersectionObserver' in window) {
       var app = document.querySelector('[data-app]'), passed = false, typing = false, KEY = 'bamnat.dock.x';
-      var shut = false; try { shut = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+      var dockShut = false; try { dockShut = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
       var upd = function () {
-        var on = passed && !typing && !shut;
+        var on = passed && !typing && !dockShut;
         dock.classList.toggle('on', on); dock.setAttribute('aria-hidden', on ? 'false' : 'true');
         dock.querySelectorAll('a, button').forEach(function (el) { el.tabIndex = on ? 0 : -1; });
       };
@@ -1067,7 +1067,7 @@
         }, { passive: true });
       }
       var x = dock.querySelector('[data-close]');
-      if (x) x.addEventListener('click', function () { shut = true; try { sessionStorage.setItem(KEY, '1'); } catch (e) {} upd(); });
+      if (x) x.addEventListener('click', function () { dockShut = true; try { sessionStorage.setItem(KEY, '1'); } catch (e) {} upd(); });
       document.addEventListener('focusin', function (e) { if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) { typing = true; upd(); } });
       document.addEventListener('focusout', function () { typing = false; setTimeout(upd, 150); });
     }
