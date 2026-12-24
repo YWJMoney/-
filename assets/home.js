@@ -233,7 +233,7 @@
     { tab: '교대 근무자', tag: '교대 근무자', h: '근무 순서만 고르면<br>몇 년치가 한 번에', img: '01-calendar', alt: '밤낮 앱의 한 달 근무 달력', li: [['3조2교대·4조2교대·4조3교대·주야비휴', '순서와 첫날만 고르면 달력이 채워져요.'], ['근무마다 다른 알람', '주간·야간마다 다른 시각, 쉬는 날엔 조용해요.'], ['야간·휴일 수당까지', '이번 달 예상 월급을 미리 봐요.']], more: ['shift/', '내 교대 순서로 달력 만들어 보기'] },
     { tab: '간호사·병원', tag: '매달 바뀌는 듀티표', h: '근무표 나오는 날,<br>찍으면 한 달 끝', img: '02-roster', alt: '밤낮 앱의 근무표 사진 넣기 화면', li: [['사진·엑셀·PDF 근무표', '열면 내 줄을 찾아 달력에 넣어요.'], ['헷갈리는 날은 따로', '바로 고칠 수 있게 짚어 줘요.'], ['나이트 뒤 잘 시간', '오늘 하루 줄에 낮잠까지 들어가요.']], more: ['form/duty/', '듀티표 예시 보기'] },
     { tab: '직장인', tag: '일근·사무직', h: '야근·연차·공휴일을<br>한 달력에', img: '12-leave', alt: '밤낮 앱의 남은 연차 화면', li: [['연차는 저절로', '입사일만 넣으면 생기는 날·없어지는 날까지.'], ['야근·특근은 그 자리에서', '날짜를 눌러 적으면 이번 달 월급에 들어가요.'], ['공휴일·대체공휴일', '내 달력에 함께 보여요.']], more: ['calc/salary/', '월급 실수령액 계산하기'] },
-    { tab: '알바', tag: '알바·시급', h: '일한 시간만 적으면<br>주휴까지 이번 달 월급', img: '05-pay', alt: '밤낮 앱의 이번 달 예상 월급 화면', li: [['일한 날과 시간', '출퇴근 시각을 적으면 이번 달 시간이 쌓여요.'], ['주휴수당은 주마다', '주 15시간을 넘긴 주를 따져 더해요.'], ['3.3%·4대보험 뺀 금액', '통장에 들어올 돈을 미리 봐요.']], more: ['calc/alba/', '알바 월급 계산하기'] },
+    { tab: '알바', tag: '알바·시급', h: '일한 시간만 적으면<br>주휴까지 이번 달 월급', img: '05-pay', alt: '밤낮 앱의 이번 달 예상 월급 화면', li: [['일한 날과 시간', '출퇴근 시각을 적으면 이번 달 시간이 쌓여요.'], ['주휴수당은 주마다', '주 15시간을 넘긴 주를 따져 더해요.'], ['세금·4대보험 뺀 금액', '통장에 들어올 돈을 미리 봐요.']], more: ['calc/alba/', '알바 월급 계산하기'] },
     { tab: '현장', boss: true, tag: '현장·프리랜서', h: '어느 현장 며칠,<br>일당까지 달력에', img: '09-field', alt: '밤낮 앱의 현장 일정·일당 화면', li: [['일한 날·현장·일당', '칸마다 적으면 이번 달 번 돈이 한눈에.'], ['받을 돈 챙기기', '아직 못 받은 돈을 따로 보여 줘요.'], ['계약금·잔금까지', '건마다 받은 돈과 남은 돈을 나눠 적어요.']], more: ['calc/daily/', '일당 세금 계산하기'] },
     { tab: '가게', boss: true, tag: '가게를 하는 분', h: '오늘 매출과 쉬는 날을<br>한 달력에', img: '14-ledger', alt: '밤낮 앱의 가계부 화면', li: [['결제 수단별 매출', '카드·현금·배달로 나눠 적고, 마감 시재도 맞춰 봐요.'], ['카드 대금 들어온 날', '그날 카드 매출이 입금됐는지 표시해요.'], ['부가세·종합소득세', '세금 낼 달을 달력에서 미리 알려 줘요.']], more: ['calc/shop/', '쉬는 날로 하루 매출 목표 계산하기'] },
     { tab: '투자', tag: '주식·ETF·코인', h: '사고판 날과 그날 손익을<br>달력 한 칸에', img: '01-calendar', alt: '밤낮 앱의 한 달 달력', li: [['매매 기록', '국내·해외 주식, ETF, 코인을 사고판 날에 적어요.'], ['그날 손익', '달력 칸마다 수익과 손실이 보여요.'], ['넣은 돈도 함께', '입금한 날도 같은 달력에 남아요.']], more: null },
@@ -321,7 +321,7 @@
     };
     var go = function (dir) { var c = cards[Math.max(0, Math.min(cards.length - 1, at() + dir))]; rail.scrollTo({ left: c.offsetLeft - rail.firstElementChild.offsetLeft, behavior: reduce ? 'auto' : 'smooth' }); };
     prev.onclick = function () { go(-1); }; next.onclick = function () { go(1); };
-    var tick = 0; rail.addEventListener('scroll', function () { cancelAnimationFrame(tick); tick = requestAnimationFrame(mark); }, { passive: true });
+    var railTick = 0; rail.addEventListener('scroll', function () { cancelAnimationFrame(railTick); railTick = requestAnimationFrame(mark); }, { passive: true });
     window.addEventListener('resize', mark); mark();
   }
 
