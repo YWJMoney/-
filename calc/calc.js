@@ -159,12 +159,16 @@
 
   // ---------- 공식 (앱과 같은 식) ----------
   var F = B.f;
-  // 3.3% 원천징수: 소득세 3%(10원 미만 버림) + 지방소득세 그 10%(10원 미만 버림).
-  F.withholding = function (amount) {
+  // 사업소득 원천징수(소득세법 제129조 제1항 제3호, 법률 제22151호): 돈을 주는 날이 2026-12-31까지면 소득세 3%, 2027-01-01부터 2%.
+  // 의료보건 용역 · 보험모집 · 방문판매 · 음료배달(keeps)은 3% 그대로. 지방소득세는 그 10%. 앱 core Withholding과 같은 식(각각 10원 미만 버림).
+  F.BIZ_LOWERED = '2027-01-01';
+  F.bizPercent = function (paidOn, keeps) { return keeps || paidOn < F.BIZ_LOWERED ? 3 : 2; };
+  F.withholding = function (amount, paidOn, keeps) {
     amount = Math.floor(amount);
-    if (!(amount > 0)) return { income: 0, local: 0, total: 0 };
-    var income = floor10(amount * 3 / 100), local = floor10(income / 10);
-    return { income: income, local: local, total: income + local };
+    var percent = F.bizPercent(paidOn, keeps);
+    if (!(amount > 0)) return { percent: percent, income: 0, local: 0, total: 0 };
+    var income = floor10(amount * percent / 100), local = floor10(income / 10);
+    return { percent: percent, income: income, local: local, total: income + local };
   };
   // 근로자 몫 4대보험. off: { pension, health, employment } 중 빼는 줄(주 15시간 미만 등).
   F.insurance = function (taxable, day, off) {
@@ -241,13 +245,13 @@
     var hours = F.juhyu(1, weekMin).monthHours;
     return { hours: hours, hourly: month > 0 && hours > 0 ? month / hours : 0 };
   };
-  // 알바 월급. mode: none(안 뗌)·biz(3.3%)·ins(4대보험). weeks: 한 달 주 수(기본 4.345, 이번 달 달력이면 그달 날 수 ÷ 7).
+  // 알바 월급. mode: none(안 뗌)·biz(사업소득 원천징수, day에 받는 돈)·ins(4대보험). weeks: 한 달 주 수(기본 4.345, 이번 달 달력이면 그달 날 수 ÷ 7).
   // 주 15시간 미만은 국민연금·건강보험이 빠지고, 고용보험은 3개월 넘게 일하면 떼요(고용보험법 제10조, 시행령 제3조).
   F.alba = function (o) {
     var weekMin = Math.round(o.weekMin), hol = weekMin >= 900 ? Math.min(Math.floor(weekMin / 5), 480) : 0;
     var hours = o.monthWorkMin != null ? Math.round((o.monthWorkMin + hol * o.weeks) / 60) : Math.round((weekMin + hol) / 60 * (o.weeks || F.WEEKS));
     var gross = hours * o.wage, out = { weekMin: weekMin, holMin: hol, hours: hours, gross: gross, mode: o.mode, notes: [] };
-    if (o.mode === 'biz') { out.w = F.withholding(gross); out.ded = out.w.total; }
+    if (o.mode === 'biz') { out.w = F.withholding(gross, o.day, o.keeps); out.ded = out.w.total; }
     else if (o.mode === 'ins') {
       var short = weekMin < 900;
       out.short = short;
@@ -1050,9 +1054,9 @@
     var dock = document.getElementById('dock');
     if (dock && !document.body.classList.contains('home') && 'IntersectionObserver' in window) {
       var app = document.querySelector('[data-app]'), passed = false, typing = false, KEY = 'bamnat.dock.x';
-      var shut = false; try { shut = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+      var dockShut = false; try { dockShut = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
       var upd = function () {
-        var on = passed && !typing && !shut;
+        var on = passed && !typing && !dockShut;
         dock.classList.toggle('on', on); dock.setAttribute('aria-hidden', on ? 'false' : 'true');
         dock.querySelectorAll('a, button').forEach(function (el) { el.tabIndex = on ? 0 : -1; });
       };
@@ -1067,7 +1071,7 @@
         }, { passive: true });
       }
       var x = dock.querySelector('[data-close]');
-      if (x) x.addEventListener('click', function () { shut = true; try { sessionStorage.setItem(KEY, '1'); } catch (e) {} upd(); });
+      if (x) x.addEventListener('click', function () { dockShut = true; try { sessionStorage.setItem(KEY, '1'); } catch (e) {} upd(); });
       document.addEventListener('focusin', function (e) { if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) { typing = true; upd(); } });
       document.addEventListener('focusout', function () { typing = false; setTimeout(upd, 150); });
     }
