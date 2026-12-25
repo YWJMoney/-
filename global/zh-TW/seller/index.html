@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>賣家資訊</title>
+<link rel="canonical" href="https://bamnat.app/global/zh-TW/seller/">
+<link rel="alternate" hreflang="ko" href="https://bamnat.app/global/ko/seller/">
+<link rel="alternate" hreflang="en" href="https://bamnat.app/global/en/seller/">
+<link rel="alternate" hreflang="ja" href="https://bamnat.app/global/ja/seller/">
+<link rel="alternate" hreflang="zh-TW" href="https://bamnat.app/global/zh-TW/seller/">
+<style>
+:root {
+  --bg: #F4F1EA; --surface: #FFFFFF; --surface-2: #F4F1EA; --text: #14162B; --text-2: #4B4F66; --text-3: #676B82;
+  --line: #ECE8DF; --accent: #2F3BD0; --accent-soft: #E6E8FF; --accent-ink: #1C2690; --dot: #FFB020;
+  --shadow: 0 10px 30px rgba(20, 22, 43, 0.08); --bar: #F4F1EA;
+  --sky: radial-gradient(120% 100% at 88% 0%, #FFCB66 0%, #FFE3AE 26%, rgba(244, 241, 234, 0) 66%);
+  --font: 'PingFang TC', 'Noto Sans TC', 'Noto Sans CJK TC', 'Microsoft JhengHei', 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0A0C1F; --surface: #15193A; --surface-2: #1C2150; --text: #F1F2FA; --text-2: #B9BDD6; --text-3: #9499B8;
+    --line: #262B55; --accent: #93A0FF; --accent-soft: #232A66; --accent-ink: #C9D0FF; --dot: #FFC766;
+    --shadow: none; --bar: #0A0C1F;
+    --sky: radial-gradient(120% 100% at 88% 0%, #3B44C4 0%, #1B1F5E 30%, rgba(10, 12, 31, 0) 68%);
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 76px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0; padding-top: 60px; background: var(--sky) 0 0 / 100% 300px no-repeat, var(--bg); color: var(--text);
+  font: 16px/27px var(--font); word-break: normal; overflow-wrap: break-word;
+}
+main { max-width: 680px; margin: 0 auto; padding: 8px 20px 96px; }
+a { color: var(--accent-ink); text-underline-offset: 3px; }
+b, strong { font-weight: 700; }
+code { font-size: 14px; }
+h1 { margin: 12px 0 0; font-size: 28px; line-height: 36px; font-weight: 900; letter-spacing: -0.4px; }
+main > p.muted { margin: 10px 0 0; font-size: 14px; line-height: 22px; color: var(--text-2); }
+main > h1 + p.muted {
+  margin-top: 16px; padding: 18px 20px; border-radius: 28px; background: var(--surface); box-shadow: var(--shadow);
+  font-size: 14px; line-height: 22px; color: var(--text-2);
+}
+.muted { color: var(--text-2); }
+h2 { margin: 48px 0 10px; font-size: 22px; line-height: 30px; font-weight: 900; letter-spacing: -0.3px; }
+h2.lg-sub { margin-top: 36px; font-size: 18px; line-height: 26px; font-weight: 800; letter-spacing: -0.2px; }
+h3 { margin: 28px 0 8px; font-size: 17px; line-height: 25px; font-weight: 700; }
+p, li { font-size: 16px; line-height: 27px; }
+p { margin: 10px 0 0; }
+ol, ul { margin: 10px 0 0; padding-left: 22px; }
+li { margin: 6px 0 0; }
+li::marker { color: var(--text-3); }
+h2.lg-glance-h {
+  margin: 28px 0 0; padding: 22px 20px 6px; border-radius: 28px 28px 0 0; background: var(--surface); box-shadow: var(--shadow);
+  clip-path: inset(-40px -40px 0 -40px); font-size: 20px; line-height: 28px;
+}
+.lg-glance-b { margin: 0; padding: 0 20px 22px 42px; border-radius: 0 0 28px 28px; background: var(--surface); box-shadow: var(--shadow); clip-path: inset(0 -40px -50px -40px); }
+.lg-glance-b, .lg-glance-b p, .lg-glance-b li { font-size: 15px; line-height: 25px; }
+.lg-glance-b li { margin-top: 10px; }
+.lg-glance-b li:first-child { margin-top: 2px; }
+details { margin: 12px 0 0; border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); padding: 0 20px; }
+details > summary {
+  display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 12px 0; cursor: pointer; list-style: none;
+  font-size: 15px; line-height: 22px; font-weight: 700; color: var(--text);
+}
+details > summary::-webkit-details-marker { display: none; }
+details > summary::after {
+  content: ""; flex: none; margin-left: auto; width: 8px; height: 8px; border: solid var(--text-2); border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+details[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+details[open] { padding-bottom: 16px; }
+table { width: 100%; margin: 14px 0 0; border-collapse: separate; border-spacing: 0; background: var(--surface); border-radius: 20px; box-shadow: var(--shadow); overflow: hidden; }
+th, td { text-align: left; vertical-align: top; padding: 12px 14px; font-size: 15px; line-height: 25px; box-shadow: inset 0 -1px 0 var(--line); }
+tr:last-child > td { box-shadow: none; }
+th { font-size: 13px; line-height: 19px; font-weight: 600; color: var(--text-3); }
+@media (max-width: 699px) {
+  table.lg-rows, table.lg-rows tbody, table.lg-rows tr, table.lg-rows td { display: block; width: auto; }
+  table.lg-rows { background: none; box-shadow: none; border-radius: 0; overflow: visible; }
+  table.lg-rows tr.lg-head { display: none; }
+  table.lg-rows tr { margin: 12px 0 0; padding: 4px 20px; border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); }
+  table.lg-rows td { padding: 12px 0; box-shadow: inset 0 -1px 0 var(--line); }
+  table.lg-rows td:last-child { box-shadow: none; }
+  table.lg-rows td[data-label]::before { content: attr(data-label); display: block; margin-bottom: 2px; font-size: 12px; line-height: 18px; font-weight: 600; color: var(--text-3); }
+  table.lg-kv, table.lg-kv tbody, table.lg-kv tr, table.lg-kv th, table.lg-kv td { display: block; width: auto; }
+  table.lg-kv { padding: 4px 20px; }
+  table.lg-kv tr { padding: 12px 0; box-shadow: inset 0 -1px 0 var(--line); }
+  table.lg-kv tr:last-child { box-shadow: none; }
+  table.lg-kv th { padding: 0 0 2px; font-size: 12px; line-height: 18px; box-shadow: none; }
+  table.lg-kv td { padding: 0; box-shadow: none; }
+}
+.lg-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 20; height: 60px; transition: background-color .2s, box-shadow .2s; }
+.lg-bar.on { background: var(--bar); box-shadow: inset 0 -1px 0 var(--line); }
+.lg-in { display: flex; align-items: center; gap: 8px; height: 60px; max-width: 680px; margin: 0 auto; padding: 0 8px 0 12px; }
+.lg-brand { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; min-width: 48px; padding: 0 8px; color: var(--text); text-decoration: none; font-size: 18px; line-height: 24px; font-weight: 900; letter-spacing: -0.3px; flex: none; }
+.lg-brand svg { width: 28px; height: 28px; flex: none; }
+.lg-brand .dot { fill: var(--dot); }
+.lg-now { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 15px; line-height: 22px; font-weight: 700; color: var(--text); }
+.lg-bar.on .lg-name { display: none; }
+.lg-bar:not(.on) .lg-now { visibility: hidden; }
+.lg-toc-btn {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 12px; border: 0; border-radius: 24px; background: none;
+  color: var(--text); font: 700 15px/22px var(--font); cursor: pointer; flex: none;
+}
+.lg-toc-btn svg, .lg-top svg, .lg-x svg, .lg-more svg { width: 20px; height: 20px; flex: none; }
+.lg-progress { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--accent); border-radius: 0 2px 2px 0; }
+.lg-bar:not(.on) .lg-progress { display: none; }
+.lg-top {
+  position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 15; width: 52px; height: 52px; border: 0; border-radius: 26px;
+  display: flex; align-items: center; justify-content: center; background: var(--surface-2); color: var(--text); cursor: pointer;
+  box-shadow: 0 10px 30px rgba(20, 22, 43, 0.16);
+}
+.lg-sheet {
+  position: fixed; inset: auto 0 0 0; width: 100%; max-width: 560px; max-height: 84vh; margin: 0 auto; padding: 8px 8px calc(16px + env(safe-area-inset-bottom));
+  border: 0; border-radius: 28px 28px 0 0; background: var(--surface); color: var(--text); overflow: auto;
+}
+.lg-sheet::backdrop { background: rgba(10, 12, 31, 0.45); }
+.lg-sheet .lg-grip { display: block; width: 36px; height: 4px; margin: 4px auto 6px; border-radius: 2px; background: var(--line); }
+.lg-sheet header { display: flex; align-items: center; padding: 0 4px 6px 12px; }
+.lg-sheet h2 { margin: 0; flex: 1; font-size: 20px; line-height: 28px; }
+.lg-x { width: 48px; height: 48px; border: 0; border-radius: 24px; background: none; color: var(--text); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.lg-list, .lg-list ul { list-style: none; margin: 0; padding: 0; }
+.lg-list li { margin: 0; font-size: 15px; line-height: 22px; }
+.lg-list .lg-row { display: flex; align-items: center; border-radius: 16px; }
+.lg-list a { flex: 1; min-width: 0; display: flex; align-items: center; min-height: 48px; padding: 13px 12px; color: var(--text); text-decoration: none; font-size: 15px; line-height: 22px; }
+.lg-list .lg-row.now { background: var(--accent-soft); }
+.lg-list .lg-row.now > a { color: var(--accent-ink); font-weight: 700; }
+.lg-list .lg-n { flex: none; font-size: 13px; line-height: 19px; color: var(--text-3); }
+.lg-more { flex: none; width: 48px; height: 48px; border: 0; background: none; color: var(--text-2); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.lg-more[aria-expanded='true'] svg { transform: rotate(180deg); }
+.lg-list ul a { padding-left: 28px; font-size: 14px; line-height: 21px; color: var(--text-2); }
+.lg-side { display: none; }
+@media (min-width: 900px) {
+  .lg-in { max-width: 960px; }
+  .lg-toc-btn { display: none; }
+  .lg-side {
+    display: block; position: fixed; top: 76px; left: max(24px, calc(50% - 480px)); width: 240px; max-height: calc(100vh - 96px); overflow: auto;
+    padding: 4px 0 24px;
+  }
+  .lg-side .lg-list a { min-height: 44px; padding: 11px 12px; font-size: 14px; line-height: 21px; }
+  main { margin-left: max(304px, calc(50% - 200px)); margin-right: auto; }
+}
+@media print { .lg-bar, .lg-top, .lg-side, .lg-sheet { display: none !important; } body { background: #fff; color: #000; } }
+body { padding-top: 0; }
+@media (min-width: 900px) { main { margin-left: auto; } }
+.gl-top { padding-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; }
+.gl-top b { margin-right: auto; padding: 12px 0; font-size: 18px; }
+.gl-top a, .gl-top span { display: inline-flex; align-items: center; min-height: 48px; padding: 0 8px; font-size: 14px; }
+.gl-top span { color: var(--text-2); }
+@media (max-width: 699px) { table.lg-kv tr.lg-head { display: none; } }
+</style>
+</head>
+<body>
+<main>
+<nav class="gl-top"><b>Bamnat</b><a href="https://bamnat.app/global/ko/seller/" lang="ko" hreflang="ko">한국어</a><a href="https://bamnat.app/global/en/seller/" lang="en" hreflang="en">English</a><a href="https://bamnat.app/global/ja/seller/" lang="ja" hreflang="ja">日本語</a><span aria-current="page">繁體中文</span></nav>
+<h1>賣家資訊</h1>
+<p class="muted">版本 G-1.0 · 2026 年 12 月 25 日</p>
+<h2 id="s1">1. 賣家</h2>
+<table class="lg-kv">
+<tr class="lg-head"><th scope="col">項目</th><th scope="col">內容</th></tr>
+<tr><th scope="row">賣家</th><td>Bamnat</td></tr>
+<tr><th scope="row">代表人兼負責人</th><td>YANG WON JUN</td></tr>
+<tr><th scope="row">地址</th><td>105-ho, 2-dong, 179 Ansan 1-gil, Yeosu-si, Jeonnam-Gwangju, Republic of Korea</td></tr>
+<tr><th scope="row">電話</th><td>+82 10-5787-8820（韓文，韓國時間平日 10~17 時）</td></tr>
+<tr><th scope="row">電子郵件</th><td>yoj0790@naver.com（韓文、英文、日文、中文）</td></tr>
+<tr><th scope="row">事業者登記號碼（韓國）</th><td>327-25-02565</td></tr>
+<tr><th scope="row">通訊販售業申報號碼（韓國）</th><td>제2026-전남여수-0424호</td></tr>
+</table>
+<h2 id="s2">2. 販售內容與價格</h2>
+<table class="lg-kv">
+<tr class="lg-head"><th scope="col">項目</th><th scope="col">內容</th></tr>
+<tr><th scope="row">販售內容</th><td>排班行事曆 App Bamnat 的付費功能：基本版、進階版、高級版訂閱（月、年），以及一年通行證</td></tr>
+<tr><th scope="row">價格</th><td>方案畫面和 Google Play 付款畫面顯示的金額（含稅。在美國等另外加稅的地區，付款前會顯示稅額）</td></tr>
+<tr><th scope="row">其他費用</th><td>網路通訊費</td></tr>
+<tr><th scope="row">付款方式</th><td>你在 Google Play 登錄的付款方式</td></tr>
+<tr><th scope="row">付款時間</th><td>訂閱在購買時付款，之後每月或每年付款。有試用時，從試用結束時開始。一年通行證在購買時付款一次</td></tr>
+<tr><th scope="row">提供時間</th><td>付款完成後立即提供</td></tr>
+<tr><th scope="row">需要的裝置</th><td>Android 8.0 以上的手機</td></tr>
+</table>
+<h2 id="s3">3. 取消與退款</h2>
+<ul>
+<li>訂閱在你取消之前會自動延續。你隨時可以從 App 的方案畫面 ›「在 Play 管理或取消訂閱」取消，已付款的期間結束前仍可使用。</li>
+<li>一年通行證不會自動續訂。</li>
+<li>付費功能與說明不同或無法正常運作時，我們會依你居住國家的法律修正或退款。</li>
+<li>改變心意時，可以在付款日起 7 日內提出。如果已經開始使用，可能會受到限制。在台灣，7 日內即使已經使用也會全額退款。在英國則為 14 日。</li>
+</ul>
+<h2 id="s4">4. 申訴與詢問</h2>
+<ul>
+<li>請從 App 的 設定 › 說明與客服 › 聯絡客服，或上方的電子郵件告訴我們。你用繁體中文、英文、日文或韓文書寫，我們就用同一種語言回覆。通常在 3 日（韓國工作日）內回覆，最遲 15 日內回覆。</li>
+<li>服務條款：<a href="https://bamnat.app/global/zh-TW/terms/">https://bamnat.app/global/zh-TW/terms/</a></li>
+<li>隱私權政策：<a href="https://bamnat.app/global/zh-TW/privacy/">https://bamnat.app/global/zh-TW/privacy/</a></li>
+</ul>
+</main>
+</body>
+</html>

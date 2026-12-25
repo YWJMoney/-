@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bamnat Privacy Policy (outside Korea)</title>
+<link rel="canonical" href="https://bamnat.app/global/en/privacy/">
+<link rel="alternate" hreflang="ko" href="https://bamnat.app/global/ko/privacy/">
+<link rel="alternate" hreflang="en" href="https://bamnat.app/global/en/privacy/">
+<link rel="alternate" hreflang="ja" href="https://bamnat.app/global/ja/privacy/">
+<link rel="alternate" hreflang="zh-TW" href="https://bamnat.app/global/zh-TW/privacy/">
+<style>
+:root {
+  --bg: #F4F1EA; --surface: #FFFFFF; --surface-2: #F4F1EA; --text: #14162B; --text-2: #4B4F66; --text-3: #676B82;
+  --line: #ECE8DF; --accent: #2F3BD0; --accent-soft: #E6E8FF; --accent-ink: #1C2690; --dot: #FFB020;
+  --shadow: 0 10px 30px rgba(20, 22, 43, 0.08); --bar: #F4F1EA;
+  --sky: radial-gradient(120% 100% at 88% 0%, #FFCB66 0%, #FFE3AE 26%, rgba(244, 241, 234, 0) 66%);
+  --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0A0C1F; --surface: #15193A; --surface-2: #1C2150; --text: #F1F2FA; --text-2: #B9BDD6; --text-3: #9499B8;
+    --line: #262B55; --accent: #93A0FF; --accent-soft: #232A66; --accent-ink: #C9D0FF; --dot: #FFC766;
+    --shadow: none; --bar: #0A0C1F;
+    --sky: radial-gradient(120% 100% at 88% 0%, #3B44C4 0%, #1B1F5E 30%, rgba(10, 12, 31, 0) 68%);
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 76px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0; padding-top: 60px; background: var(--sky) 0 0 / 100% 300px no-repeat, var(--bg); color: var(--text);
+  font: 16px/27px var(--font); word-break: keep-all; overflow-wrap: break-word;
+}
+main { max-width: 680px; margin: 0 auto; padding: 8px 20px 96px; }
+a { color: var(--accent-ink); text-underline-offset: 3px; }
+b, strong { font-weight: 700; }
+code { font-size: 14px; }
+h1 { margin: 12px 0 0; font-size: 28px; line-height: 36px; font-weight: 900; letter-spacing: -0.4px; }
+main > p.muted { margin: 10px 0 0; font-size: 14px; line-height: 22px; color: var(--text-2); }
+main > h1 + p.muted {
+  margin-top: 16px; padding: 18px 20px; border-radius: 28px; background: var(--surface); box-shadow: var(--shadow);
+  font-size: 14px; line-height: 22px; color: var(--text-2);
+}
+.muted { color: var(--text-2); }
+h2 { margin: 48px 0 10px; font-size: 22px; line-height: 30px; font-weight: 900; letter-spacing: -0.3px; }
+h2.lg-sub { margin-top: 36px; font-size: 18px; line-height: 26px; font-weight: 800; letter-spacing: -0.2px; }
+h3 { margin: 28px 0 8px; font-size: 17px; line-height: 25px; font-weight: 700; }
+p, li { font-size: 16px; line-height: 27px; }
+p { margin: 10px 0 0; }
+ol, ul { margin: 10px 0 0; padding-left: 22px; }
+li { margin: 6px 0 0; }
+li::marker { color: var(--text-3); }
+h2.lg-glance-h {
+  margin: 28px 0 0; padding: 22px 20px 6px; border-radius: 28px 28px 0 0; background: var(--surface); box-shadow: var(--shadow);
+  clip-path: inset(-40px -40px 0 -40px); font-size: 20px; line-height: 28px;
+}
+.lg-glance-b { margin: 0; padding: 0 20px 22px 42px; border-radius: 0 0 28px 28px; background: var(--surface); box-shadow: var(--shadow); clip-path: inset(0 -40px -50px -40px); }
+.lg-glance-b, .lg-glance-b p, .lg-glance-b li { font-size: 15px; line-height: 25px; }
+.lg-glance-b li { margin-top: 10px; }
+.lg-glance-b li:first-child { margin-top: 2px; }
+details { margin: 12px 0 0; border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); padding: 0 20px; }
+details > summary {
+  display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 12px 0; cursor: pointer; list-style: none;
+  font-size: 15px; line-height: 22px; font-weight: 700; color: var(--text);
+}
+details > summary::-webkit-details-marker { display: none; }
+details > summary::after {
+  content: ""; flex: none; margin-left: auto; width: 8px; height: 8px; border: solid var(--text-2); border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+details[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+details[open] { padding-bottom: 16px; }
+table { width: 100%; margin: 14px 0 0; border-collapse: separate; border-spacing: 0; background: var(--surface); border-radius: 20px; box-shadow: var(--shadow); overflow: hidden; }
+th, td { text-align: left; vertical-align: top; padding: 12px 14px; font-size: 15px; line-height: 25px; box-shadow: inset 0 -1px 0 var(--line); }
+tr:last-child > td { box-shadow: none; }
+th { font-size: 13px; line-height: 19px; font-weight: 600; color: var(--text-3); }
+@media (max-width: 699px) {
+  table.lg-rows, table.lg-rows tbody, table.lg-rows tr, table.lg-rows td { display: block; width: auto; }
+  table.lg-rows { background: none; box-shadow: none; border-radius: 0; overflow: visible; }
+  table.lg-rows tr.lg-head { display: none; }
+  table.lg-rows tr { margin: 12px 0 0; padding: 4px 20px; border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); }
+  table.lg-rows td { padding: 12px 0; box-shadow: inset 0 -1px 0 var(--line); }
+  table.lg-rows td:last-child { box-shadow: none; }
+  table.lg-rows td[data-label]::before { content: attr(data-label); display: block; margin-bottom: 2px; font-size: 12px; line-height: 18px; font-weight: 600; color: var(--text-3); }
+  table.lg-kv, table.lg-kv tbody, table.lg-kv tr, table.lg-kv th, table.lg-kv td { display: block; width: auto; }
+  table.lg-kv { padding: 4px 20px; }
+  table.lg-kv tr { padding: 12px 0; box-shadow: inset 0 -1px 0 var(--line); }
+  table.lg-kv tr:last-child { box-shadow: none; }
+  table.lg-kv th { padding: 0 0 2px; font-size: 12px; line-height: 18px; box-shadow: none; }
+  table.lg-kv td { padding: 0; box-shadow: none; }
+}
+.lg-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 20; height: 60px; transition: background-color .2s, box-shadow .2s; }
+.lg-bar.on { background: var(--bar); box-shadow: inset 0 -1px 0 var(--line); }
+.lg-in { display: flex; align-items: center; gap: 8px; height: 60px; max-width: 680px; margin: 0 auto; padding: 0 8px 0 12px; }
+.lg-brand { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; min-width: 48px; padding: 0 8px; color: var(--text); text-decoration: none; font-size: 18px; line-height: 24px; font-weight: 900; letter-spacing: -0.3px; flex: none; }
+.lg-brand svg { width: 28px; height: 28px; flex: none; }
+.lg-brand .dot { fill: var(--dot); }
+.lg-now { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 15px; line-height: 22px; font-weight: 700; color: var(--text); }
+.lg-bar.on .lg-name { display: none; }
+.lg-bar:not(.on) .lg-now { visibility: hidden; }
+.lg-toc-btn {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 12px; border: 0; border-radius: 24px; background: none;
+  color: var(--text); font: 700 15px/22px var(--font); cursor: pointer; flex: none;
+}
+.lg-toc-btn svg, .lg-top svg, .lg-x svg, .lg-more svg { width: 20px; height: 20px; flex: none; }
+.lg-progress { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--accent); border-radius: 0 2px 2px 0; }
+.lg-bar:not(.on) .lg-progress { display: none; }
+.lg-top {
+  position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 15; width: 52px; height: 52px; border: 0; border-radius: 26px;
+  display: flex; align-items: center; justify-content: center; background: var(--surface-2); color: var(--text); cursor: pointer;
+  box-shadow: 0 10px 30px rgba(20, 22, 43, 0.16);
+}
+.lg-sheet {
+  position: fixed; inset: auto 0 0 0; width: 100%; max-width: 560px; max-height: 84vh; margin: 0 auto; padding: 8px 8px calc(16px + env(safe-area-inset-bottom));
+  border: 0; border-radius: 28px 28px 0 0; background: var(--surface); color: var(--text); overflow: auto;
+}
+.lg-sheet::backdrop { background: rgba(10, 12, 31, 0.45); }
+.lg-sheet .lg-grip { display: block; width: 36px; height: 4px; margin: 4px auto 6px; border-radius: 2px; background: var(--line); }
+.lg-sheet header { display: flex; align-items: center; padding: 0 4px 6px 12px; }
+.lg-sheet h2 { margin: 0; flex: 1; font-size: 20px; line-height: 28px; }
+.lg-x { width: 48px; height: 48px; border: 0; border-radius: 24px; background: none; color: var(--text); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.lg-list, .lg-list ul { list-style: none; margin: 0; padding: 0; }
+.lg-list li { margin: 0; font-size: 15px; line-height: 22px; }
+.lg-list .lg-row { display: flex; align-items: center; border-radius: 16px; }
+.lg-list a { flex: 1; min-width: 0; display: flex; align-items: center; min-height: 48px; padding: 13px 12px; color: var(--text); text-decoration: none; font-size: 15px; line-height: 22px; }
+.lg-list .lg-row.now { background: var(--accent-soft); }
+.lg-list .lg-row.now > a { color: var(--accent-ink); font-weight: 700; }
+.lg-list .lg-n { flex: none; font-size: 13px; line-height: 19px; color: var(--text-3); }
+.lg-more { flex: none; width: 48px; height: 48px; border: 0; background: none; color: var(--text-2); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.lg-more[aria-expanded='true'] svg { transform: rotate(180deg); }
+.lg-list ul a { padding-left: 28px; font-size: 14px; line-height: 21px; color: var(--text-2); }
+.lg-side { display: none; }
+@media (min-width: 900px) {
+  .lg-in { max-width: 960px; }
+  .lg-toc-btn { display: none; }
+  .lg-side {
+    display: block; position: fixed; top: 76px; left: max(24px, calc(50% - 480px)); width: 240px; max-height: calc(100vh - 96px); overflow: auto;
+    padding: 4px 0 24px;
+  }
+  .lg-side .lg-list a { min-height: 44px; padding: 11px 12px; font-size: 14px; line-height: 21px; }
+  main { margin-left: max(304px, calc(50% - 200px)); margin-right: auto; }
+}
+@media print { .lg-bar, .lg-top, .lg-side, .lg-sheet { display: none !important; } body { background: #fff; color: #000; } }
+body { padding-top: 0; }
+@media (min-width: 900px) { main { margin-left: auto; } }
+.gl-top { padding-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; }
+.gl-top b { margin-right: auto; padding: 12px 0; font-size: 18px; }
+.gl-top a, .gl-top span { display: inline-flex; align-items: center; min-height: 48px; padding: 0 8px; font-size: 14px; }
+.gl-top span { color: var(--text-2); }
+@media (max-width: 699px) { table.lg-kv tr.lg-head { display: none; } }
+</style>
+</head>
+<body>
+<main>
+<nav class="gl-top"><b>Bamnat</b><a href="https://bamnat.app/global/ko/privacy/" lang="ko" hreflang="ko">한국어</a><span aria-current="page">English</span><a href="https://bamnat.app/global/ja/privacy/" lang="ja" hreflang="ja">日本語</a><a href="https://bamnat.app/global/zh-TW/privacy/" lang="zh-TW" hreflang="zh-TW">繁體中文</a></nav>
+<h1>Bamnat Privacy Policy (outside Korea)</h1>
+<p class="muted">Version G-1.0 · Effective December 25, 2026</p>
+<p>This policy applies to you if you use the Bamnat app, or open a Bamnat link, outside Korea. If it differs from the policy we publish in Korean, this one comes first for people outside Korea.</p>
+<h2 id="s1">1. At a glance</h2>
+<ul>
+<li>Your shifts, pay, money log, memos and alarms stay on your phone. They reach our servers only when you make a link, send us a question or turn on account backup.</li>
+<li>The app sends two things on its own: server access logs, and a device and app check. Usage and error records are off at first and are sent only if you turn them on.</li>
+<li>There are no ads in the app. We don't sell personal information, and we don't give it to anyone for advertising or research.</li>
+<li>We treat sleep records as health information. They go into account backup only if you agree separately, and you can back up without your sleep records.</li>
+<li>Our servers are in the United States and other countries. We run Bamnat from Korea.</li>
+<li>You can see, correct, delete or stop the use of your information at any time. Section 10 explains how.</li>
+</ul>
+<h2 id="s2">2. Who we are</h2>
+<table class="lg-kv">
+<tr class="lg-head"><th scope="col">Item</th><th scope="col">Details</th></tr>
+<tr><th scope="row">Operator</th><td>Bamnat</td></tr>
+<tr><th scope="row">Owner and person responsible for privacy</th><td>YANG WON JUN</td></tr>
+<tr><th scope="row">Address</th><td>105-ho, 2-dong, 179 Ansan 1-gil, Yeosu-si, Jeonnam-Gwangju, Republic of Korea</td></tr>
+<tr><th scope="row">Email</th><td>yoj0790@naver.com</td></tr>
+<tr><th scope="row">Phone</th><td>+82 10-5787-8820</td></tr>
+</table>
+<p>In the app, you can write to us from Settings › Help &amp; contact › Contact us.</p>
+<h2 id="s3">3. What we collect</h2>
+<table class="lg-rows">
+<tr class="lg-head"><th scope="col">Information</th><th scope="col">When</th><th scope="col">Why</th><th scope="col">How long</th><th scope="col">If you don't provide it</th><th scope="col">Basis</th></tr>
+<tr><td data-label="Information">Schedule link: shift names, colors and times for the dates you choose, leave marks, and the name you type. The first line of a memo, overtime, a pay total, app style and shift settings only if you pick them</td><td data-label="When">When you make or update a link</td><td data-label="Why">To show your schedule to the person you send it to</td><td data-label="How long">For the period you choose (7 days to 1 year). Deleted right away when you end the link</td><td data-label="If you don&#x27;t provide it">You can't use links. You can still share an image</td><td data-label="Basis">Contract</td></tr>
+<tr><td data-label="Information">Sleep marks on a link: asleep now (when you fell asleep and when you'll wake), planned sleep times</td><td data-label="When">When you turn that mark on</td><td data-label="Why">So people can wait to contact you</td><td data-label="How long">Deleted when you wake, or with the link at the latest</td><td data-label="If you don&#x27;t provide it">The mark isn't shown</td><td data-label="Basis">Consent</td></tr>
+<tr><td data-label="Information">Shared group view: the group code and the numbers of the links in it</td><td data-label="When">When you make or join a group</td><td data-label="Why">To show several people's shifts side by side</td><td data-label="How long">Until the last link in it ends</td><td data-label="If you don&#x27;t provide it">You can't use groups</td><td data-label="Basis">Contract</td></tr>
+<tr><td data-label="Information">Team and shop links: team or shop name, the shop's time zone, names and shifts of members and staff, requests, swaps and answers, clock-in and clock-out times, contract text and the signed name</td><td data-label="When">When a team leader or owner uses the feature</td><td data-label="Why">Shift requests, swaps, time records, signing contracts</td><td data-label="How long">48 hours to 400 days depending on the feature. Contracts are deleted once the owner's app receives the signature (30 days at most)</td><td data-label="If you don&#x27;t provide it">That feature isn't available</td><td data-label="Basis">Contract (on behalf of the leader or owner)</td></tr>
+<tr><td data-label="Information">Questions to us: what you write, up to 2 photos, phone model, Android and app version, the check report if you tick it, a scrambled install number</td><td data-label="When">When you tap Send</td><td data-label="Why">To answer you and fix problems. Your question and our answer are shown to other users without your name. Only we see photos and check reports</td><td data-label="How long">Until you delete it, and no longer than 3 years after the last message. Photos: 90 days after the question is closed</td><td data-label="If you don&#x27;t provide it">You can email us instead</td><td data-label="Basis">Contract</td></tr>
+<tr><td data-label="Information">Answer alerts: a notification address</td><td data-label="When">When you have sent a question and keep alerts on</td><td data-label="Why">To tell you an answer has arrived</td><td data-label="How long">Until you turn alerts off or remove the app</td><td data-label="If you don&#x27;t provide it">You see the answer when you open the app</td><td data-label="Basis">Contract</td></tr>
+<tr><td data-label="Information">Purchase check: Google Play purchase token, product, status, end date, a scrambled install number. We never receive your card number</td><td data-label="When">When you buy or restore</td><td data-label="Why">To unlock what you bought and to apply refunds</td><td data-label="How long">30 days after a subscription ends. 1-year pass: 400 days from purchase</td><td data-label="If you don&#x27;t provide it">We can't unlock what you bought</td><td data-label="Basis">Contract</td></tr>
+<tr><td data-label="Information">Agreement to pay after a trial: your answer, the price and date we showed you, when you answered</td><td data-label="When">When we ask before a free trial ends</td><td data-label="Why">Proof that you agreed</td><td data-label="How long">5 years (a Korean law we must follow)</td><td data-label="If you don&#x27;t provide it">We stop the next payment</td><td data-label="Basis">Legal duty</td></tr>
+<tr><td data-label="Information">Passes, recovery codes and invitations: the period given and why, scrambled codes, invitation code, a scrambled phone mark</td><td data-label="When">When you use the feature</td><td data-label="Why">To give and move passes, and to prevent abuse</td><td data-label="How long">Until you delete it. Finished invitations: 1 year</td><td data-label="If you don&#x27;t provide it">That feature isn't available</td><td data-label="Basis">Contract</td></tr>
+<tr><td data-label="Information">Account: the member number Google sign-in gives us, when and on what kind of device you signed in, consent records. We don't receive your Google name, email or photo</td><td data-label="When">When you sign in</td><td data-label="Why">To sign you in and protect your account</td><td data-label="How long">7 days after you delete the account. Records of sign-ins you ended: 30 days</td><td data-label="If you don&#x27;t provide it">You can't use account backup or plans that need an account</td><td data-label="Basis">Contract</td></tr>
+<tr><td data-label="Information">Account backup: schedule, alarm and pay settings, pay records, money log, memos, to-dos, settings, photos if you include them, phone name. Pay settings include the answers you give to estimate your take-home pay outside Korea, and the amounts from your payslips. What we ask depends on the country: nationality and residence status, the month you became a permanent resident, birth month, number of dependents, the insurance you have, the region your workplace is in, whether you filed a tax form, whether you have lived there 183 days this year, the share of pay you put into your own pension, your resident tax, the tax code on your payslip, what you chose on the tax declaration you gave your employer (we don't ask for your tax number), whether you have a student loan, whether you are in KiwiSaver and at what rate, whether you earn the minimum wage, and the month your pay from one employer passed the amount where the tax rate changes. From payslips we keep the gross pay and the name and amount of each deduction you enter (tax, insurance, student loan, union dues and so on). The workplace location used for automatic time records is not included</td><td data-label="When">Every day once you turn account backup on</td><td data-label="Why">To keep it, restore it on a new phone and fix faults. We may open it to fix a fault, and we keep a record of that for 2 years</td><td data-label="How long">One a day, the latest 7. Deleted 30 days after you turn it off or your plan ends, or with your account</td><td data-label="If you don&#x27;t provide it">The app and file backup work as before</td><td data-label="Basis">Contract</td></tr>
+<tr><td data-label="Information">Team and shop records in account backup: names, contact details and shifts of members and staff, staff birth dates, the payroll ledger, contracts, what an owner enters to estimate the employer's pension and insurance costs (a staff member's nationality and residence status, the month they became a permanent resident, the insurance they have and its region, whether they are in KiwiSaver and at what rate), what an owner enters to estimate the tax and insurance taken from pay (a staff member's number of dependents, whether they filed a tax form and what they chose on it (we don't ask for tax numbers), whether they have lived there 183 days this year, their tax code, their resident tax, whether they have a student loan, the share of pay they put into their own pension, whether they earn the minimum wage, and the month their pay passed the amount where the tax rate changes), days staff were off and why (shop closure, leave or sick leave; for sick leave, only that it was sick leave, and we don't ask for the illness), and the date a visa ends for staff who work on one. ID and visa numbers an owner enters for staff are not included. Those numbers stay on the phone and in password-protected backup files</td><td data-label="When">When a team leader or owner turns account backup on</td><td data-label="Why">Only to keep it, restore it and fix faults</td><td data-label="How long">Same as account backup</td><td data-label="If you don&#x27;t provide it">Anything not entered is not included</td><td data-label="Basis">Contract (handled on behalf of the leader or owner)</td></tr>
+<tr><td data-label="Information">Sleep records in account backup: times slept, length, stages, times awake, snoring records</td><td data-label="When">When you agree to this separately</td><td data-label="Why">To keep and restore them</td><td data-label="How long">Same as account backup. Deleted from the server when you withdraw</td><td data-label="If you don&#x27;t provide it">We back up without sleep records</td><td data-label="Basis">Separate consent</td></tr>
+<tr><td data-label="Information">AI features: what you pick or type for that feature and the values that screen uses. Names, phone numbers and account numbers are masked on your phone first</td><td data-label="When">When you tap a feature marked AI</td><td data-label="Why">To make the answer. We use your "right / not right" taps and reports to improve answers</td><td data-label="How long">Masked text and answers: 1 year. Questions you type yourself are not kept</td><td data-label="If you don&#x27;t provide it">You can't use AI features</td><td data-label="Basis">Contract</td></tr>
+<tr><td data-label="Information">Usage and error records: names of features used and turned on, counts per day, kind of work, how long the app and screens took to open (as a range), where in our code the app stopped and how often, app version. No install number and no phone model</td><td data-label="When">Only if you turn it on in Settings, once a day</td><td data-label="Why">To find where people get stuck and why the app stops</td><td data-label="How long">Daily totals only, for 400 days. Where the app stopped, for 90 days</td><td data-label="If you don&#x27;t provide it">Every feature works with it off</td><td data-label="Basis">Separate consent</td></tr>
+<tr><td data-label="Information">Server access logs: IP address, time, address requested, app or browser type</td><td data-label="When">On its own, when the app connects</td><td data-label="Why">To stop attacks and find outages</td><td data-label="How long">3 months</td><td data-label="If you don&#x27;t provide it">You can't use features that need our servers</td><td data-label="Basis">Legitimate interest</td></tr>
+<tr><td data-label="Information">Device and app check: Google's verdict on whether the app is genuine and the device is normal, and when</td><td data-label="When">On its own, when you buy or write to our servers</td><td data-label="Why">To stop altered apps and bots</td><td data-label="How long">30 days</td><td data-label="If you don&#x27;t provide it">We can't accept that request</td><td data-label="Basis">Legitimate interest</td></tr>
+<tr><td data-label="Information">Store reviews: review text, stars, language, app version, time</td><td data-label="When">When you leave a review on Google Play</td><td data-label="Why">To reply</td><td data-label="How long">180 days</td><td data-label="If you don&#x27;t provide it">Simply don't leave a review</td><td data-label="Basis">Legitimate interest</td></tr>
+<tr><td data-label="Information">Records of privacy requests: type of request, when we received and handled it, the result</td><td data-label="When">When you make a request under section 10</td><td data-label="Why">To show we acted in time</td><td data-label="How long">3 years</td><td data-label="If you don&#x27;t provide it">Not applicable</td><td data-label="Basis">Legal duty</td></tr>
+</table>
+<p>Usage and error records never contain your shifts, amounts, memos, location or sleep records. Information you delete can remain in our server recovery records for up to 30 days and then disappears by itself. We count visits to link pages only as daily totals. If you close the notice on a link page, we keep one "closed" mark in that browser for 1 year so it doesn't come back.</p>
+<h2 id="s4">4. What stays on your phone</h2>
+<p>The following stays on your phone, and we can't see it. If you turn account backup on, what the account backup rows in section 3 list is also kept on our server.</p>
+<ul>
+<li>Your schedule, pay, money log, memos and alarms, and the backup files of them. Files are saved where you choose.</li>
+<li>The answers you give to estimate your take-home pay outside Korea, and the amounts from your payslips. You can use the app without giving them, and change or clear them at any time. They are not included in schedule links, pay rules shared with your workplace, or usage and error records.</li>
+<li>Sleep times and stages read from Health Connect. We use them only while showing them and don't store them.</li>
+<li>Sounds during sleep. The app listens only on nights you tap to measure, and keeps short clips on your phone for 7 days. Clips you keep are locked with your backup password before they go into a backup, and we can't open them.</li>
+<li>Your workplace location for automatic time records. Your phone only notices when you enter or leave the area, and the location is never sent to us.</li>
+<li>Shifts copied to your phone's calendar or your watch.</li>
+<li>An owner's payroll ledger, staff list and days off, and signed contracts. Sick days are never sent to staff links or teams.</li>
+</ul>
+<p>You can withdraw permissions in your phone's settings at any time.</p>
+<h2 id="s5">5. Sleep records and health information</h2>
+<ul>
+<li>Sleep records are a tool for looking back at your days around your shifts. Bamnat is not a medical device and does not diagnose, treat, cure, or prevent any disease or condition.</li>
+<li>They are on our servers only if you agreed separately to include them in account backup. If you don't agree, account backup and everything else still work.</li>
+<li>You can withdraw at any time in Settings › Data › My calendar, safe in my account. We then delete the sleep records on our servers.</li>
+<li>We don't send sleep records to AI, don't use them for advertising, insurance or hiring, and don't sell them.</li>
+<li>Sleep marks on a link appear only when you turn them on, and only to the people you choose.</li>
+</ul>
+<h2 id="s6">6. AI and automatic decisions</h2>
+<ul>
+<li>We send information to AI only when you tap a feature marked AI. Section 7 says who makes the answer.</li>
+<li>Answers made by AI carry an AI label. You can report a bad answer right where you see it.</li>
+<li>AI answers are suggestions. Nothing is applied until you confirm it.</li>
+<li>The automatic roster makes a draft on your phone from the rules you enter (people needed, days in a row, requests). A leader or owner makes the final decision.</li>
+<li>No program decides on its own about hiring, dismissal, pay or anything else with a major effect on a person.</li>
+</ul>
+<h2 id="s7">7. Who handles it for us, and where</h2>
+<table class="lg-rows">
+<tr class="lg-head"><th scope="col">Company</th><th scope="col">Country</th><th scope="col">What it does</th><th scope="col">What it receives</th><th scope="col">How long</th></tr>
+<tr><td data-label="Company">Cloudflare, Inc.</td><td data-label="Country">United States and data centers in other countries</td><td data-label="What it does">Servers, storage, backup, the route to AI</td><td data-label="What it receives">Everything in section 3 that reaches our servers</td><td data-label="How long">As in section 3</td></tr>
+<tr><td data-label="Company">Anthropic, PBC</td><td data-label="Country">United States</td><td data-label="What it does">Makes AI answers</td><td data-label="What it receives">The masked text and values you pick or type for an AI feature. Not your install number or IP address</td><td data-label="How long">Deleted within 30 days of receipt (except where the company says otherwise, such as checking rule violations). Not used to train AI</td></tr>
+<tr><td data-label="Company">Google LLC</td><td data-label="Country">United States</td><td data-label="What it does">Purchase checks, device and app checks, delivering notifications, sign-in</td><td data-label="What it receives">Purchase tokens, device and app information, notification address, sign-in token</td><td data-label="How long">Google's privacy policy</td></tr>
+<tr><td data-label="Company">NAVER Corporation</td><td data-label="Country">Korea</td><td data-label="What it does">Our mailbox</td><td data-label="What it receives">Your email and address, if you write by email</td><td data-label="How long">Same as questions to us</td></tr>
+</table>
+<ul>
+<li>We handle this information in Korea. Korea has a privacy law covering both private and public bodies and an independent authority (the Personal Information Protection Commission). The European Union and the United Kingdom have both decided that its level of protection is adequate.</li>
+<li>The United States has no single federal privacy law covering every sector. Laws differ by sector and by state, and government bodies can demand data through legal procedures. The level of protection may differ from the country where you live.</li>
+<li>So we limit by contract what these companies may do, encrypt information while it moves and while it is stored, and send masked or scrambled values where we can. We remain responsible for what they do.</li>
+<li>When you first use a feature that needs our servers (links, questions, account, account backup, AI), we show you this and ask for your agreement. If you don't agree, only that feature is unavailable. What's on your phone works as before.</li>
+</ul>
+<h2 id="s8">8. What the app sends out</h2>
+<table class="lg-rows">
+<tr class="lg-head"><th scope="col">Sent to</th><th scope="col">What is sent</th><th scope="col">Why</th></tr>
+<tr><td data-label="Sent to">Our servers</td><td data-label="What is sent">The usage and error records and access logs in section 3</td><td data-label="Why">To fix the app and protect our servers</td></tr>
+<tr><td data-label="Sent to">Google LLC (Play Integrity)</td><td data-label="What is sent">Device and app information</td><td data-label="Why">To check that the app is genuine</td></tr>
+<tr><td data-label="Sent to">Google LLC (Firebase Cloud Messaging)</td><td data-label="What is sent">Notification address</td><td data-label="Why">To alert you to answers</td></tr>
+<tr><td data-label="Sent to">Google LLC (Google Play services, Google Fonts)</td><td data-label="What is sent">Device information, IP address, the name of a font you pick</td><td data-label="Why">Payment, detecting sleep and commute periods, downloading fonts</td></tr>
+<tr><td data-label="Sent to">GitHub, Inc.</td><td data-label="What is sent">IP address, the file requested</td><td data-label="Why">To load this page and the app's public data files</td></tr>
+</table>
+<p>We don't follow you across other apps or websites. The app has no advertising or tracking tools, and no other company collects information through the app to follow you. For that reason, nothing changes when a browser sends a Do Not Track signal.</p>
+<h2 id="s9">9. What we don't do</h2>
+<ul>
+<li>We don't sell personal information or share it for advertising.</li>
+<li>We don't turn the records of people outside Korea into pseudonymous data for statistics or research, and we don't give them to anyone in that form.</li>
+<li>We don't send advertising notifications.</li>
+<li>We don't read your contacts or send your location to our servers.</li>
+<li>We don't give information to government bodies unless the law requires it through its proper procedure. If that happens, we tell you unless the law forbids it.</li>
+</ul>
+<h2 id="s10">10. Your rights and how to use them</h2>
+<table class="lg-rows">
+<tr class="lg-head"><th scope="col">What you want</th><th scope="col">In the app</th><th scope="col">Another way</th></tr>
+<tr><td data-label="What you want">See or get a copy</td><td data-label="In the app">Settings › Privacy &amp; app info, or Settings › Data › Save backup. After your plan ends: Account backup › Download as a file</td><td data-label="Another way">Email us (section 2) or send a question</td></tr>
+<tr><td data-label="What you want">Correct</td><td data-label="In the app">Change it in the app. Links and the next backup follow</td><td data-label="Another way">Email us (section 2) or send a question</td></tr>
+<tr><td data-label="What you want">Delete</td><td data-label="In the app">Settings › Privacy &amp; app info › "Delete everything this phone sent", end a link, or delete your account</td><td data-label="Another way"><a href="https://bamnat.app/my/account/delete?lang=en">https://bamnat.app/my/account/delete?lang=en</a></td></tr>
+<tr><td data-label="What you want">Stop or object</td><td data-label="In the app">Turn off usage and error records, or turn off account backup</td><td data-label="Another way">Email us (section 2) or send a question</td></tr>
+<tr><td data-label="What you want">Withdraw consent</td><td data-label="In the app">Turn it off in that feature's settings</td><td data-label="Another way">Email us (section 2) or send a question</td></tr>
+</table>
+<ul>
+<li>We answer within 15 days of receiving your request. If we need longer, we tell you why and when within that time.</li>
+<li>It's free, and we don't change features or prices because you used your rights.</li>
+<li>We may ask for a number from your account or app to make sure it's you. We don't ask for identity documents.</li>
+<li>If you aren't satisfied, you can go to the authority in section 15.</li>
+<li>If you're a team member or staff, you can ask your leader or owner to delete your information, or send us the link's address (section 2).</li>
+</ul>
+<h2 id="s11">11. Age</h2>
+<ul>
+<li>Accounts and account backup are for people aged 16 or over. In the Philippines it is 18 or over. We ask once when you first turn it on. We don't take your date of birth and keep only your answer.</li>
+<li>If you're younger, share an image instead of using links and questions, or use them together with a parent or guardian.</li>
+<li>If you're a minor where you live, get permission from a parent or guardian before you buy.</li>
+<li>If we learn that we hold information about a child under 13, we delete it. A parent or guardian can tell us (section 2).</li>
+</ul>
+<h2 id="s12">12. If information leaks</h2>
+<ul>
+<li>If we learn that information has leaked or may have leaked, we stop it at once and tell you within 72 hours at the latest. If the law where you live is stricter, we follow that.</li>
+<li>Many people use the app without giving us an email address, so we post the notice in the app and on this page.</li>
+<li>We say what leaked, what could happen, what we have done and what you can do.</li>
+<li>We also notify the authority where you live within the time its law sets.</li>
+</ul>
+<h2 id="s13">13. How we keep it safe</h2>
+<ul>
+<li>We encrypt information while it moves and while it is stored.</li>
+<li>Install numbers, the keys that end links, and codes are kept only in a scrambled form that can't be turned back.</li>
+<li>Only approved operators get in, after a second check, and we keep a record of who saw what for 2 years.</li>
+<li>When the period ends, the server deletes the information by itself.</li>
+</ul>
+<h2 id="s14">14. When this policy changes</h2>
+<ul>
+<li>We tell you in the app and on this page 7 days before a change takes effect, or 30 days before if the change is not in your favor.</li>
+<li>If we collect new information, use it for a new purpose, or send it to a new country or company, we ask for your agreement again in that feature.</li>
+<li>Earlier versions are at the bottom of this page.</li>
+</ul>
+<h2 id="s15">15. More for where you live</h2>
+<h3>Taiwan</h3>
+<ul>
+<li>Authority: Preparatory Office of the Personal Data Protection Commission (pdpc.gov.tw).</li>
+<li>We never ask you to give up, or limit in advance, your rights to see, copy, correct, stop or delete.</li>
+<li>Your information is used for the periods in section 3, in Korea, the United States and the other countries in section 7, by the companies in section 7, by electronic means.</li>
+</ul>
+<h3>Japan</h3>
+<ul>
+<li>Authority: Personal Information Protection Commission (ppc.go.jp).</li>
+<li>The countries, their systems and the measures in section 7 are what we tell you when we ask for your consent to entrust information to companies abroad.</li>
+<li>Section 8 is our notice about information the app sends out.</li>
+</ul>
+</main>
+</body>
+</html>
