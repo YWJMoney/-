@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bamnat 隱私權政策（韓國以外的使用者）</title>
+<link rel="canonical" href="https://bamnat.app/global/zh-TW/privacy/">
+<link rel="alternate" hreflang="ko" href="https://bamnat.app/global/ko/privacy/">
+<link rel="alternate" hreflang="en" href="https://bamnat.app/global/en/privacy/">
+<link rel="alternate" hreflang="ja" href="https://bamnat.app/global/ja/privacy/">
+<link rel="alternate" hreflang="zh-TW" href="https://bamnat.app/global/zh-TW/privacy/">
+<style>
+:root {
+  --bg: #F4F1EA; --surface: #FFFFFF; --surface-2: #F4F1EA; --text: #14162B; --text-2: #4B4F66; --text-3: #676B82;
+  --line: #ECE8DF; --accent: #2F3BD0; --accent-soft: #E6E8FF; --accent-ink: #1C2690; --dot: #FFB020;
+  --shadow: 0 10px 30px rgba(20, 22, 43, 0.08); --bar: #F4F1EA;
+  --sky: radial-gradient(120% 100% at 88% 0%, #FFCB66 0%, #FFE3AE 26%, rgba(244, 241, 234, 0) 66%);
+  --font: 'PingFang TC', 'Noto Sans TC', 'Noto Sans CJK TC', 'Microsoft JhengHei', 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0A0C1F; --surface: #15193A; --surface-2: #1C2150; --text: #F1F2FA; --text-2: #B9BDD6; --text-3: #9499B8;
+    --line: #262B55; --accent: #93A0FF; --accent-soft: #232A66; --accent-ink: #C9D0FF; --dot: #FFC766;
+    --shadow: none; --bar: #0A0C1F;
+    --sky: radial-gradient(120% 100% at 88% 0%, #3B44C4 0%, #1B1F5E 30%, rgba(10, 12, 31, 0) 68%);
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 76px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0; padding-top: 60px; background: var(--sky) 0 0 / 100% 300px no-repeat, var(--bg); color: var(--text);
+  font: 16px/27px var(--font); word-break: normal; overflow-wrap: break-word;
+}
+main { max-width: 680px; margin: 0 auto; padding: 8px 20px 96px; }
+a { color: var(--accent-ink); text-underline-offset: 3px; }
+b, strong { font-weight: 700; }
+code { font-size: 14px; }
+h1 { margin: 12px 0 0; font-size: 28px; line-height: 36px; font-weight: 900; letter-spacing: -0.4px; }
+main > p.muted { margin: 10px 0 0; font-size: 14px; line-height: 22px; color: var(--text-2); }
+main > h1 + p.muted {
+  margin-top: 16px; padding: 18px 20px; border-radius: 28px; background: var(--surface); box-shadow: var(--shadow);
+  font-size: 14px; line-height: 22px; color: var(--text-2);
+}
+.muted { color: var(--text-2); }
+h2 { margin: 48px 0 10px; font-size: 22px; line-height: 30px; font-weight: 900; letter-spacing: -0.3px; }
+h2.lg-sub { margin-top: 36px; font-size: 18px; line-height: 26px; font-weight: 800; letter-spacing: -0.2px; }
+h3 { margin: 28px 0 8px; font-size: 17px; line-height: 25px; font-weight: 700; }
+p, li { font-size: 16px; line-height: 27px; }
+p { margin: 10px 0 0; }
+ol, ul { margin: 10px 0 0; padding-left: 22px; }
+li { margin: 6px 0 0; }
+li::marker { color: var(--text-3); }
+h2.lg-glance-h {
+  margin: 28px 0 0; padding: 22px 20px 6px; border-radius: 28px 28px 0 0; background: var(--surface); box-shadow: var(--shadow);
+  clip-path: inset(-40px -40px 0 -40px); font-size: 20px; line-height: 28px;
+}
+.lg-glance-b { margin: 0; padding: 0 20px 22px 42px; border-radius: 0 0 28px 28px; background: var(--surface); box-shadow: var(--shadow); clip-path: inset(0 -40px -50px -40px); }
+.lg-glance-b, .lg-glance-b p, .lg-glance-b li { font-size: 15px; line-height: 25px; }
+.lg-glance-b li { margin-top: 10px; }
+.lg-glance-b li:first-child { margin-top: 2px; }
+details { margin: 12px 0 0; border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); padding: 0 20px; }
+details > summary {
+  display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 12px 0; cursor: pointer; list-style: none;
+  font-size: 15px; line-height: 22px; font-weight: 700; color: var(--text);
+}
+details > summary::-webkit-details-marker { display: none; }
+details > summary::after {
+  content: ""; flex: none; margin-left: auto; width: 8px; height: 8px; border: solid var(--text-2); border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+details[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+details[open] { padding-bottom: 16px; }
+table { width: 100%; margin: 14px 0 0; border-collapse: separate; border-spacing: 0; background: var(--surface); border-radius: 20px; box-shadow: var(--shadow); overflow: hidden; }
+th, td { text-align: left; vertical-align: top; padding: 12px 14px; font-size: 15px; line-height: 25px; box-shadow: inset 0 -1px 0 var(--line); }
+tr:last-child > td { box-shadow: none; }
+th { font-size: 13px; line-height: 19px; font-weight: 600; color: var(--text-3); }
+@media (max-width: 699px) {
+  table.lg-rows, table.lg-rows tbody, table.lg-rows tr, table.lg-rows td { display: block; width: auto; }
+  table.lg-rows { background: none; box-shadow: none; border-radius: 0; overflow: visible; }
+  table.lg-rows tr.lg-head { display: none; }
+  table.lg-rows tr { margin: 12px 0 0; padding: 4px 20px; border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); }
+  table.lg-rows td { padding: 12px 0; box-shadow: inset 0 -1px 0 var(--line); }
+  table.lg-rows td:last-child { box-shadow: none; }
+  table.lg-rows td[data-label]::before { content: attr(data-label); display: block; margin-bottom: 2px; font-size: 12px; line-height: 18px; font-weight: 600; color: var(--text-3); }
+  table.lg-kv, table.lg-kv tbody, table.lg-kv tr, table.lg-kv th, table.lg-kv td { display: block; width: auto; }
+  table.lg-kv { padding: 4px 20px; }
+  table.lg-kv tr { padding: 12px 0; box-shadow: inset 0 -1px 0 var(--line); }
+  table.lg-kv tr:last-child { box-shadow: none; }
+  table.lg-kv th { padding: 0 0 2px; font-size: 12px; line-height: 18px; box-shadow: none; }
+  table.lg-kv td { padding: 0; box-shadow: none; }
+}
+.lg-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 20; height: 60px; transition: background-color .2s, box-shadow .2s; }
+.lg-bar.on { background: var(--bar); box-shadow: inset 0 -1px 0 var(--line); }
+.lg-in { display: flex; align-items: center; gap: 8px; height: 60px; max-width: 680px; margin: 0 auto; padding: 0 8px 0 12px; }
+.lg-brand { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; min-width: 48px; padding: 0 8px; color: var(--text); text-decoration: none; font-size: 18px; line-height: 24px; font-weight: 900; letter-spacing: -0.3px; flex: none; }
+.lg-brand svg { width: 28px; height: 28px; flex: none; }
+.lg-brand .dot { fill: var(--dot); }
+.lg-now { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 15px; line-height: 22px; font-weight: 700; color: var(--text); }
+.lg-bar.on .lg-name { display: none; }
+.lg-bar:not(.on) .lg-now { visibility: hidden; }
+.lg-toc-btn {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 12px; border: 0; border-radius: 24px; background: none;
+  color: var(--text); font: 700 15px/22px var(--font); cursor: pointer; flex: none;
+}
+.lg-toc-btn svg, .lg-top svg, .lg-x svg, .lg-more svg { width: 20px; height: 20px; flex: none; }
+.lg-progress { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--accent); border-radius: 0 2px 2px 0; }
+.lg-bar:not(.on) .lg-progress { display: none; }
+.lg-top {
+  position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 15; width: 52px; height: 52px; border: 0; border-radius: 26px;
+  display: flex; align-items: center; justify-content: center; background: var(--surface-2); color: var(--text); cursor: pointer;
+  box-shadow: 0 10px 30px rgba(20, 22, 43, 0.16);
+}
+.lg-sheet {
+  position: fixed; inset: auto 0 0 0; width: 100%; max-width: 560px; max-height: 84vh; margin: 0 auto; padding: 8px 8px calc(16px + env(safe-area-inset-bottom));
+  border: 0; border-radius: 28px 28px 0 0; background: var(--surface); color: var(--text); overflow: auto;
+}
+.lg-sheet::backdrop { background: rgba(10, 12, 31, 0.45); }
+.lg-sheet .lg-grip { display: block; width: 36px; height: 4px; margin: 4px auto 6px; border-radius: 2px; background: var(--line); }
+.lg-sheet header { display: flex; align-items: center; padding: 0 4px 6px 12px; }
+.lg-sheet h2 { margin: 0; flex: 1; font-size: 20px; line-height: 28px; }
+.lg-x { width: 48px; height: 48px; border: 0; border-radius: 24px; background: none; color: var(--text); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.lg-list, .lg-list ul { list-style: none; margin: 0; padding: 0; }
+.lg-list li { margin: 0; font-size: 15px; line-height: 22px; }
+.lg-list .lg-row { display: flex; align-items: center; border-radius: 16px; }
+.lg-list a { flex: 1; min-width: 0; display: flex; align-items: center; min-height: 48px; padding: 13px 12px; color: var(--text); text-decoration: none; font-size: 15px; line-height: 22px; }
+.lg-list .lg-row.now { background: var(--accent-soft); }
+.lg-list .lg-row.now > a { color: var(--accent-ink); font-weight: 700; }
+.lg-list .lg-n { flex: none; font-size: 13px; line-height: 19px; color: var(--text-3); }
+.lg-more { flex: none; width: 48px; height: 48px; border: 0; background: none; color: var(--text-2); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.lg-more[aria-expanded='true'] svg { transform: rotate(180deg); }
+.lg-list ul a { padding-left: 28px; font-size: 14px; line-height: 21px; color: var(--text-2); }
+.lg-side { display: none; }
+@media (min-width: 900px) {
+  .lg-in { max-width: 960px; }
+  .lg-toc-btn { display: none; }
+  .lg-side {
+    display: block; position: fixed; top: 76px; left: max(24px, calc(50% - 480px)); width: 240px; max-height: calc(100vh - 96px); overflow: auto;
+    padding: 4px 0 24px;
+  }
+  .lg-side .lg-list a { min-height: 44px; padding: 11px 12px; font-size: 14px; line-height: 21px; }
+  main { margin-left: max(304px, calc(50% - 200px)); margin-right: auto; }
+}
+@media print { .lg-bar, .lg-top, .lg-side, .lg-sheet { display: none !important; } body { background: #fff; color: #000; } }
+body { padding-top: 0; }
+@media (min-width: 900px) { main { margin-left: auto; } }
+.gl-top { padding-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; }
+.gl-top b { margin-right: auto; padding: 12px 0; font-size: 18px; }
+.gl-top a, .gl-top span { display: inline-flex; align-items: center; min-height: 48px; padding: 0 8px; font-size: 14px; }
+.gl-top span { color: var(--text-2); }
+@media (max-width: 699px) { table.lg-kv tr.lg-head { display: none; } }
+</style>
+</head>
+<body>
+<main>
+<nav class="gl-top"><b>Bamnat</b><a href="https://bamnat.app/global/ko/privacy/" lang="ko" hreflang="ko">한국어</a><a href="https://bamnat.app/global/en/privacy/" lang="en" hreflang="en">English</a><a href="https://bamnat.app/global/ja/privacy/" lang="ja" hreflang="ja">日本語</a><span aria-current="page">繁體中文</span></nav>
+<h1>Bamnat 隱私權政策（韓國以外的使用者）</h1>
+<p class="muted">版本 G-1.0 · 生效日 2026 年 12 月 25 日</p>
+<p>本政策適用於在韓國以外使用 Bamnat App 或開啟 Bamnat 連結的人。若與韓文公布的政策不同，對韓國以外的使用者以本政策為準。</p>
+<h2 id="s1">1. 重點整理</h2>
+<ul>
+<li>班表、薪資、記帳、備忘和鬧鐘都留在你的手機裡。只有在你建立連結、送出問題或開啟帳號備份時，內容才會傳到伺服器。</li>
+<li>App 會自動傳送的只有兩項：伺服器連線紀錄、裝置與 App 檢查。使用與錯誤紀錄一開始是關閉的，只有你開啟時才會傳送。</li>
+<li>App 裡沒有廣告。我們不販售個人資料，也不會為了廣告或研究交給別人。</li>
+<li>睡眠紀錄視為健康資料。只有你另外同意時才會放進帳號備份，你也可以選擇不放入睡眠紀錄，照樣備份。</li>
+<li>伺服器位於美國和其他國家，營運者在韓國。</li>
+<li>你隨時可以查看、更正、刪除或停止使用你的資料。方法寫在第 10 條。</li>
+</ul>
+<h2 id="s2">2. 營運者與負責人</h2>
+<table class="lg-kv">
+<tr class="lg-head"><th scope="col">項目</th><th scope="col">內容</th></tr>
+<tr><th scope="row">營運者</th><td>Bamnat</td></tr>
+<tr><th scope="row">代表人兼個人資料負責人</th><td>YANG WON JUN</td></tr>
+<tr><th scope="row">地址</th><td>105-ho, 2-dong, 179 Ansan 1-gil, Yeosu-si, Jeonnam-Gwangju, Republic of Korea</td></tr>
+<tr><th scope="row">電子郵件</th><td>yoj0790@naver.com</td></tr>
+<tr><th scope="row">電話</th><td>+82 10-5787-8820</td></tr>
+</table>
+<p>在 App 裡，可以從 設定 › 說明與客服 › 聯絡客服 傳送。</p>
+<h2 id="s3">3. 我們取得的資料</h2>
+<table class="lg-rows">
+<tr class="lg-head"><th scope="col">資料</th><th scope="col">取得時機</th><th scope="col">用途</th><th scope="col">保留期間</th><th scope="col">不提供時</th><th scope="col">依據</th></tr>
+<tr><td data-label="資料">班表連結：你所選日期的班別名稱、顏色、時間、休假標示，以及你輸入的名字。備忘的第一行、加班、薪資合計、App 外觀和班別設定，只有你選了才會放入</td><td data-label="取得時機">建立或更新連結時</td><td data-label="用途">讓收到的人看到你的班表</td><td data-label="保留期間">你選的期間（7 日~1 年）。結束連結時立即刪除</td><td data-label="不提供時">只有連結不能用，仍可用圖片分享</td><td data-label="依據">契約</td></tr>
+<tr><td data-label="資料">連結上的睡眠標示：正在睡覺（入睡與起床時間）、預定的睡眠時間</td><td data-label="取得時機">開啟該標示時</td><td data-label="用途">讓別人晚點再聯絡你</td><td data-label="保留期間">起床後立即刪除，最晚與連結一起刪除</td><td data-label="不提供時">只是不顯示標示</td><td data-label="依據">同意</td></tr>
+<tr><td data-label="資料">一起看的群組：群組代碼和放入的連結編號</td><td data-label="取得時機">建立或加入群組時</td><td data-label="用途">並排顯示多人的班表</td><td data-label="保留期間">到最後一個連結結束為止</td><td data-label="不提供時">只有群組不能用</td><td data-label="依據">契約</td></tr>
+<tr><td data-label="資料">團隊與店家連結：團隊或店家名稱、店家的時區、組員和員工的名字與班表、申請、換班與回覆、上下班時間、合約內容與簽署的姓名</td><td data-label="取得時機">組長或老闆使用該功能時</td><td data-label="用途">排班申請、換班、上下班紀錄、簽署合約</td><td data-label="保留期間">依功能為 48 小時~400 日。老闆的 App 收到簽名後，合約立即刪除（最長 30 日）</td><td data-label="不提供時">只有該功能不能用</td><td data-label="依據">契約（代組長或老闆處理）</td></tr>
+<tr><td data-label="資料">問題與意見：你寫的內容、最多 2 張照片、手機型號、Android 與 App 版本、你勾選的檢查紀錄、經轉換的安裝編號</td><td data-label="取得時機">按下「傳送」時</td><td data-label="用途">回覆你並修正問題。內容和回覆會以不顯示名字的方式讓其他使用者看到。照片和檢查紀錄只有營運者看得到</td><td data-label="保留期間">到你刪除為止，最長為最後一則內容起 3 年。照片在問題結束後 90 日刪除</td><td data-label="不提供時">可以改用電子郵件</td><td data-label="依據">契約</td></tr>
+<tr><td data-label="資料">回覆通知：通知位址</td><td data-label="取得時機">送出問題並開啟通知時</td><td data-label="用途">通知你已有回覆</td><td data-label="保留期間">到你關閉通知或移除 App 為止</td><td data-label="不提供時">開啟 App 查看回覆</td><td data-label="依據">契約</td></tr>
+<tr><td data-label="資料">購買確認：Google Play 購買憑證、商品、狀態、到期日、經轉換的安裝編號。我們不會取得卡號</td><td data-label="取得時機">購買或還原時</td><td data-label="用途">開啟你購買的功能並反映退款</td><td data-label="保留期間">訂閱結束後 30 日。一年通行證為購買日起 400 日</td><td data-label="不提供時">無法開啟購買的功能</td><td data-label="依據">契約</td></tr>
+<tr><td data-label="資料">試用後付款的同意：你的回答、當時顯示的金額與日期、回答時間</td><td data-label="取得時機">免費試用結束前詢問時</td><td data-label="用途">證明已取得同意</td><td data-label="保留期間">5 年（營運者須遵守的韓國法律）</td><td data-label="不提供時">停止下一次付款</td><td data-label="依據">法律義務</td></tr>
+<tr><td data-label="資料">使用權、還原代碼、邀請朋友：給予的期間與原因、經轉換的代碼、邀請碼、經轉換的手機標記</td><td data-label="取得時機">使用該功能時</td><td data-label="用途">給予或轉移使用權，防止不當使用</td><td data-label="保留期間">到你刪除為止。已結束的邀請紀錄為 1 年</td><td data-label="不提供時">只有該功能不能用</td><td data-label="依據">契約</td></tr>
+<tr><td data-label="資料">帳號：Google 登入提供的會員編號、登入時間與裝置種類、同意紀錄。我們不會取得你在 Google 的姓名、電子郵件或照片</td><td data-label="取得時機">登入時</td><td data-label="用途">登入並保護帳號</td><td data-label="保留期間">刪除帳號 7 日後。已登出的紀錄為 30 日後</td><td data-label="不提供時">不能使用需要帳號的方案和帳號備份</td><td data-label="依據">契約</td></tr>
+<tr><td data-label="資料">帳號備份：班表、鬧鐘與薪資設定、薪資紀錄、記帳、備忘、待辦、設定、你選擇放入的照片、手機名稱。薪資設定也包含你為了估算在韓國以外的實領金額而輸入的答案，以及薪資單上的金額。詢問的內容依國家而不同，包括國籍與居留身分、取得永久居留權的月份、出生月份、扶養人數、加入的保險、公司所在地區、是否交了稅務申報表、今年在當地是否住滿 183 天、自願提繳退休金的比例、住民稅金額、薪資單上的稅務代碼、你在交給公司的稅務申報表上選的身分（不詢問稅號）、是否有學生貸款、是否加入 KiwiSaver 及其比例、是否領最低工資，以及從同一家公司領到的金額超過稅率變動門檻的月份。薪資單則包含應發總額，以及你輸入的各項扣款名稱與金額（稅金、保險、學生貸款、工會會費等）。不包含上下班自動記錄所用的工作地點位置</td><td data-label="取得時機">開啟帳號備份後每天</td><td data-label="用途">保管、在新手機還原、修復故障。修復故障時營運者可能會開啟查看，開啟紀錄保留 2 年</td><td data-label="保留期間">每天一份，保留最近 7 份。關閉或方案結束 30 日後刪除，刪除帳號時一併刪除</td><td data-label="不提供時">App 和檔案備份照常使用</td><td data-label="依據">契約</td></tr>
+<tr><td data-label="資料">帳號備份中的團隊與店家紀錄：組員和員工的名字、聯絡方式與班表、員工的出生日期、薪資清冊、合約、老闆為了估算公司負擔的年金與保險費而輸入的員工國籍與居留身分、取得永久居留權的月份、加入的保險與保險所屬地區、是否加入 KiwiSaver 及其比例、老闆為了估算從薪資扣除的稅金與保險費而輸入的員工的扶養人數、是否交了稅務申報表及表上選的身分（不詢問稅號）、今年在當地是否住滿 183 天、薪資單上的稅務代碼、住民稅金額、是否有學生貸款、自願提繳退休金的比例、是否領最低工資、在店裡領到的金額超過稅率變動門檻的月份、員工沒上班的日期與原因（店家停業、休假、病假。病假只記錄是病假，不詢問病名）、持簽證工作的員工的簽證到期日。老闆輸入的員工身分證件號碼與簽證號碼不會放入，這些號碼只存在這支手機和設有密碼的備份檔中</td><td data-label="取得時機">組長或老闆開啟帳號備份時</td><td data-label="用途">只用於保管、還原與修復故障</td><td data-label="保留期間">與帳號備份相同</td><td data-label="不提供時">沒有輸入的內容不會放入</td><td data-label="依據">契約（代組長或老闆處理）</td></tr>
+<tr><td data-label="資料">帳號備份中的睡眠紀錄：睡眠時間、長度、階段、醒來次數、打鼾紀錄</td><td data-label="取得時機">你另外同意睡眠紀錄時</td><td data-label="用途">保管與還原</td><td data-label="保留期間">與帳號備份相同。撤回同意時從伺服器刪除</td><td data-label="不提供時">不放入睡眠紀錄，照樣備份</td><td data-label="依據">另行取得的同意</td></tr>
+<tr><td data-label="資料">AI 功能：你在該功能選擇或輸入的內容，以及該畫面使用的數值。姓名、電話號碼、帳戶號碼會先在手機上遮蔽再傳送</td><td data-label="取得時機">按下標有 AI 的功能時</td><td data-label="用途">產生回答。依你按的「正確・不正確」和回報改善回答</td><td data-label="保留期間">遮蔽後的內容與回答保留 1 年。你自己輸入的問題不保留</td><td data-label="不提供時">只有 AI 功能不能用</td><td data-label="依據">契約</td></tr>
+<tr><td data-label="資料">使用與錯誤紀錄：使用過與已開啟的功能名稱、每日次數、工作類型、App 與畫面開啟所需時間的範圍、App 停止的程式位置與次數、App 版本。不包含安裝編號和手機型號</td><td data-label="取得時機">只有你在設定中開啟時，每天一次</td><td data-label="用途">找出使用上卡住的地方和 App 停止的原因</td><td data-label="保留期間">只保留每日合計 400 日，停止位置 90 日</td><td data-label="不提供時">不開啟也能使用所有功能</td><td data-label="依據">另行取得的同意</td></tr>
+<tr><td data-label="資料">伺服器連線紀錄：IP 位址、時間、要求的網址、App 或瀏覽器種類</td><td data-label="取得時機">自動，連線到伺服器時</td><td data-label="用途">防止攻擊並找出故障</td><td data-label="保留期間">3 個月</td><td data-label="不提供時">不能使用需要伺服器的功能</td><td data-label="依據">正當利益</td></tr>
+<tr><td data-label="資料">裝置與 App 檢查：Google 對 App 是否為正版、裝置是否正常的判定與時間</td><td data-label="取得時機">自動，購買或寫入伺服器時</td><td data-label="用途">防止竄改的 App 和自動程式</td><td data-label="保留期間">30 日</td><td data-label="不提供時">無法受理該要求</td><td data-label="依據">正當利益</td></tr>
+<tr><td data-label="資料">商店評論：評論內容、星等、語言、App 版本、時間</td><td data-label="取得時機">你在 Google Play 留下評論時</td><td data-label="用途">回覆評論</td><td data-label="保留期間">180 日</td><td data-label="不提供時">不留評論即可</td><td data-label="依據">正當利益</td></tr>
+<tr><td data-label="資料">權利請求紀錄：請求種類、收到與處理的時間、結果</td><td data-label="取得時機">你提出第 10 條的請求時</td><td data-label="用途">證明已在期限內處理</td><td data-label="保留期間">3 年</td><td data-label="不提供時">不適用</td><td data-label="依據">法律義務</td></tr>
+</table>
+<p>使用與錯誤紀錄不會包含班表、金額、備忘、位置或睡眠紀錄。你刪除的資料可能會留在因應故障的伺服器復原紀錄中，最長 30 日後自動消失。連結頁面的開啟次數只以每日合計計算。關閉連結頁面上的說明後，為了不再顯示，會在該瀏覽器保留一個「已關閉」標記 1 年。</p>
+<h2 id="s4">4. 只留在手機裡的資料</h2>
+<p>以下資料只在你的手機裡，營運者看不到。開啟帳號備份後，第 3 條「帳號備份」各列所寫的內容也會保管在營運者的伺服器。</p>
+<ul>
+<li>班表、薪資、記帳、備忘、鬧鐘，以及它們的備份檔。檔案會存到你選的位置。</li>
+<li>你為了估算在韓國以外的實領金額而輸入的答案，以及薪資單上的金額。不輸入也能使用 App，隨時可以修改或清除。班表連結、與公司共用的薪資規則、使用與錯誤紀錄都不會放入這些內容。</li>
+<li>從 Health Connect 讀取的睡眠時間與階段。只在顯示畫面時使用，不會儲存。</li>
+<li>睡眠中的聲音。只在你按下測量的晚上聆聽，短片段只在手機上保留 7 日。你留下的片段會用備份密碼上鎖後才放進備份，營運者無法開啟。</li>
+<li>自動記錄上下班所用的工作地點位置。手機只判斷你是否進出工作地點周圍，不會把位置傳到伺服器。</li>
+<li>複製到手機行事曆或手錶的班表。</li>
+<li>老闆的薪資清冊、員工名單與休假日，以及已簽署的合約。員工請病假的日期不會傳到員工連結或團隊。</li>
+</ul>
+<p>你隨時可以在手機設定中取消權限。</p>
+<h2 id="s5">5. 睡眠紀錄與健康資料</h2>
+<ul>
+<li>睡眠紀錄是配合班表回顧生活的工具。Bamnat 不是醫療器材，不會診斷、治療、治癒或預防任何疾病。</li>
+<li>只有在你另外同意把睡眠紀錄放進帳號備份時，才會存在伺服器。不同意時，帳號備份和 App 的其他功能照常使用。</li>
+<li>你隨時可以在 設定 › 資料 › 由帳號保存的我的行事曆 撤回同意。撤回後，我們會刪除伺服器上的睡眠紀錄。</li>
+<li>我們不會把睡眠紀錄傳給 AI，不會用於廣告、保險或招募，也不會販售。</li>
+<li>連結上的睡眠標示只在你開啟時顯示，也只給你選的人看。</li>
+</ul>
+<h2 id="s6">6. AI 與自動決定</h2>
+<ul>
+<li>只有你按下標有 AI 的功能時，才會傳給 AI。產生回答的公司寫在第 7 條。</li>
+<li>AI 產生的回答會標示 AI。回答不妥時，可以在當下的畫面回報。</li>
+<li>AI 的回答只是建議，你確認之後才會套用。</li>
+<li>自動排班會依你輸入的規則（需要的人數、連續上班天數、申請）在手機裡產生草稿，由組長或老闆決定。</li>
+<li>招募、解僱、薪資等對人有重大影響的事，不會只由程式決定。</li>
+</ul>
+<h2 id="s7">7. 誰替我們處理、位於哪個國家</h2>
+<table class="lg-rows">
+<tr class="lg-head"><th scope="col">公司</th><th scope="col">國家</th><th scope="col">工作</th><th scope="col">收到的資料</th><th scope="col">保留期間</th></tr>
+<tr><td data-label="公司">Cloudflare, Inc.</td><td data-label="國家">美國和其他國家的資料中心</td><td data-label="工作">伺服器、儲存、備份、連到 AI 的通道</td><td data-label="收到的資料">第 3 條中傳到伺服器的所有資料</td><td data-label="保留期間">與第 3 條相同</td></tr>
+<tr><td data-label="公司">Anthropic, PBC</td><td data-label="國家">美國</td><td data-label="工作">產生 AI 回答</td><td data-label="收到的資料">你在 AI 功能選擇或輸入、經遮蔽的內容與數值。不傳送安裝編號和 IP 位址</td><td data-label="保留期間">收到後 30 日內刪除（該公司說明的例外除外，例如查核違規）。不用於訓練 AI</td></tr>
+<tr><td data-label="公司">Google LLC</td><td data-label="國家">美國</td><td data-label="工作">購買確認、裝置與 App 檢查、傳送通知、登入</td><td data-label="收到的資料">購買憑證、裝置與 App 資訊、通知位址、登入憑證</td><td data-label="保留期間">Google 的隱私權政策</td></tr>
+<tr><td data-label="公司">NAVER Corporation</td><td data-label="國家">韓國</td><td data-label="工作">電子信箱</td><td data-label="收到的資料">你用電子郵件寄來的內容與地址</td><td data-label="保留期間">與問題與意見相同</td></tr>
+</table>
+<ul>
+<li>營運者在韓國處理這些資料。韓國有同時適用於民間與公務機關的個人資料保護法，以及獨立的主管機關（個人資訊保護委員會）。歐盟和英國都已認定韓國的保護程度足夠。</li>
+<li>美國沒有涵蓋所有領域的聯邦個人資料保護法，各領域和各州的法律不同。政府機關可能依法定程序要求提供資料。保護程度可能與你居住的國家不同。</li>
+<li>因此，我們以契約限制受託公司的使用範圍，傳輸與儲存時都加密，並盡可能只傳送遮蔽或轉換後的數值。受託公司的行為也由營運者負責。</li>
+<li>你第一次使用需要伺服器的功能（連結、問題與意見、帳號、帳號備份、AI）時，我們會顯示這些內容並詢問是否同意。不同意時，只有該功能不能用，手機裡的功能照常使用。</li>
+</ul>
+<h2 id="s8">8. App 傳到外部的資料</h2>
+<table class="lg-rows">
+<tr class="lg-head"><th scope="col">接收方</th><th scope="col">傳送的資料</th><th scope="col">原因</th></tr>
+<tr><td data-label="接收方">營運者的伺服器</td><td data-label="傳送的資料">第 3 條的使用與錯誤紀錄、連線紀錄</td><td data-label="原因">改善 App 並保護伺服器</td></tr>
+<tr><td data-label="接收方">Google LLC (Play Integrity)</td><td data-label="傳送的資料">裝置與 App 資訊</td><td data-label="原因">確認是否為正版 App</td></tr>
+<tr><td data-label="接收方">Google LLC (Firebase Cloud Messaging)</td><td data-label="傳送的資料">通知位址</td><td data-label="原因">通知你已有回覆</td></tr>
+<tr><td data-label="接收方">Google LLC（Google Play 服務、Google Fonts）</td><td data-label="傳送的資料">裝置資訊、IP 位址、你選的字型名稱</td><td data-label="原因">付款、判斷睡眠與通勤區間、下載字型</td></tr>
+<tr><td data-label="接收方">GitHub, Inc.</td><td data-label="傳送的資料">IP 位址、要求的檔案</td><td data-label="原因">取得本頁和 App 的公開資料檔</td></tr>
+</table>
+<p>我們不會跨 App 或網站追蹤你。App 沒有廣告或追蹤工具，其他公司也不會為了追蹤你而透過 App 蒐集資料。因此，收到瀏覽器的「不要追蹤」訊號時，做法也不會改變。</p>
+<h2 id="s9">9. 我們不做的事</h2>
+<ul>
+<li>不販售個人資料，也不為了廣告分享。</li>
+<li>不會把韓國以外使用者的紀錄改成假名後用於統計或研究，也不會以這種形式交給別人。</li>
+<li>不傳送廣告通知。</li>
+<li>不讀取聯絡人，也不把位置傳到伺服器。</li>
+<li>除非依法定程序要求，不會提供給政府機關。收到要求時，只要法律沒有禁止，我們會通知你。</li>
+</ul>
+<h2 id="s10">10. 你的權利與使用方法</h2>
+<table class="lg-rows">
+<tr class="lg-head"><th scope="col">你想做的事</th><th scope="col">在 App 裡</th><th scope="col">其他方法</th></tr>
+<tr><td data-label="你想做的事">查看或取得複本</td><td data-label="在 App 裡">設定 › 隱私與應用程式資訊，或 設定 › 資料 › 儲存備份。方案結束後：帳號備份 › 下載成檔案</td><td data-label="其他方法">第 2 條的電子郵件或聯絡我們</td></tr>
+<tr><td data-label="你想做的事">更正</td><td data-label="在 App 裡">在 App 裡修改，連結和下一次備份會跟著更新</td><td data-label="其他方法">第 2 條的電子郵件或聯絡我們</td></tr>
+<tr><td data-label="你想做的事">刪除</td><td data-label="在 App 裡">設定 › 隱私與應用程式資訊 ›「刪除這支手機傳送的所有資料」、結束連結、刪除帳號</td><td data-label="其他方法"><a href="https://bamnat.app/my/account/delete?lang=zh-TW">https://bamnat.app/my/account/delete?lang=zh-TW</a></td></tr>
+<tr><td data-label="你想做的事">停止或反對</td><td data-label="在 App 裡">關閉使用與錯誤紀錄、關閉帳號備份</td><td data-label="其他方法">第 2 條的電子郵件或聯絡我們</td></tr>
+<tr><td data-label="你想做的事">撤回同意</td><td data-label="在 App 裡">在該功能的設定中關閉</td><td data-label="其他方法">第 2 條的電子郵件或聯絡我們</td></tr>
+</table>
+<ul>
+<li>我們會在收到請求後 15 日內回覆。需要更久時，會在這段期間內告訴你原因和完成日期。</li>
+<li>不收費用，也不會因為你行使權利而改變功能或價格。</li>
+<li>為了確認是你本人，可能會詢問帳號或 App 的編號。我們不會要求身分證件。</li>
+<li>對回覆不滿意時，可以向第 15 條的主管機關反映。</li>
+<li>如果你是組員或員工，可以請組長或老闆刪除，或把連結網址寄到第 2 條的聯絡方式要求刪除。</li>
+</ul>
+<h2 id="s11">11. 年齡</h2>
+<ul>
+<li>帳號和帳號備份須年滿 16 歲才能使用，在菲律賓須年滿 18 歲。第一次開啟時會詢問一次。我們不會取得出生年月日，只保留你的回答。</li>
+<li>年齡較小的人，請用圖片分享代替連結和聯絡我們，或與家長或監護人一起使用。</li>
+<li>如果你在居住地屬於未成年，購買前請先取得家長或監護人的同意。</li>
+<li>得知持有未滿 13 歲兒童的資料時，我們會刪除。家長或監護人可以透過第 2 條的聯絡方式告訴我們。</li>
+</ul>
+<h2 id="s12">12. 資料外洩時</h2>
+<ul>
+<li>得知資料外洩或可能外洩時，我們會立即阻止，最晚在 72 小時內通知你。居住地的法律要求更快時，依該法律辦理。</li>
+<li>許多人沒有留下電子郵件，所以我們會同時在 App 公告和本頁說明。</li>
+<li>我們會寫明外洩了什麼、可能發生什麼事、我們做了什麼，以及你可以怎麼做。</li>
+<li>我們也會在居住地法律規定的期限內通知當地的主管機關。</li>
+</ul>
+<h2 id="s13">13. 如何保護資料</h2>
+<ul>
+<li>傳輸和儲存的資料都會加密。</li>
+<li>安裝編號、結束連結的金鑰和代碼，只保留轉換後無法還原的值。</li>
+<li>只有經核准的營運人員通過兩次驗證後才能進入，誰看了什麼會保留 2 年的紀錄。</li>
+<li>保留期間結束後，伺服器會自動刪除。</li>
+</ul>
+<h2 id="s14">14. 本政策變更時</h2>
+<ul>
+<li>生效 7 日前會在 App 和本頁通知。對你不利的變更會在 30 日前通知。</li>
+<li>取得新的資料、用於新的目的，或傳到新的國家或公司時，會在該功能再次取得你的同意。</li>
+<li>過去的版本可以在本頁下方查看。</li>
+</ul>
+<h2 id="s15">15. 各國補充說明</h2>
+<h3>台灣</h3>
+<ul>
+<li>主管機關：個人資料保護委員會籌備處（pdpc.gov.tw）。</li>
+<li>第 10 條的權利（查詢或閱覽、製給複本、補充或更正、停止蒐集處理利用、刪除），我們不會要求你預先拋棄，也不會以特約限制。</li>
+<li>資料在第 3 條的期間內，於韓國、美國和第 7 條的國家，由第 7 條的公司以電子方式利用。</li>
+</ul>
+<h3>日本</h3>
+<ul>
+<li>主管機關：個人情報保護委員会（ppc.go.jp）。</li>
+<li>第 7 條的國家、制度和受託公司的措施，是在取得同意、交由國外公司處理時說明的內容。</li>
+<li>第 8 條是關於 App 傳到外部的資料的說明。</li>
+</ul>
+</main>
+</body>
+</html>

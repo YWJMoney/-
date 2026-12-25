@@ -244,6 +244,9 @@ body.home::before {
 .boss-grid h3 { margin: 10px 0 0; font-size: 17px; line-height: 24px; font-weight: 700; }
 .boss-grid p { margin: 4px 0 0; font-size: 13px; line-height: 19px; color: var(--text-2); }
 .boss-grid .tbtn { margin-top: auto; align-self: flex-start; }
+/* 이미 만든 사장님의 '로그인' 한 줄(명세 2.4 플랫폼-디자인.md 14절): 풀이 글 바로 아래(카드 안에 두면 두 길 단추가 어긋나요). */
+.boss-sec .have { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; margin: 4px 8px 0; font-size: 15px; color: var(--text-2); }
+.boss-sec .have a { display: inline-flex; align-items: center; min-width: 48px; min-height: 48px; color: var(--accent-ink); font-weight: 700; }
 @media (min-width: 720px) { .boss-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; } .boss-grid.one { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- 6. 무료 도구: 교대 근무 달력 카드 → 주휴수당 카드 → 길 줄 열(줄 64) ---------- */
@@ -347,6 +350,7 @@ body.home::before {
   .kicker { margin: 96px 0 0; }
   .home .kicker + h2 { margin: 8px 0 0; font-size: 40px; line-height: 50px; letter-spacing: -1px; }
   .home .sec .sub { margin: 12px 0 0; max-width: 620px; font-size: 17px; line-height: 27px; }
+  .home .boss-sec .have { margin-left: 0; margin-right: 0; }
   .modes { max-width: 480px; margin-top: 24px; }
   .day-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; margin-top: 12px; }
   .day-grid > * { margin-top: 0; }

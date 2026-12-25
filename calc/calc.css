@@ -17,6 +17,8 @@
   --text: #14162B; --text-2: #4B4F66; --text-3: #676B82;
   --line: #ECE8DF; --line-2: rgba(20, 22, 43, 0.16);
   --accent: #2F3BD0; --accent-soft: #E6E8FF; --accent-ink: #1C2690; --on-accent: #FFFFFF;
+  /* 채운 단추(낮 남색, 밤 금빛)와 그 위 글: 플랫폼 '하루'와 같은 값. 강조색 --accent는 고리 · 고른 것 · 달력 칩에만 남아요. */
+  --go: #2F3BD0; --on-go: #FFFFFF;
   --day: #3a6ff0; --eve: #ee9417; --night: #6a4ce0; --off: #9aa0ad; --duty: #e05252;
   /* 좋음 · 조심은 앱 · 플랫폼과 같은 값(디자인 답 12-10, 옛 #1f8a5b는 흰 카드 위 대비 4.33) */
   --good: #12703F; --caution: #8F5A00;
@@ -44,6 +46,7 @@
     --text: #F1F2FA; --text-2: #B9BDD6; --text-3: #9499B8;
     --line: #262B55; --line-2: rgba(255, 255, 255, 0.14);
     --accent: #93A0FF; --accent-soft: #232A66; --accent-ink: #C9D0FF; --on-accent: #0A0C1F;
+    --go: linear-gradient(180deg, #FFE7B0 0%, #FFCD78 100%); --on-go: #1D1503;
     --day: #5c8cff; --eve: #f3aa45; --night: #9a83ff; --off: #6d7385; --duty: #ff7676; --good: #7BE0A8; --caution: #FFC766;
     --chip-D: #5c8cff; --chip-D-on: #0c0f1c; --chip-E: #f3aa45; --chip-E-on: #0c0f1c; --chip-N: #9a83ff; --chip-N-on: #0c0f1c;
     --chip-X: #ff7676; --chip-X-on: #0c0f1c; --chip-B: #6d7385; --chip-B-on: #ffffff;
@@ -63,6 +66,7 @@
   --text: #F1F2FA; --text-2: #B9BDD6; --text-3: #9499B8;
   --line: #262B55; --line-2: rgba(255, 255, 255, 0.14);
   --accent: #93A0FF; --accent-soft: #232A66; --accent-ink: #C9D0FF; --on-accent: #0A0C1F;
+  --go: linear-gradient(180deg, #FFE7B0 0%, #FFCD78 100%); --on-go: #1D1503;
   --day: #5c8cff; --eve: #f3aa45; --night: #9a83ff; --off: #6d7385; --duty: #ff7676; --good: #7BE0A8; --caution: #FFC766;
   --chip-D: #5c8cff; --chip-D-on: #0c0f1c; --chip-E: #f3aa45; --chip-E-on: #0c0f1c; --chip-N: #9a83ff; --chip-N-on: #0c0f1c;
   --chip-X: #ff7676; --chip-X-on: #0c0f1c; --chip-B: #6d7385; --chip-B-on: #ffffff;
@@ -125,9 +129,11 @@ svg .dot { fill: var(--dot); }
 .site-nav a:hover { color: var(--text); }
 .site-nav a[aria-current='page'] { color: var(--text); font-weight: 700; }
 .site-header .grow { flex: 1; }
+/* '사장님 로그인' 글 링크: 가로 줄이 보이는 1024부터 '앱 받기' 바로 왼쪽(아래 폭은 전체 메뉴의 줄). 머리의 본문 색(하늘 위 대비). */
+.site-header .boss-login { display: none; }
 .get {
   display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
-  background: var(--accent); color: var(--on-accent); text-decoration: none; font-weight: 700; font-size: 14px;
+  background: var(--go); color: var(--on-go); text-decoration: none; font-weight: 700; font-size: 14px;
   height: 44px; padding: 0 18px; border-radius: 22px;
 }
 .get.light { background: var(--pill); color: var(--accent-ink); }
@@ -162,6 +168,7 @@ svg .dot { fill: var(--dot); }
   .brand .mark { width: 34px; height: 34px; }
   .brand .mark .dk { width: 30px; height: 30px; }
   .site-nav { display: flex; }
+  .site-header .boss-login { display: inline-flex; align-items: center; height: 48px; padding: 0 14px; color: var(--text); text-decoration: none; font-size: 15px; font-weight: 500; white-space: nowrap; }
   .menu-btn { display: none; }
   .menu { display: none; }
 }
@@ -245,7 +252,7 @@ input, select {
   transition: border-color 0.2s, background 0.2s, box-shadow 0.2s; -webkit-appearance: none; appearance: none;
 }
 select {
-  font-size: 16px; padding-right: 44px; cursor: pointer;
+  font-size: 16px; padding-right: 44px; cursor: pointer; text-overflow: ellipsis;  /* 긴 이름은 글자 가운데서 끊지 않고 말줄임(펼치면 다 보여요) */
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23676b82' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
   background-repeat: no-repeat; background-position: right 16px center;
 }
@@ -324,12 +331,12 @@ table.lines tr.sum td { font-weight: 750; border-bottom: 0; padding-top: 12px; }
 .cta .muted { display: block; margin-top: 6px; color: var(--text); font-size: 14px; line-height: 21px; }
 .cta .acts .btn { display: flex; width: 100%; margin-top: 14px; }
 .cta .shot { margin: 18px -20px -20px; height: 214px; overflow: hidden; border-radius: 0 0 var(--radius) var(--radius); }
-.cta .phone { margin: 0 auto; width: 232px; height: 274px; padding: 6px 6px 0; border-radius: 34px 34px 0 0; background: #0B0D1A; box-shadow: 0 18px 44px rgba(20, 22, 43, 0.26); }
-.cta .phone img { display: block; width: 220px; height: auto; border-radius: 28px 28px 0 0; background: var(--bg); }
+.cta .phone { margin: 0 auto; width: 232px; max-width: 100%; height: 274px; padding: 6px 6px 0; border-radius: 34px 34px 0 0; background: #0B0D1A; box-shadow: 0 18px 44px rgba(20, 22, 43, 0.26); }
+.cta .phone img { display: block; width: 220px; max-width: 100%; height: auto; border-radius: 28px 28px 0 0; background: var(--bg); }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   margin-top: 16px; min-height: 56px; padding: 0 24px; border: 0; border-radius: 28px; cursor: pointer;
-  background: var(--accent); color: var(--on-accent); text-decoration: none; font-weight: 700; font-size: 16px;
+  background: var(--go); color: var(--on-go); text-decoration: none; font-weight: 700; font-size: 16px;
   box-shadow: 0 10px 24px rgba(47, 59, 208, 0.27);
   transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
@@ -405,6 +412,8 @@ ul.links li .muted { font-size: 14px; }
 .site-footer a { color: var(--text); text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; }
 .site-footer .top { display: grid; gap: 20px; grid-template-columns: 1fr; }
+/* 2.4 안내와 사장님 · 손님: 좁은 폭은 다른 묶음처럼 한 줄씩, 1024부터는 넷째 칸 하나에 위아래로(플랫폼-디자인.md 15절) */
+.site-footer .pair { display: contents; }
 .site-footer .about p { margin: 8px 0 0; max-width: 340px; font-size: 13px; line-height: 19px; }
 .site-footer .brand { color: var(--text); min-height: 0; }
 /* 바닥 묶음 제목은 h2(본문 h2 다음에 h4로 건너뛰지 않게), 모양은 작게. */
@@ -418,6 +427,7 @@ ul.links li .muted { font-size: 14px; }
   .site-footer { margin-top: 56px; }
   .site-footer .in { padding: 32px; }
   .site-footer .top { grid-template-columns: 260px 1fr 1fr 1fr; gap: 32px; }
+  .site-footer .pair { display: grid; gap: 32px; align-content: start; }
   .site-footer ul { display: block; margin: 0; }
   .site-footer ul a { min-height: 36px; padding: 0; }
 }
@@ -599,13 +609,32 @@ table.lines tr.noterow td { text-align: left; white-space: normal; padding-left:
   /* 2.0.0 한 단계 더 낮춰도 한 줄에(쉼표에서 '307, / 700원'으로 꺾이지 않게). 18px 아래로는 줄이지 않아요. */
   .big { font-size: clamp(18px, 14cqi, 26px); white-space: nowrap; }
   /* 두 칸 줄(재료·수수료, 근무일·시간 등)도 좁으면 한 줄에 하나씩: 칸 안 글이 잘리지 않게. */
-  .row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .row { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   table.lines, table.lines tbody, table.lines tr, table.lines th, table.lines td { display: block; width: auto; }
   table.lines tr { border-bottom: 1px solid var(--line); }
   .result table.lines tr { border-bottom-color: rgba(255, 255, 255, 0.09); }
   table.lines tr.sum { border-bottom: 0; }
   table.lines th, table.lines tr.sum th { padding: 9px 0 0; border-bottom: 0; }
   table.lines td, table.lines td:last-child { padding: 2px 0 9px; border-bottom: 0; text-align: left; white-space: normal; }
+}
+.cal .d .n i { font-style: normal; }
+/* 2.4 좁은 칸(글자 200%)의 달력과 입력 칸: 날짜가 '1/0'으로 꺾이고 근무 알약 · 날짜 칸의 글이 잘렸어요. 칸 안 여백과 사이를 줄여 한 줄에 두고,
+   날짜 칸의 달력 그림은 칸 전체에 투명하게 덮어요(어디를 눌러도 고르기가 열려요). 금액 칸도 여백과 글을 줄여 '10,000,000'까지 끊기지 않게. */
+@container (max-width: 280px) {
+  .cal { gap: 4px 2px; }
+  .cal .d { padding: 3px 0; border-radius: 6px; }
+  .cal .d .n { padding: 0; text-align: center; white-space: nowrap; }
+  .cal .d .n i { display: none; }
+  .cal .d .s { white-space: nowrap; border-radius: 5px; }
+  .cal .d.today { outline-offset: 0; }
+  .peek .cal { gap: 6px 0; }
+  .peek .cal .d { padding: 0; }
+  .peek .cal .d .s { width: 100%; }
+  select { padding: 0 32px 0 12px; background-position: right 12px center; }
+  .well input { padding: 0 calc(16px + var(--u, 1) * 14px) 0 10px; font-size: 16px; letter-spacing: -0.02em; }
+  .well .u { right: 10px; }
+  input[type='date'], input[type='time'], input[type='month'] { position: relative; padding: 0 6px; font-size: 16px; letter-spacing: -0.02em; }
+  input[type='date']::-webkit-calendar-picker-indicator, input[type='time']::-webkit-calendar-picker-indicator, input[type='month']::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: auto; height: auto; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
 }
 .note.warn, .result .note.warn { color: var(--caution); }
 .result .note.warn { color: #f3c47d; }
@@ -736,7 +765,7 @@ input[aria-invalid] { border-color: var(--caution); }
     --bg: #ffffff; --surface: #ffffff; --surface-2: #f2eee5; --surface-3: #ebe5d8;
     --text: #15192b; --text-2: #5d6175; --text-3: #676b82;
     --line: rgba(21, 25, 43, 0.1); --line-2: rgba(21, 25, 43, 0.16);
-    --accent: #3f4fd8; --on-accent: #ffffff; --duty: #e05252; --caution: #8F5A00;
+    --accent: #3f4fd8; --on-accent: #ffffff; --go: #3f4fd8; --on-go: #ffffff; --duty: #e05252; --caution: #8F5A00;
     --chip-D: #2f63e0; --chip-D-on: #ffffff; --chip-E: #ee9417; --chip-E-on: #15192b; --chip-N: #6a4ce0; --chip-N-on: #ffffff;
     --chip-X: #c93838; --chip-X-on: #ffffff; --chip-B: #9aa0ad; --chip-B-on: #15192b;
   }
