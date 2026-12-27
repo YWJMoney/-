@@ -270,12 +270,13 @@ body.front { margin: 0; background: var(--navy); color: var(--ink-d); overflow-x
   .rail button:hover { background: rgba(255, 255, 255, .16); } .rail button[aria-current=true] { background: var(--sun); color: var(--ink-d); } .rail a { margin-left: 8px; text-decoration: underline; text-underline-offset: 4px; }
   .says .l { --tail: 88%; } .says .r { --tail: 12%; }
   .stop-in { width: 100%; margin: 0; } .says li { max-width: 270px; padding: 12px 18px; font-size: var(--t-n); } .says li:first-child { display: block; }
-  .kit-in { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 40px; } .desk { width: 118%; margin: 0 0 0 -18%; }
+  .kit-in { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 40px; } .desk { width: 106%; margin: 0 0 0 -4%; }
   .shops { width: 100%; margin: 12px 0 0; }
   .team-in { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; gap: 56px; }
   .ready { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 0 9%; } .is-on ul { columns: 1; } .asks { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 0 64px; align-items: start; } .help { position: sticky; top: 100px; } .help .ask { width: 100%; margin: 8px 0 0 -4%; }
   .last .street { margin-top: -5vw; margin-bottom: -3vw; }
 }
+@media (min-width: 1280px) { .desk { width: 118%; margin: 0 0 0 -18%; } }
 @media (prefers-reduced-motion: reduce) { .front *, .front *::before { animation: none !important; transition: none !important; } }
 /* 아래 절은 가까이 왔을 때 그려요: 첫 화면이 글꼴 조각과 길을 다투지 않아요 */
 @media (max-width: 959px) { .team, .trust, .last { content-visibility: auto; contain-intrinsic-size: auto 1000px; } }
