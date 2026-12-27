@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="../../../assets/fonts/pretendard.css">
 <link rel="stylesheet" href="../../../calc/calc.css">
 <script src="../../../calc/calc.js"></script>
+<link rel="expect" href="#filled" blocking="render">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "2027 4조 2교대 (경찰 지구대·파출소) 달력 인쇄", "url": "https://bamnat.app/shift/print/police-4j2k/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "밤낮"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "인쇄는 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "'인쇄하기 · PDF로 저장'을 누르면 A4 가로 한 장에 열두 달이 들어가요. 휴대폰에서는 인쇄 화면의 프린터를 'PDF로 저장'으로 바꾸면 파일로 남아요."}}, {"@type": "Question", "name": "우리 조 첫날을 모르겠어요.", "acceptedAnswer": {"@type": "Answer", "text": "아무 근무 날이나 넣고 '하루 당기기·밀기'로 '오늘은 ○○' 줄이 오늘 내 근무와 같아질 때까지 맞추면 돼요."}}, {"@type": "Question", "name": "조 여러 개를 한 장에 찍을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "'조 나란히 (팀 근무표)'를 고르면 한 달을 한 표로, 줄마다 조 하나씩 찍어요. 조 이름과 찍을 달을 고를 수 있어요."}}, {"@type": "Question", "name": "빨간 날짜는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "일요일과 공휴일(대체공휴일 포함)이에요. 종이 아래에 그해 공휴일 이름과 쉬는·일하는 공휴일 수가 같이 찍혀요."}}, {"@type": "Question", "name": "대근이나 연차로 바뀐 날은요?", "acceptedAnswer": {"@type": "Answer", "text": "종이 달력은 순서대로만 나와요. 바뀐 날까지 담고 근무 알람도 받으려면 밤낮 앱에서 같은 순서를 고른 뒤 그날만 눌러 고쳐요."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "밤낮", "item": "https://bamnat.app/"}, {"@type": "ListItem", "position": 2, "name": "교대 근무 달력", "item": "https://bamnat.app/shift/"}, {"@type": "ListItem", "position": 3, "name": "인쇄", "item": "https://bamnat.app/shift/print/"}, {"@type": "ListItem", "position": 4, "name": "2027 4조 2교대 (경찰 지구대·파출소) 달력 인쇄", "item": "https://bamnat.app/shift/print/police-4j2k/"}]}]</script>
 <style>
 .year { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -315,5 +316,6 @@ B.shareButton($('share'),'우리 조 근무 달력');
 draw();
 })();
 </script>
+<span id="filled" hidden></span>
 </body>
 </html>

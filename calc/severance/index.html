@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="../../assets/fonts/pretendard.css">
 <link rel="stylesheet" href="../../calc/calc.css">
 <script src="../../calc/calc.js"></script>
+<link rel="expect" href="#filled" blocking="render">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "퇴직금 계산기", "url": "https://bamnat.app/calc/severance/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "밤낮"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "퇴직금은 누가 받나요?", "acceptedAnswer": {"@type": "Answer", "text": "같은 회사에서 1년 이상 일했고 4주 평균 1주 15시간 이상 일한 근로자가 받아요(근로자퇴직급여 보장법 제4조). 알바·계약직도 같아요."}}, {"@type": "Question", "name": "평균임금은 어떻게 구하나요?", "acceptedAnswer": {"@type": "Answer", "text": "퇴직 전 3개월 동안 받은 임금 총액을 그 3개월의 날수(89~92일)로 나눠요. 1년 상여와 연차수당은 3/12만 더해요(근로기준법 제2조). 이렇게 구한 값이 통상임금보다 낮으면 통상임금으로 셈해요."}}, {"@type": "Question", "name": "1년은 365일인가요?", "acceptedAnswer": {"@type": "Answer", "text": "달력으로 만 1년이에요. 2월 29일이 끼면 366일을 다녀야 1년이에요. 마지막 근무일 다음 날이 입사 1년 되는 날이거나 그 뒤면 받아요."}}, {"@type": "Question", "name": "야간·연장 수당도 들어가나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 매달 받은 야간·연장·휴일 수당도 임금이라 평균임금에 들어가요. 교대 근무자는 수당이 많은 달이 마지막 3개월이면 퇴직금이 커져요."}}, {"@type": "Question", "name": "세금은 얼마나 떼나요?", "acceptedAnswer": {"@type": "Answer", "text": "퇴직금에는 퇴직소득세가 따로 붙어요. 근속 연수가 길수록 공제가 커서 근로소득세보다 훨씬 적어요. 이 계산기는 세전 금액이에요."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "밤낮", "item": "https://bamnat.app/"}, {"@type": "ListItem", "position": 2, "name": "무료 계산기", "item": "https://bamnat.app/calc/"}, {"@type": "ListItem", "position": 3, "name": "퇴직금 계산기", "item": "https://bamnat.app/calc/severance/"}]}]</script>
 </head>
 <body class="sky k-calc">
@@ -145,5 +146,6 @@ save=B.keep(['start','last','pay','bonus','leavepay','ordinary','exdays','expay'
 B.shareButton($('share'),'퇴직금 계산 결과');
 })();
 </script>
+<span id="filled" hidden></span>
 </body>
 </html>
