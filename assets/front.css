@@ -35,6 +35,7 @@ body.front { margin: 0; background: var(--navy); color: var(--ink-d); overflow-x
 .front .site-header { position: fixed; left: 0; right: 0; }
 .front .site-header:not(.scrolled, .open) { color: var(--on-sky); }
 .front .site-header:not(.scrolled, .open) :is(.site-nav a, .boss-login, .menu-btn) { color: inherit; }
+.eve .site-header:not(.scrolled, .open) .mark .lt { display: none; } .eve .site-header:not(.scrolled, .open) .mark .dk { display: block; }
 .front .site-header .get { background: rgba(255, 255, 255, .92); color: var(--ink-d); }
 .front .site-header.open { max-height: 100dvh; overflow: auto; }
 
@@ -292,5 +293,5 @@ body.front { margin: 0; background: var(--navy); color: var(--ink-d); overflow-x
 }
 @media (min-width: 1280px) { .desk { width: 118%; margin: 0 0 0 -18%; } }
 @media (prefers-reduced-motion: reduce) { .front *, .front *::before { animation: none !important; transition: none !important; } }
-/* 아래 절은 가까이 왔을 때 그려요: 첫 화면이 글꼴 조각과 길을 다투지 않아요 */
-@media (max-width: 959px) { .team, .trust, .last { content-visibility: auto; contain-intrinsic-size: auto 1000px; } }
+/* 아래 절은 가까이 왔을 때 그려요: 첫 화면이 글꼴 조각과 길을 다투지 않아요. 미리 잡는 높이는 폭 360~600에서 잰 값이에요(어긋나면 아래로 바로 갈 때 화면이 튀어요) */
+@media (max-width: 959px) { .team, .trust, .last { content-visibility: auto; contain-intrinsic-size: auto 1020px; } .trust { contain-intrinsic-size: auto 2210px; } .last { contain-intrinsic-size: auto 560px; } }

@@ -70,6 +70,7 @@
     s.forEach((c, i) => hero.style.setProperty(`--s${i + 1}`, css(c)));
     hero.style.setProperty('--on-sky', white ? '#fff' : '#0E1440');
     root.style.setProperty('--on-sky', hero.style.getPropertyValue('--on-sky'));
+    root.classList.toggle('eve', white); // 짙은 하늘에서는 머리의 상표를 타일 대신 밝은 표시로
     const [x, y, z] = between(LIT, hour);
     hero.style.setProperty('--lit', (x[1] + (y[1] - x[1]) * z).toFixed(3));
     hero.classList.toggle('dark', x[1] + (y[1] - x[1]) * z > .3);
