@@ -74,15 +74,16 @@ body.front { margin: 0; background: var(--navy); color: var(--ink-d); overflow-x
 .here::before { content: ""; position: absolute; right: var(--half); top: -5px; width: 14px; height: 14px; margin-right: -7px; border-radius: 3px; background: inherit; rotate: 45deg; }
 .here.west { translate: 0 14px; } .here.west::before { right: auto; left: var(--half); margin: 0 0 0 -7px; } .here[hidden] { display: none; }
 /* 고른 가게 옆에 서는 휴대폰: 그 가게의 진짜 홈페이지 첫 화면이 담겨요. 가게 간판은 가리지 않아요 */
-.pop { --pw: 108px; position: absolute; z-index: 3; bottom: 3%; width: var(--pw); height: calc(var(--pw) * 2.02); margin-left: 8px; box-sizing: border-box; border: 4px solid var(--ink-d); border-radius: calc(var(--pw) * .14); background: #fff; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .55), 0 18px 44px rgba(9, 14, 60, .42); }
+.pop { --pw: 108px; position: absolute; z-index: 3; bottom: 38px; width: var(--pw); height: calc(var(--pw) * 2.02); margin-left: 8px; box-sizing: border-box; border: 4px solid var(--ink-d); border-radius: calc(var(--pw) * .14); background: #fff; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .55), 0 18px 44px rgba(9, 14, 60, .42); }
+.sg.dim span { visibility: hidden; }
 .pop[hidden] { display: none; } .pop.west { translate: -100% 0; margin-left: -8px; }
 .pop .scr { position: absolute; inset: 0; overflow: hidden; border-radius: calc(var(--pw) * .14 - 4px); }
 .pop iframe { width: 390px; height: 800px; border: 0; transform: scale(var(--s, .3)); transform-origin: 0 0; opacity: 0; pointer-events: none; } .pop iframe.on { opacity: 1; }
-.front .pop a { text-decoration: none; } .pop a { position: absolute; inset: 0; display: grid; align-items: end; justify-items: center; padding-bottom: 10px; border-radius: inherit; }
-.pop b { padding: 6px 12px; border-radius: 999px; background: var(--ink-d); color: #fff; font-size: var(--t-s); line-height: 1.3; font-weight: 750; white-space: nowrap; }
+.front .pop a { text-decoration: none; } .pop a { position: absolute; inset: 0; border-radius: inherit; }
+.pop b { position: absolute; left: 50%; top: 100%; translate: -50% 0; padding: 6px 12px; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .55); border-radius: 999px; background: var(--ink-d); color: #fff; font-size: var(--t-s); line-height: 1.3; font-weight: 750; white-space: nowrap; }
 .pop.new { animation: hang var(--mid) var(--pop); }
-@media (max-width: 1199.98px) { .here { box-sizing: border-box; width: 88px; padding: 8px; white-space: normal; text-align: center; word-break: keep-all; } } @media (max-width: 359.98px) { .here { display: none; } }
-@media (min-width: 600px) { .pop { --pw: 176px; top: 14%; bottom: auto; } } @media (min-width: 960px) { .pop { --pw: clamp(120px, min(12cqw, 18.6vh), 216px); top: 13%; bottom: auto; border-width: 5px; margin-left: 14px; } .pop.west { margin-left: -14px; } }
+@media (max-width: 1199.98px) { .here { box-sizing: border-box; width: 88px; padding: 8px; white-space: normal; text-align: center; word-break: keep-all; } } @media (max-width: 359.98px) { .here { display: none; } .pop { --pw: 96px; } .field input { padding: 0 4px 0 12px; } }
+@media (min-width: 600px) { .pop { --pw: 176px; top: 14%; bottom: auto; } } @media (min-width: 960px) { .pop { --pw: clamp(120px, min(11.6cqw, 17vh), 210px); top: 13%; bottom: auto; border-width: 5px; margin-left: 20px; } .pop.west { margin-left: -20px; } }
 .front .site-footer p { text-wrap: pretty; }
 .hero.dark #still { filter: brightness(calc(1 - .58 * var(--lit))) saturate(calc(1 - .2 * var(--lit))); } /* 밤에 들어오면 밤 그림이 올 때까지 낮 그림을 어둡게 */
 .sg-cafe span { text-shadow: 0 0 calc(var(--lit) * .5em) var(--glow); }

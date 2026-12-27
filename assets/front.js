@@ -275,20 +275,24 @@
   const dress = async () => {
     const r = rooms.find((x) => !x.hidden), box = r && $('.made', r);
     $$('.made iframe').forEach(wear);
-    const as = r && r.dataset.trade === $('input[name=kind]:checked', form).value ? like() : '';
-    if (!can || !near || !box || !typed() || box.dataset.live === `on${as}`) return;
-    box.dataset.live = `on${as}`;
+    if (!can || !near || !box || !typed() || box.dataset.live) return;
+    box.dataset.live = 1;
     await Promise.all($$('picture', box).map(async (p) => {
-      const html = await page(r.dataset.trade, p.dataset.look, as);
+      const html = await page(r.dataset.trade, p.dataset.look, p.dataset.shop ? `&shop=${p.dataset.shop}` : '');
       if (!html) { can = false; return; }
       const hold = d.createElement('span');
       hold.append(screen(`${box.dataset.ownName} 홈페이지 보기`, html));
-      $$('span', p).forEach((x) => x.remove());
       p.append(hold);
     }));
   };
   // 첫 화면: 고른 가게 옆에 서는 휴대폰. 간판과 같은 이름을 건 그 업종의 진짜 첫 쪽이에요. 못 받으면 서지 않아요.
   new IntersectionObserver((es) => { pop.style.visibility = es.at(-1).isIntersecting ? '' : 'hidden'; }).observe(hero);   // 지나가면 그리지 않아요
+  // 휴대폰에 가린 이웃은 간판의 불을 꺼요(글자가 토막 나 보이지 않게)
+  function dim() {
+    const p = pop.hidden ? null : pop.getBoundingClientRect();
+    $$('#street .sg').forEach((sg) => { const s = sg.getBoundingClientRect(); sg.classList.toggle('dim', Boolean(p) && !sg.classList.contains('mine') && s.right > p.left && s.left < p.right && s.bottom > p.top && s.top < p.bottom); });
+  }
+  addEventListener('resize', dim);
   async function stand(hand) {
     if (save) return;
     const k = chosen(), kind = $('input[name=kind]:checked', form).value, scr = $('.scr', pop), old = $('iframe', scr);
@@ -302,6 +306,7 @@
       f.dataset.shop = k;
       scr.replaceChildren(f);
     }
+    dim();
     if (hand && !calm) { pop.classList.remove('new'); void pop.offsetWidth; pop.classList.add('new'); }
   }
   new IntersectionObserver((es) => { near = es.some((e) => e.isIntersecting); if (near) dress(); }, { rootMargin: '40% 0px' }).observe(trade);
