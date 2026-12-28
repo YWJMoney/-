@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="../../assets/fonts/pretendard.css">
 <link rel="stylesheet" href="../../calc/calc.css">
 <script src="../../calc/calc.js"></script>
+<link rel="expect" href="#filled" blocking="render">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "연차 계산기", "url": "https://bamnat.app/calc/leave/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "밤낮"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "연차는 몇 개 생기나요?", "acceptedAnswer": {"@type": "Answer", "text": "1년 동안 80% 이상 출근하면 15일이 생기고, 3년 이상 일하면 처음 1년을 넘은 뒤 2년마다 1일씩 늘어 최대 25일이에요(근로기준법 제60조)."}}, {"@type": "Question", "name": "입사 1년이 안 됐어요.", "acceptedAnswer": {"@type": "Answer", "text": "1년 미만이거나 1년 동안 출근율이 80% 미만이면 한 달 개근할 때마다 1일씩, 최대 11일이 생겨요. 이 연차는 입사 1년이 되는 날까지 써야 해요."}}, {"@type": "Question", "name": "회사가 회계연도(1월 1일) 기준으로 줘요.", "acceptedAnswer": {"@type": "Answer", "text": "'회계연도 기준'을 고르면 첫해는 재직 일수만큼 나눠(15일 × 재직일수 ÷ 365) 보여 줘요. 퇴사할 때 입사일 기준보다 적으면 그만큼 정산해야 해요."}}, {"@type": "Question", "name": "5명 미만 회사도 연차가 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "상시 근로자 5명 미만 사업장은 연차 규정이 적용되지 않아요(근로기준법 제11조)."}}, {"@type": "Question", "name": "교대 근무라 연차를 언제 썼는지 헷갈려요.", "acceptedAnswer": {"@type": "Answer", "text": "밤낮 앱 달력에 연차를 적으면 올해 쓴 날과 남은 날을 함께 보여 줘요."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "밤낮", "item": "https://bamnat.app/"}, {"@type": "ListItem", "position": 2, "name": "무료 계산기", "item": "https://bamnat.app/calc/"}, {"@type": "ListItem", "position": 3, "name": "연차 계산기", "item": "https://bamnat.app/calc/leave/"}]}]</script>
 </head>
 <body class="sky k-calc">
@@ -162,5 +163,6 @@ save=B.keep(['start','today','fm','week','left','hourly'],{basis:basis});
 B.shareButton($('share'),'연차 계산 결과');
 })();
 </script>
+<span id="filled" hidden></span>
 </body>
 </html>
