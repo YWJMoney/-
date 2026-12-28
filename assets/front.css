@@ -21,7 +21,7 @@ body.front { margin: 0; background: var(--navy); color: var(--ink-d); overflow-x
 .front ul { list-style: none; }
 :where(.front main) :is(h1, h2, h3) { letter-spacing: -.045em; font-weight: 850; text-wrap: balance; word-break: keep-all; }
 :where(.front main) h2 { font-size: var(--t-h2); line-height: 1.14; }
-:where(.front main) p { word-break: keep-all; text-wrap: balance; }
+:where(.front main) p { word-break: keep-all; text-wrap: balance; } :where(.front main) details p { text-wrap: pretty; } /* 긴 답은 balance가 닿지 않아 마지막 줄에 한 낱말이 남아요: pretty로 */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .front .wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
 .front .sub { margin-top: 18px; max-width: 36em; font-size: var(--t-lede); line-height: 1.6; }
@@ -55,7 +55,7 @@ body.front { margin: 0; background: var(--navy); color: var(--ink-d); overflow-x
 .field .btn { flex: 1 0 auto; white-space: nowrap; } .field input { flex: 1000 1 5.4em; min-width: 0; min-height: 52px; padding: 0 8px 0 20px; border: 0; background: none; color: var(--ink-d); font: 750 var(--t-l)/1.2 var(--font); letter-spacing: -.03em; }
 .field input::placeholder { color: var(--ink-m); font-weight: 550; }
 .field input:is(:focus, :focus-visible) { outline: none; box-shadow: none; border: 0; }
-.field:focus-within { box-shadow: 0 0 0 3px var(--ink-d), 0 18px 50px rgba(9, 14, 60, .22); }
+.field:focus-within { box-shadow: 0 0 0 3px var(--ink-d), 0 0 0 6px var(--on-sky), 0 18px 50px rgba(9, 14, 60, .22); } /* 두 겹: 바깥 겹은 하늘 위의 글 색이라 밤에는 희어요(HQ-4226) */
 .kinds { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 14px; min-width: 0; }
 .kinds label { position: relative; }
 .kinds input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
@@ -87,10 +87,12 @@ body.front { margin: 0; background: var(--navy); color: var(--ink-d); overflow-x
 .pop b { position: absolute; left: 50%; top: 100%; translate: -50% 0; padding: 6px 12px; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .55); border-radius: 999px; background: var(--ink-d); color: #fff; font-size: var(--t-s); line-height: 1.3; font-weight: 750; white-space: nowrap; }
 .pop.new { transform-origin: 50% 100%; animation: stand var(--mid) var(--out); }
 @media (max-width: 1199.98px) { .here { --in: max(0px, var(--half) - 44px); box-sizing: border-box; width: 88px; padding: 8px; white-space: normal; text-align: center; word-break: keep-all; translate: calc(-100% - var(--in)) 14px; } .here.west { translate: var(--in) 14px; } .here::before { right: min(var(--half), 44px); } .here.west::before { left: min(var(--half), 44px); } }
-@media (min-width: 960px) and (max-height: 820px) { .here { display: none; } } /* 낮은 화면에서는 시계 줄이 이 말을 덮어요 */ @media (max-width: 359.98px) { .here { display: none; } .pop { --pw: 96px; } .field input { padding: 0 4px 0 12px; } }
-@media (min-width: 600px) { .pop { --pw: 176px; top: 14%; bottom: auto; } } @media (min-width: 960px) { .pop { --pw: clamp(120px, min(11.6cqw, 17vh), 210px); top: 13%; bottom: auto; border-width: 5px; margin-left: 20px; } .pop.west { margin-left: -20px; } }
-/* 낮은 노트북: 시계 줄 위에 다 서게 줄이고, '크게 보기'는 휴대폰 안의 그림 위로(연락 단추는 가리지 않아요) */
-@media (min-width: 960px) and (max-height: 880px) { .pop { --pw: clamp(104px, min(10.4cqw, 14.6vh), 128px); } .pop b { top: auto; bottom: 17%; } }
+@media (max-width: 359.98px) { .here { display: none; } .pop { --pw: 96px; } .field input { padding: 0 4px 0 12px; } }
+@media (min-width: 600px) { .pop { --pw: 176px; top: 14%; bottom: auto; } } @media (min-width: 960px) { .pop { --pw: clamp(120px, min(11.6vw, 17vh), 210px); top: 13%; bottom: auto; border-width: 5px; margin-left: 20px; } .pop.west { margin-left: -20px; } }
+/* 낮은 노트북: 휴대폰을 조금 줄여요. '크게 보기'는 어느 화면이든 휴대폰 아래에 서서 견본의 그림을 덮지 않아요(시계 줄은 찻길 위라 부딪치지 않아요) */
+@media (min-width: 960px) and (max-height: 880px) { .pop { --pw: clamp(104px, min(10.4vw, 14.6vh), 128px); } }
+/* 휴대폰의 폭은 거리 폭(cqw)으로 재요. --pw에 cqw를 바로 적으면 모르는 브라우저에서 휴대폰이 사라져서, 아는 브라우저만 바꿔요(위 줄은 화면 폭) */
+@supports (width: 1cqw) { @media (min-width: 960px) { .pop { --pw: clamp(120px, min(11.6cqw, 17vh), 210px); } } @media (min-width: 960px) and (max-height: 880px) { .pop { --pw: clamp(104px, min(10.4cqw, 14.6vh), 128px); } } }
 .front .site-footer p { text-wrap: balance; }
 .hero.dark #still { filter: brightness(calc(1 - .58 * var(--lit))) saturate(calc(1 - .2 * var(--lit))); } /* 밤에 들어오면 밤 그림이 올 때까지 낮 그림을 어둡게 */
 .sg-cafe span { text-shadow: 0 0 calc(var(--lit) * .5em) var(--glow); }
@@ -181,6 +183,8 @@ body.front { margin: 0; background: var(--navy); color: var(--ink-d); overflow-x
 .room .btn { margin-top: 26px; display: inline-flex; } .room .peek { display: inline-flex; align-items: center; min-height: 48px; margin-left: 18px; color: var(--ink-d); font-weight: 700; text-underline-offset: 4px; }
 @media (min-width: 600px) { .made { margin: -46% 0 36px; gap: 2%; } .made picture { width: 27%; } .made img { border-width: 8px; border-radius: 32px; } .made span { inset: 8px; border-radius: 24px; } .room-pic > picture > img { width: 70%; } }
 @media (min-width: 960px) { .room { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 56px; align-items: center; margin-top: 24px; } .room-pic { margin-left: -60px; } }
+/* 넓은 화면: 업종 단추는 큰 말 오른쪽 빈 자리에, 방과 견본은 그 바로 아래에서 한 화면에 들어와요 */
+@media (min-width: 960px) { .trade { padding-top: clamp(80px, 6.6vw, 110px); } .trade .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 0 56px; } .trade .tabs { margin: 0; } .trade .rooms { grid-column: 1 / -1; } .trade .room { margin-top: 8px; } }
 
 /* ---------- 4. 근무표: 직원 셋이 근무표 위에 서 있어요 ---------- */
 /* 방: 거리의 가게 안처럼 벽과 바닥이 있고, 빛은 늘 왼쪽 위에서 와요 */
@@ -213,13 +217,14 @@ body.front { margin: 0; background: var(--navy); color: var(--ink-d); overflow-x
 .me { --road: var(--road-n); padding: clamp(80px, 10vw, 150px) 0 0; overflow: hidden; background: linear-gradient(180deg, var(--n1), var(--n3) 70%); color: #fff; --ring: #fff; text-align: center; }
 .me .ios-note { margin: 0; color: var(--lilac); line-height: 1.6; } .me .ios-note a { color: #fff; font-weight: 700; } .me .sub { margin-inline: auto; color: var(--lilac); } .acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 24px; }
 .me .acts .btn:first-child { background: rgba(255, 255, 255, .16); color: #fff; }
-/* 밤의 정류장: 말풍선의 꼬리가 그 사람을 가리켜요. 폭이 글자 열여덟 개보다 좁으면(글자 200%) 그림 밑에 차례로 서요 */
-@container stop (max-width: 18rem) { .says { width: calc(100vw - 40px); margin-left: calc(61vw + 20px); } .stop-in::after { display: none; } .front .says li:nth-child(n) { position: static; display: block; transform: none; width: auto; max-width: none; margin-top: 8px; } .front .says li::after { display: none; } }
+/* 밤의 정류장: 말풍선의 꼬리가 그 사람을 가리켜요. 쪽이 600보다 좁으면(글자 200%면 1200) 셋이 그림 밑에 차례로 서요(HQ-4223: 좁은 폭에서 서로 덮었어요) */
+@container stop (max-width: 37.4rem) { .says { width: calc(100vw - 40px); margin-left: calc(61vw + 20px); } .stop-in::after { display: none; } .front .says li:nth-child(n) { position: static; display: block; transform: none; width: auto; max-width: none; margin-top: 8px; } .front .says li::after { display: none; } }
 .stop { container: stop / inline-size; margin-top: clamp(20px, 3vw, 44px); overflow: hidden; } .stop-in { position: relative; width: 230vw; margin-left: -61vw; } .stop img { display: block; width: 100%; height: auto; }
 .stop-in::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 22%; background: linear-gradient(transparent, var(--road)); }
-.says li { position: absolute; z-index: 1; left: var(--x); top: var(--y); transform: translate(calc(var(--tail) * -1), -100%); box-sizing: border-box; width: max-content; max-width: 35vw; padding: 9px 13px; border-radius: 18px; background: #fff; color: var(--ink-d); font-size: var(--t-s); line-height: 1.4; text-align: left; word-break: keep-all; text-wrap: balance; }
+.says li { position: absolute; z-index: 1; left: var(--x); top: var(--y); transform: translate(calc(var(--tail) * -1), -100%); box-sizing: border-box; width: max-content; max-width: 25vw; padding: 9px 13px; border-radius: 18px; background: #fff; color: var(--ink-d); font-size: var(--t-s); line-height: 1.4; text-align: left; word-break: keep-all; text-wrap: balance; }
 .says li::after { content: ''; position: absolute; left: var(--tail); top: 100%; margin: -1px 0 0 -8px; border: 8px solid transparent; border-top: 11px solid #fff; border-bottom: 0; }
-.says b { display: block; color: var(--blue); } .says .l { --tail: 68%; } .says .r { --tail: 70%; max-width: 32vw; } .says li:first-child { display: none; }
+.says b { display: block; color: var(--blue); } /* 600~959는 그림이 230vw: 경비는 왼쪽 끝이라 오른쪽으로, 간호사는 가운데쯤, 가게 마감은 오른쪽으로 뻗어 셋이 서로 비켜요(폭 25vw) */
+.says li:nth-child(odd) { --tail: 12%; } .says li:nth-child(2) { --tail: 40%; }
 .phones { display: flex; justify-content: center; align-items: flex-end; gap: clamp(8px, 1.6vw, 24px); height: clamp(300px, 34vw, 460px); padding-top: 8px; background: linear-gradient(180deg, var(--road), var(--navy) 90%); }
 .phones img { flex: none; width: clamp(170px, 18vw, 250px); height: auto; align-self: flex-start; border: 7px solid var(--navy); border-radius: 34px; background: var(--navy); box-shadow: 0 30px 70px rgba(4, 6, 40, .55); }
 .phones img:nth-child(1), .phones img:nth-child(5) { margin-top: 96px; } .phones img:nth-child(2), .phones img:nth-child(4) { margin-top: 42px; }
@@ -281,10 +286,10 @@ body.front, .front .skip { font-size: var(--t-b); } .front .brand span { font-si
   .sum b { font-size: var(--t-l); white-space: nowrap; } .phones { display: grid; justify-items: center; gap: 20px; height: auto; padding: 8px 20px 40px; } .phones img:nth-child(n) { margin-top: 0; width: min(170px, 100%); }
 }
 @media (min-width: 960px) {
-  .hero { padding-top: clamp(76px, 9vh, 128px); padding-top: clamp(76px, 9svh, 128px); } .hero h1 { font-size: min(var(--t-hero), 7.6vh); font-size: min(var(--t-hero), 7.6svh); } .hero .lede { margin-top: 12px; } .hero .signup { margin-top: 18px; } .hero .view { margin-top: -3.8vw; }
-  /* 해: 거리가 보이는 동안 화면 아래에 떠 있어요 */
-  .hero .clock { position: sticky; bottom: 14px; z-index: 5; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 0 28px; width: min(860px, calc(100% - 40px)); box-sizing: border-box; margin: -86px auto 14px; padding: 4px 30px; border-radius: 40px; background: var(--navy); background: color-mix(in srgb, var(--navy) 92%, transparent); box-shadow: 0 18px 50px rgba(9, 14, 60, .35); }
-  .hero .now { flex-wrap: nowrap; justify-content: flex-start; min-height: 60px; align-items: center; text-align: left; font-size: var(--t-n); } .hero .hint { display: none; }
+  .hero { padding-top: clamp(76px, 9vh, 128px); padding-top: clamp(76px, 9svh, 128px); } .hero h1 { font-size: min(var(--t-hero), 7.6vh); } @supports (height: 1svh) { .hero h1 { font-size: min(var(--t-hero), 7.6svh); } } .hero .lede { margin-top: 12px; } .hero .signup { margin-top: 18px; } .hero .view { margin-top: -3.8vw; }
+  /* 해: 거리 맨 아래 찻길 위에 얇게 놓여요. 화면 아래에 붙여 띄우면 짧은 노트북에서 길가의 사람을 가려서, 찻길(거리 높이의 14%) 안에만 둬요 */
+  .hero .clock { position: absolute; left: 50%; bottom: max(4px, calc((5.56vw - 52px) / 2)); translate: -50% 0; z-index: 5; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 0 24px; width: min(860px, calc(100% - 40px)); height: 52px; box-sizing: border-box; margin: 0; padding: 0 26px; border-radius: 40px; background: var(--navy); background: color-mix(in srgb, var(--navy) 92%, transparent); box-shadow: 0 18px 50px rgba(9, 14, 60, .35); }
+  .hero .now { flex-wrap: nowrap; justify-content: flex-start; min-height: 0; height: 52px; align-items: center; text-align: left; font-size: var(--t-n); line-height: 1.3; } .hero .now b { font-size: var(--t-l); } .hero .hint { display: none; }
   .day-head { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 40px; } .day-head p { margin: 0 0 6px; max-width: 28em; justify-self: end; }
   /* 그림이 화면을 가득 채우고 종이가 그 위에 놓여요 */
   .stage { display: grid; } .shot { grid-area: 1 / 1; height: 100vh; height: 100svh; } .beats { grid-area: 1 / 1; z-index: 3; justify-self: start; width: clamp(440px, 39vw, 570px); box-sizing: content-box; padding: 88px 0 60px clamp(20px, calc((100vw - 1320px) / 2), 14vw); }
@@ -302,15 +307,17 @@ body.front, .front .skip { font-size: var(--t-b); } .front .brand span { font-si
   .live .more-in { grid-column: 1 / -1; display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--quick) var(--out); } .live .more-in > div { overflow: hidden; visibility: hidden; } .live .cur .more-in { grid-template-rows: 1fr; } .live .cur .more-in > div { visibility: visible; }
   .live .more-in > div > p:first-child { margin-top: 0; font-size: var(--t-n); line-height: 1.55; } .live .state { margin-top: 10px; } .live .slip { margin: 12px 0 14px; padding: 14px 18px; background: #fff; } .live .c-home { padding: 0; } .live .c-list li { min-height: 40px; } .live .slip :is(.keys i, .c-swap em, .msg:not(.mine)) { background: var(--mist); } .live .keys.two i:first-child { background: var(--ink-d); } .live .cov { min-height: 96px; }
   .live .onward { display: flex; position: absolute; z-index: 4; right: 32px; bottom: 24px; } .onward a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 24px; background: var(--navy); color: #fff; font-size: var(--t-n); font-weight: 700; text-decoration: none; }
-  .says .l { --tail: 88%; } .says .r { --tail: 12%; }
-  .stop-in { width: 100%; margin: 0; } .says li { max-width: 270px; padding: 12px 18px; font-size: var(--t-n); } .says li:first-child { display: block; }
+  /* 그림이 100vw: 사람 사이가 15 · 16vw라 폭을 22vw(많아야 270)로 묶고 경비는 왼쪽, 간호사는 가운데, 가게 마감은 오른쪽으로 뻗어요 */
+  .says li:nth-child(1) { --tail: 88%; } .says li:nth-child(2) { --tail: 47%; }
+  .stop-in { width: 100%; margin: 0; } .says li { max-width: min(270px, 22vw); padding: 12px 18px; font-size: var(--t-n); }
+  @container stop (max-width: 37.4rem) { .says { width: auto; margin: 0 20px; } } /* 넓은 화면의 글자 200%: 그림이 100vw라 카드도 그 안에 */
   .kit-in { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 40px; } .desk { width: 106%; margin: 0 0 0 -4%; }
   .shops { width: 100%; margin: 12px 0 0; }
   .ready { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 0 9%; } .is-on ul { columns: 1; } .asks { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 0 64px; align-items: start; } .help { position: sticky; top: 100px; } .help .ask { width: 100%; margin: 8px 0 0 -4%; }
   .last .street { margin-top: -5vw; margin-bottom: -3vw; }
 }
 @media (min-width: 960px) and (max-height: 860px) { .live .paper { padding: 14px 24px 22px; } .live .paper-top { padding-bottom: 10px; } .live .big-h { font-size: var(--t-h4); } .live .sunway { margin-top: 6px; } .live .beat h3, .live .hop { min-height: 44px; height: 44px; } .live .slip { margin: 10px 0 12px; padding: 12px 16px; } .live .c-list li { min-height: 36px; } .live .cov { min-height: 72px; padding: 14px 20px; } .live .c-home .keys { padding: 12px 20px 14px; } .live .msg { padding: 9px 14px; } .live .c-pay dl div { padding: 3px 0; } .live .c-pay dl, .live .c-list ul { margin-top: 4px; } .live .c-pay .all { margin-top: 4px; padding-top: 6px; } .live .slip .note { margin-top: 4px; } .live .keys.two { margin-top: 10px; } .live .state { margin-top: 6px; } } /* 낮은 노트북도 종이 한 장이 다 보이게 */
-@media (min-width: 960px) and (max-height: 740px) { .hero { padding-top: 68px; } .hero h1 { font-size: min(var(--t-hero), 6.2vh); font-size: min(var(--t-hero), 6.2svh); } } /* 1280×720: 간판이 시계 줄 위로 */
+@media (min-width: 960px) and (max-height: 740px) { .hero { padding-top: 68px; } .hero h1 { font-size: min(var(--t-hero), 6.2vh); } @supports (height: 1svh) { .hero h1 { font-size: min(var(--t-hero), 6.2svh); } } } /* 1280×720: 간판이 시계 줄 위로 */
 @media (min-width: 1240px) { .team-in { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; gap: 56px; } }
 @media (min-width: 1280px) { .desk { width: 118%; margin: 0 0 0 -18%; } }
 @media (prefers-reduced-motion: reduce) { .front *, .front *::before { animation: none !important; transition: none !important; } }

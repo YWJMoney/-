@@ -28,29 +28,46 @@
     if (!frames.has(k)) {
       const im = new Image();
       im.decoding = 'async';
-      frames.set(k, { im, ok: false });
+      frames.set(k, { im, ok: false, k });
       im.onload = () => { (im.decode ? im.decode() : Promise.resolve()).then(() => { frames.get(k).ok = true; paint(); }, () => {}); };
       im.src = `assets/street/w-${String(Math.round(k * 10)).padStart(3, '0')}-${size}.${ext}`;
     }
     return frames.get(k);
   };
   const ctx = canvas.getContext('2d');
-  // 두 그림이 겹치는 때는 짧게, 손을 떼면 가까운 한 장면으로: 사람이 흐릿하게 겹친 채로 멈추지 않아요
-  const quick = (t) => { const k = Math.max(0, Math.min(1, (t - .3) / .4)); return k * k * (3 - 2 * k); };
-  let queued = false, settle = 0, rested = 0;
+  // 폰은 하루를 1200짜리로 돌리고, 멈춘 장면만 2000짜리로 바꿔 끼워요: 3배 화면에서도 가위와 창틀이 또렷해요.
+  // 바꿔 끼우기는 쪽이 다 온 뒤 4초가 지나 한가할 때부터예요(HQ-4221): 처음 3.5초에는 1200짜리와 글꼴만 받아요
+  const hi = new Map(), sharp = () => !save && size < 2000 && canvas.clientWidth * (devicePixelRatio || 1) > 1300;
+  // 느린 망(3G 아래)에서는 다른 시각의 그림도 쪽이 다 오고 3.5초 뒤에 받아요. 빠른 망은 바로 받아 하루를 돌려요
+  const slow = /2g|3g/.test((navigator.connection && navigator.connection.effectiveType) || '');
+  const loaded = new Promise((ok) => { if (d.readyState === 'complete') ok(); else addEventListener('load', ok, { once: true }); });
+  let quiet = false;
+  loaded.then(() => setTimeout(() => (window.requestIdleCallback || setTimeout)(() => { quiet = true; if (shown && !turning && sharp()) sharpen(shown.k); }, { timeout: 2000 }), 4000));
+  const sharpen = (k) => {
+    if (hi.has(k)) return;
+    const im = new Image();
+    im.decoding = 'async';
+    hi.set(k, { im, ok: false });
+    im.onload = () => { (im.decode ? im.decode() : Promise.resolve()).then(() => { hi.get(k).ok = true; paint(); }, () => {}); };
+    im.src = `assets/street/w-${String(Math.round(k * 10)).padStart(3, '0')}-2000.${ext}`;
+  };
+  const best = (f) => { const h = !turning && hi.get(f.k); return h && h.ok ? h.im : f.im; };
+  // 늘 가까운 한 장면만, 겹치지 않고 한 번에 바꿔 그려요: 사람이 반쯤 비친 때가 한 번도 없어요(HQ-4222, 하루를 돌릴 때도 끌 때도)
+  let queued = false, shown = null;
   function paint() {
     if (queued) return;
     queued = true;
     requestAnimationFrame(() => {
       queued = false;
-      const [a, b, raw] = between(loop, hour), t = quick(raw) + (Math.round(raw) - quick(raw)) * settle;
-      const fa = frames.get(a[0] % 24), fb = frames.get(b[0] % 24);
-      const one = fa && fa.ok ? fa : fb && fb.ok ? fb : null;
+      const [a, b, raw] = between(loop, hour);
+      const fa = frames.get(a[0] % 24), fb = frames.get(b[0] % 24), near = raw < .5 ? fa : fb, far = near === fa ? fb : fa;
+      const one = near && near.ok ? near : far && far.ok ? far : null;
       if (!one) return;
-      ctx.globalAlpha = 1;
+      shown = one;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(one.im, 0, 0, canvas.width, canvas.height);
-      if (one === fa && fb && fb.ok && t > 0) { ctx.globalAlpha = t; ctx.drawImage(fb.im, 0, 0, canvas.width, canvas.height); }
+      ctx.drawImage(best(shown), 0, 0, canvas.width, canvas.height);
+      clearTimeout(still.sharpT);
+      if (quiet && sharp()) still.sharpT = setTimeout(() => { if (!turning) sharpen(shown.k); }, 500);
       canvas.classList.add('on');
       still.style.cssText = 'opacity:0;filter:none';
     });
@@ -83,9 +100,6 @@
     if (!hand) dial.value = hour;
     dial.setAttribute('aria-valuetext', `${hh < 12 ? '오전' : '오후'} ${hh % 12 || 12}시${mm ? ` ${mm}분` : ''}`);
     if (wanted) between(loop, hour).slice(0, 2).forEach(([k]) => load(k));
-    settle = calm ? 1 : 0;
-    clearTimeout(rested);
-    if (!calm) rested = setTimeout(function rest() { settle = Math.min(1, settle + .12); paint(); if (settle < 1) rested = setTimeout(rest, 16); }, 180);
     paint();
   }
 
@@ -110,7 +124,7 @@
   const start = () => {
     ext = /\.avif/.test(still.currentSrc) ? 'avif' : 'webp';
     size = wide();
-    canvas.width = size; canvas.height = size / 2.5;
+    canvas.width = sharp() ? 2000 : size; canvas.height = canvas.width / 2.5;
     wanted = true;
     const now = local();
     setHour(now);
@@ -128,7 +142,8 @@
       }, 200);
       setTimeout(() => clearInterval(t), 20000);
     };
-    const wait = setInterval(() => { if (first.every((f) => f.ok)) { clearInterval(wait); (window.requestIdleCallback || setTimeout)(rest, { timeout: 1500 }); } }, 120);
+    const idle = () => (window.requestIdleCallback || setTimeout)(rest, { timeout: 1500 });
+    const wait = setInterval(() => { if (first.every((f) => f.ok)) { clearInterval(wait); if (slow) loaded.then(() => setTimeout(idle, 3500)); else idle(); } }, 120);
   };
 
   // ---------- 이름과 간판 ----------
@@ -146,6 +161,7 @@
   const chosen = () => $('input[name=kind]:checked', form).dataset.shop;
   const typed = () => name.value.trim().replace(/\s+/g, ' ').slice(0, 20);
   const pop = $('#pop');
+  const shopIn = $('input[name=shop]', form);
   // 다른 쪽에 갔다가 뒤로 오면 떠날 때의 이름 · 업종 그대로(이 탭의 방문 기록에만 있고 어디에도 보내지 않아요)
   const keep = (t, shop) => { try { history.replaceState({ ...history.state, name: t, shop }, ''); } catch { /* 기록을 막은 브라우저는 빈 이름으로 */ } };
   const back = () => {
@@ -172,8 +188,10 @@
     const more = t ? `&name=${encodeURIComponent(t)}` : '';
     const kind = $('input[name=kind]:checked', form).value;
     $('a', pop).href = `pro/?kind=${kind}${more}${like()}`;
-    $('#lastGo').href = `my/start?kind=${kind}${more}`;
-    $$('.room .btn').forEach((a) => { a.href = `my/start?kind=${a.dataset.kind}${more}`; });
+    // 2.6 만들기로 가는 길도 '크게 보기'와 같은 것을 넘겨요: 카페 · 가게(마트)면 shop까지(만들기가 그 일부터 골라 둬요)
+    shopIn.value = chosen(); shopIn.disabled = !like();
+    $('#lastGo').href = `my/start?kind=${kind}${more}${like()}`;
+    $$('.room .btn').forEach((a) => { a.href = `my/start?kind=${a.dataset.kind}${more}${a.dataset.kind === kind ? like() : ''}`; });
     $$('.room .peek').forEach((a) => { a.href = `pro/?kind=${a.dataset.kind}${more}${a.dataset.kind === kind ? like() : ''}`; });   // 만들기 전에 크게 보기: 적은 이름과 업종이 그대로 가요
     fitSigns();
   }
@@ -309,7 +327,7 @@
   };
   // 첫 화면: 고른 가게 옆에 서는 휴대폰. 간판과 같은 이름을 건 그 업종의 진짜 첫 쪽이에요. 못 받으면 서지 않아요.
   new IntersectionObserver((es) => { pop.style.visibility = es.at(-1).isIntersecting ? '' : 'hidden'; }).observe(hero);   // 지나가면 그리지 않아요
-  // 휴대폰이 이웃 간판의 한쪽을 가리면, 보이는 쪽에 짧은 이름을 걸어요(이름 없는 빈 간판이나 토막 난 글자가 없게)
+  // 휴대폰이 이웃 간판의 한쪽을 가리면, 보이는 쪽에 온 이름을 줄여 걸거나 짧은 이름을 걸어요(이름 없는 빈 간판이나 토막 난 글자가 없게)
   function fitSigns() {
     const p = pop.hidden ? null : pop.getBoundingClientRect();
     $$('#street .sg[data-short]').forEach((sg) => {
@@ -317,7 +335,9 @@
       const left = hit ? Math.max(0, p.left - s.left) : 0, right = hit ? Math.max(0, s.right - p.right) : 0, part = Math.max(left, right) / s.width, span = $('span', sg);
       sg.classList.toggle('part', Boolean(hit) && part >= .3);
       sg.classList.toggle('dim', Boolean(hit) && part < .3);
-      const say = sg.classList.contains('part') ? sg.dataset.short : (sg.classList.contains('mine') && typed()) || base.get(sg);
+      // 남은 쪽에 온 이름이 읽히는 크기(간판 높이의 1/4)로 들어가면 온 이름을 줄여 걸고, 아니면 짧은 이름
+      const whole = base.get(sg), fits = .92 * s.width * part * .86 / Math.max(ems(whole), 3) >= s.height * .25;
+      const say = sg.classList.contains('part') ? (fits ? whole : sg.dataset.short) : (sg.classList.contains('mine') && typed()) || whole;
       if (span.textContent !== say) { span.textContent = say; span.style.setProperty('--n', Math.max(ems(say), 3).toFixed(2)); }
       if (hit) { sg.style.setProperty('--w', (part * .86).toFixed(3)); sg.style.setProperty('--l', `${(left > right ? part * 7 : 100 - part * 93).toFixed(1)}%`); }
     });
@@ -343,19 +363,16 @@
   new IntersectionObserver((es) => { near = es.some((e) => e.isIntersecting); if (near) dress(); }, { rootMargin: '40% 0px' }).observe(trade);
 
   // ---------- 근무표 ----------
-  const board = $('#board'), rate = Number(board.dataset.rate), NEXT = { D: 'E', E: 'O', O: 'D' }, WORD = { D: '낮', E: '저녁', O: '쉼' }, WORK = { D: [7, 0], E: [6, 2], O: [0, 0] };
+  // 그날의 최저시급(HQ-4220): 지을 때 굳힌 값(data-rate)이 아니라 calc.js가 담은 rates.json에서 오늘 고른 줄. 1월 1일이 지나면 그해 값이에요
+  const B = window.Bamnat, built = Number($('#board').dataset.rate);
+  const row = B && B.d ? B.data.rates.filter((r) => r.from <= B.d.iso(B.d.today()) && r.minimumHourlyWage).sort((a, b) => (a.from < b.from ? -1 : 1)).pop() : null;
+  const board = $('#board'), rate = row ? row.minimumHourlyWage : built, NEXT = { D: 'E', E: 'O', O: 'D' }, WORD = { D: '낮', E: '저녁', O: '쉼' }, WORK = { D: [7, 0], E: [6, 2], O: [0, 0] };
   const weekPay = (codes) => {
     const h = codes.reduce((n, c) => n + WORK[c][0], 0), night = codes.reduce((n, c) => n + WORK[c][1], 0), rest = h >= 15 ? Math.min(h, 40) / 40 * 8 : 0, over = Math.max(h - 40, 0);
     return { h, night, rest, over, pay: Math.round(rate * (h + rest + night * .5 + over * .5)) };
   };
   const won = (n) => `${n.toLocaleString('ko-KR')}원`;
-  board.addEventListener('click', (e) => {
-    const b = e.target.closest('button');
-    if (!b) return;
-    const c = NEXT[b.dataset.c];
-    b.dataset.c = b.className = c;
-    $('span', b).textContent = WORD[c];
-    b.setAttribute('aria-label', b.getAttribute('aria-label').replace(/\S+$/, WORD[c]));
+  const sumUp = () => {
     let all = 0;
     $$('tbody tr', board).forEach((tr) => {
       const p = weekPay($$('button', tr).map((x) => x.dataset.c));
@@ -366,17 +383,34 @@
       if ($('span', tag).textContent !== say) { $('span', tag).textContent = say; tag.classList.remove('new'); void tag.offsetWidth; tag.classList.add('new'); }
     });
     $('#sum').textContent = won(all);
+  };
+  board.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const c = NEXT[b.dataset.c];
+    b.dataset.c = b.className = c;
+    $('span', b).textContent = WORD[c];
+    b.setAttribute('aria-label', b.getAttribute('aria-label').replace(/\S+$/, WORD[c]));
+    sumUp();
   });
 
   // ---------- 계산기: 밀면 큰 계산기의 숫자가 함께 바뀌어요(주휴수당은 주 15시간부터, 40시간까지 비례) ----------
   const tryH = $('#tryH');
-  tryH.addEventListener('input', () => {
+  const tryIt = () => {
     const h = Number(tryH.value), pay = h < 15 ? 0 : h / 40 * 8 * rate, lcd = $('.sg-lcd span');
     $('#tryN').textContent = `${h}시간`;
     tryH.setAttribute('aria-valuetext', `${h}시간`);
     lcd.textContent = won(Math.round(pay));
     $('#tryR').innerHTML = pay ? `주휴수당은 <b>${won(Math.round(pay))}</b>, 최저시급 ${won(rate)} 기준이에요.` : '한 주 <b>15시간</b>보다 짧으면 주휴수당이 없어요.';
-  });
+  };
+  tryH.addEventListener('input', tryIt);
+  if (rate !== built) {
+    $$('[data-w]').forEach((e) => { e.textContent = won(rate * Number(e.dataset.w)); });
+    $$('[data-wage]').forEach((e) => { e.textContent = won(rate); });
+    $$('[data-year]').forEach((e) => { e.textContent = row.from.slice(0, 4); });
+    sumUp();
+    tryIt();
+  }
 
   // 머리 · 메뉴 · 받기 단추(아이폰이면 안내)는 다른 쪽과 같은 calc.js가 맡아요.
   back();
