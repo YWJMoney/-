@@ -77,6 +77,8 @@ body.front { margin: 0; background: var(--navy); color: var(--ink-d); overflow-x
 .here { position: absolute; z-index: 2; translate: -100% 14px; padding: 9px 16px; border-radius: 16px; background: var(--ink-d); color: #fff; font-style: normal; font-size: var(--t-s); line-height: 1.3; font-weight: 750; white-space: nowrap; pointer-events: none; }
 .here::before { content: ""; position: absolute; right: var(--half); top: -5px; width: 14px; height: 14px; margin-right: -7px; border-radius: 3px; background: inherit; rotate: 45deg; }
 .here.west { translate: 0 14px; } .here.west::before { right: auto; left: var(--half); margin: 0 0 0 -7px; } .here[hidden] { display: none; }
+/* 짧은 노트북에서 해 줄이 올라와 간판 아래를 덮으면 안내는 간판 위에(front.js fitHere) */
+.here.up { translate: -100% calc(-100% - 14px); } .here.west.up { translate: 0 calc(-100% - 14px); } .here.up::before { top: auto; bottom: -5px; }
 /* 고른 가게 옆에 서는 휴대폰: 그 가게의 진짜 홈페이지 첫 화면이 담겨요. 가게 간판은 가리지 않아요 */
 .pop { --pw: 108px; position: absolute; z-index: 3; bottom: 38px; width: var(--pw); height: calc(var(--pw) * 2.02); margin-left: 8px; box-sizing: border-box; border: 4px solid var(--ink-d); border-radius: calc(var(--pw) * .14); background: #fff; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .55), 0 18px 44px rgba(9, 14, 60, .42); }
 .sg.dim span { visibility: hidden; } .sg.part { place-items: center start; } .sg.part span { margin-left: var(--l); width: calc(var(--w) * 100cqw); text-align: center; font-size: min(60cqh, calc(92cqw * var(--w) / var(--n))); }
@@ -86,8 +88,16 @@ body.front { margin: 0; background: var(--navy); color: var(--ink-d); overflow-x
 .front .pop a { text-decoration: none; } .pop a { position: absolute; inset: 0; border-radius: inherit; }
 .pop b { position: absolute; left: 50%; top: 100%; translate: -50% 0; padding: 6px 12px; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .55); border-radius: 999px; background: var(--ink-d); color: #fff; font-size: var(--t-s); line-height: 1.3; font-weight: 750; white-space: nowrap; }
 .pop.new { transform-origin: 50% 100%; animation: stand var(--mid) var(--out); }
-@media (max-width: 1199.98px) { .here { --in: max(0px, var(--half) - 44px); box-sizing: border-box; width: 88px; padding: 8px; white-space: normal; text-align: center; word-break: keep-all; translate: calc(-100% - var(--in)) 14px; } .here.west { translate: var(--in) 14px; } .here::before { right: min(var(--half), 44px); } .here.west::before { left: min(var(--half), 44px); } }
-@media (max-width: 359.98px) { .here { display: none; } .pop { --pw: 96px; } .field input { padding: 0 4px 0 12px; } }
+/* 휴대폰이 설 자리가 모자라면 접고 알약만 화면 안에(front.js room, 폰의 글자 200%) */
+.pop.tight { width: auto; height: auto; bottom: 8px; border: 0; background: none; box-shadow: none; translate: var(--dx, 0px) 0; } .pop.tight.west { translate: calc(-100% + var(--dx, 0px)) 0; }
+.pop.tight .scr { display: none; } .pop.tight a { position: static; display: block; } .pop.tight b { position: static; display: block; translate: none; }
+@media (max-width: 1199.98px) { .here { --in: max(0px, var(--half) - 44px); box-sizing: border-box; width: 88px; padding: 8px; white-space: normal; text-align: center; word-break: keep-all; translate: calc(-100% - var(--in)) 14px; } .here.west { translate: var(--in) 14px; } .here::before { right: min(var(--half), 44px); } .here.west::before { left: min(var(--half), 44px); } .here.up { translate: calc(-100% - var(--in)) calc(-100% - 14px); } .here.west.up { translate: var(--in) calc(-100% - 14px); } }
+@media (max-width: 359.98px) { .here { display: none; } .pop { --pw: 96px; } .field input { padding: 0 4px 0 12px; } .field .btn { padding-inline: 10px; } }
+/* 제목의 두 줄은 줄마다 한 덩어리(.ln): 좁은 폭에서 줄마다 고르게 꺾여요(balance는 <br>을 넘지 못해요) */
+.front .ln { display: block; text-wrap: balance; }
+/* 끝의 두 낱말은 한 덩어리: 한 줄에 함께 들면 함께 내려가요(끝줄에 한 낱말만 남지 않게). 안 들면 덩어리 안에서 꺾여요 */
+.front .nw { display: inline-block; }
+/* 글자 200% 같은 좁은 폭: 끝줄에 한 낱말이 남지 않게 목록 · 단추 · 글도 고르게 꺾어요(pretty는 끝줄이 아주 짧을 때만 손대요). 이름 칸의 단추는 한 줄에 들게 안쪽 여백을 줄여요 */
 @media (min-width: 600px) { .pop { --pw: 176px; top: 14%; bottom: auto; } } @media (min-width: 960px) { .pop { --pw: clamp(120px, min(11.6vw, 17vh), 210px); top: 13%; bottom: auto; border-width: 5px; margin-left: 20px; } .pop.west { margin-left: -20px; } }
 /* 낮은 노트북: 휴대폰을 조금 줄여요. '크게 보기'는 어느 화면이든 휴대폰 아래에 서서 견본의 그림을 덮지 않아요(시계 줄은 찻길 위라 부딪치지 않아요) */
 @media (min-width: 960px) and (max-height: 880px) { .pop { --pw: clamp(104px, min(10.4vw, 14.6vh), 128px); } }
@@ -113,6 +123,8 @@ body.front { margin: 0; background: var(--navy); color: var(--ink-d); overflow-x
 .day { padding-top: clamp(72px, 8vw, 120px); background: var(--teal); color: #fff; --ring: #fff; --road: transparent; --sun-at: 27.1%; }
 .day-head { max-width: 1320px; margin: 0 auto; padding: 0 20px 36px; box-sizing: border-box; }
 .day-head p { margin-top: 16px; font-size: var(--t-lede); line-height: 1.6; color: var(--mint); }
+/* 폰: 긴 하루 무대를 건너뛰는 길은 제목 바로 아래 글 링크로(넓은 화면은 무대 안의 .onward) */
+.skipday { display: none; } @media (max-width: 959.98px) { .day-head .skipday { display: block; margin-top: 4px; } .skipday a { display: inline-flex; align-items: center; min-height: 48px; color: #fff; font-size: var(--t-n); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; } }
 .shot { position: sticky; top: 0; z-index: 2; height: 48vh; height: 48svh; overflow: hidden; background: linear-gradient(180deg, var(--d1, var(--s1)), var(--d2, var(--dawn))); }
 /* 틀은 화면을 가득 채우고, 폰에서는 가게(그림의 63.5%)가 가운데 와요 */
 .frame { position: absolute; left: 0; bottom: -1px; width: 100%; width: max(100vw, 86vh); width: max(100vw, 86svh); left: max(100vw - max(100vw, 86vh), 50vw - .635 * max(100vw, 86vh)); left: max(100vw - max(100vw, 86svh), 50vw - .635 * max(100vw, 86svh)); aspect-ratio: 16 / 9; container-type: size; }
@@ -216,7 +228,7 @@ body.front { margin: 0; background: var(--navy); color: var(--ink-d); overflow-x
 /* ---------- 5. 일하는 나 ---------- */
 .me { --road: var(--road-n); padding: clamp(80px, 10vw, 150px) 0 0; overflow: hidden; background: linear-gradient(180deg, var(--n1), var(--n3) 70%); color: #fff; --ring: #fff; text-align: center; }
 .me .ios-note { margin: 0; color: var(--lilac); line-height: 1.6; } .me .ios-note a { color: #fff; font-weight: 700; } .me .sub { margin-inline: auto; color: var(--lilac); } .acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 24px; }
-.me .acts .btn:first-child { background: rgba(255, 255, 255, .16); color: #fff; }
+.me .acts .btn:first-child { background: none; box-shadow: none; color: #fff; text-decoration: underline; text-underline-offset: 4px; } /* 채운 단추는 받기 하나, 자세히 보기는 글 단추(디자인 품질 2) */
 /* 밤의 정류장: 말풍선의 꼬리가 그 사람을 가리켜요. 쪽이 600보다 좁으면(글자 200%면 1200) 셋이 그림 밑에 차례로 서요(HQ-4223: 좁은 폭에서 서로 덮었어요) */
 @container stop (max-width: 37.4rem) { .says { width: calc(100vw - 40px); margin-left: calc(61vw + 20px); } .stop-in::after { display: none; } .front .says li:nth-child(n) { position: static; display: block; transform: none; width: auto; max-width: none; margin-top: 8px; } .front .says li::after { display: none; } }
 .stop { container: stop / inline-size; margin-top: clamp(20px, 3vw, 44px); overflow: hidden; } .stop-in { position: relative; width: 230vw; margin-left: -61vw; } .stop img { display: block; width: 100%; height: auto; }
@@ -285,10 +297,23 @@ body.front, .front .skip { font-size: var(--t-b); } .front .brand span { font-si
   .field .btn { white-space: normal; } .c-list li, .c-pay dl div, .can li, .ready li { flex-wrap: wrap; } .keys, .keys.two { grid-template-columns: minmax(0, 1fr); } .field input { flex: 1 0 100%; padding: 0 12px; }
   .sum b { font-size: var(--t-l); white-space: nowrap; } .phones { display: grid; justify-items: center; gap: 20px; height: auto; padding: 8px 20px 40px; } .phones img:nth-child(n) { margin-top: 0; width: min(170px, 100%); }
 }
+/* 좁은 폭(360 아래, 380의 글자 200%는 190): 끝줄에 한 낱말만 남지 않게 줄을 고르게 끊고, 끝의 두 낱말이 한 줄에 들도록 글 크기와 안쪽 여백을 줄여요(2.6 ).
+   위의 599 · 259 묶음보다 뒤에 있어야 이겨요 */
+@media (max-width: 359.98px) {
+  :where(.front main) :is(h1, h2, h3, h4, p, li, dd, dt, summary, label, figcaption, .btn) { text-wrap: balance; }
+  .front { --t-hero: 1.5rem; --t-h2: 1.375rem; --t-h3: 1.1875rem; } .front .wrap, .hero .talk, .last .talk, .day-head { padding-inline: 16px; } .front .btn, .field .btn { padding-inline: 12px; } .kinds { margin-inline: -16px; padding-inline: 16px; }
+}
+@media (max-width: 259.98px) {
+  .front { --t-h2: 1.25rem; --t-h3: 1.125rem; } .front .wrap, .hero .talk, .last .talk, .day-head { padding-inline: 12px; } .kinds { margin-inline: -12px; padding-inline: 12px; } /* 업종 줄은 옆 여백만큼 화면 끝까지 밀려요 */
+  .paper { padding-inline: 14px; } .slip { padding-inline: 12px; } .ready p { padding-inline: 14px; } .room ol li { padding-inline: 12px; font-size: var(--t-n); }
+}
 @media (min-width: 960px) {
   .hero { padding-top: clamp(76px, 9vh, 128px); padding-top: clamp(76px, 9svh, 128px); } .hero h1 { font-size: min(var(--t-hero), 7.6vh); } @supports (height: 1svh) { .hero h1 { font-size: min(var(--t-hero), 7.6svh); } } .hero .lede { margin-top: 12px; } .hero .signup { margin-top: 18px; } .hero .view { margin-top: -3.8vw; }
   /* 해: 거리 맨 아래 찻길 위에 얇게 놓여요. 화면 아래에 붙여 띄우면 짧은 노트북에서 길가의 사람을 가려서, 찻길(거리 높이의 14%) 안에만 둬요 */
   .hero .clock { position: absolute; left: 50%; bottom: max(4px, calc((5.56vw - 52px) / 2)); translate: -50% 0; z-index: 5; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 0 24px; width: min(860px, calc(100% - 40px)); height: 52px; box-sizing: border-box; margin: 0; padding: 0 26px; border-radius: 40px; background: var(--navy); background: color-mix(in srgb, var(--navy) 92%, transparent); box-shadow: 0 18px 50px rgba(9, 14, 60, .35); }
+  /* 첫 화면이 거리보다 짧으면(1440×900 같은 흔한 노트북) 해 줄은 찻길에서 필요한 만큼만 올라와 첫 화면 아래 16px에 서요: 처음 연 사람이 해를 바로 봐요.
+     기준을 거리(.view)가 아니라 첫 화면(.hero, 맨 위가 쪽의 맨 위)으로 두고, 둘 가운데 위쪽 자리를 골라요 */
+  .hero .view { position: static; } .hero .clock { bottom: auto; top: min(calc(100% - 52px - max(4px, calc((5.56vw - 52px) / 2))), calc(100vh - 68px)); top: min(calc(100% - 52px - max(4px, calc((5.56vw - 52px) / 2))), calc(100svh - 68px)); }
   .hero .now { flex-wrap: nowrap; justify-content: flex-start; min-height: 0; height: 52px; align-items: center; text-align: left; font-size: var(--t-n); line-height: 1.3; } .hero .now b { font-size: var(--t-l); } .hero .hint { display: none; }
   .day-head { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 40px; } .day-head p { margin: 0 0 6px; max-width: 28em; justify-self: end; }
   /* 그림이 화면을 가득 채우고 종이가 그 위에 놓여요 */
@@ -318,8 +343,13 @@ body.front, .front .skip { font-size: var(--t-b); } .front .brand span { font-si
 }
 @media (min-width: 960px) and (max-height: 860px) { .live .paper { padding: 14px 24px 22px; } .live .paper-top { padding-bottom: 10px; } .live .big-h { font-size: var(--t-h4); } .live .sunway { margin-top: 6px; } .live .beat h3, .live .hop { min-height: 44px; height: 44px; } .live .slip { margin: 10px 0 12px; padding: 12px 16px; } .live .c-list li { min-height: 36px; } .live .cov { min-height: 72px; padding: 14px 20px; } .live .c-home .keys { padding: 12px 20px 14px; } .live .msg { padding: 9px 14px; } .live .c-pay dl div { padding: 3px 0; } .live .c-pay dl, .live .c-list ul { margin-top: 4px; } .live .c-pay .all { margin-top: 4px; padding-top: 6px; } .live .slip .note { margin-top: 4px; } .live .keys.two { margin-top: 10px; } .live .state { margin-top: 6px; } } /* 낮은 노트북도 종이 한 장이 다 보이게 */
 @media (min-width: 960px) and (max-height: 740px) { .hero { padding-top: 68px; } .hero h1 { font-size: min(var(--t-hero), 6.2vh); } @supports (height: 1svh) { .hero h1 { font-size: min(var(--t-hero), 6.2svh); } } } /* 1280×720: 간판이 시계 줄 위로 */
+/* 짧은 노트북(1366×768 · 1280×720): 해 줄이 올라와도 휴대폰 견본을 덮지 않게 위의 글을 조금 줄여요(거리를 칩 밑으로 더 넣으면 휴대폰이 칩에 닿아요). 간판 안내는 front.js가 간판 위로 */
+@media (min-width: 960px) and (max-height: 800px) { .hero { padding-top: 64px; } .hero h1 { font-size: min(var(--t-hero), 6vh); } @supports (height: 1svh) { .hero h1 { font-size: min(var(--t-hero), 6svh); } } .hero .lede { margin-top: 8px; } .hero .signup { margin-top: 12px; } }
+/* 더 짧은 창(브라우저 띠가 있는 1366×768 노트북, 960×600): 휴대폰 견본을 조금 줄이고 '크게 보기'를 휴대폰 아래 끝 안쪽에 둬요. 올라온 해 줄과 겹치지 않게 */
+@media (min-width: 960px) and (max-height: 680px) { .pop, .pop.west { --pw: clamp(84px, min(10.4vw, 14vh), 104px); } .pop b { top: auto; bottom: 10px; } }
 @media (min-width: 1240px) { .team-in { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; gap: 56px; } }
 @media (min-width: 1280px) { .desk { width: 118%; margin: 0 0 0 -18%; } }
 @media (prefers-reduced-motion: reduce) { .front *, .front *::before { animation: none !important; transition: none !important; } }
-/* 아래 절은 가까이 왔을 때 그려요: 첫 화면이 글꼴 조각과 길을 다투지 않아요. 미리 잡는 높이는 폭 360~600에서 잰 값이에요(어긋나면 아래로 바로 갈 때 화면이 튀어요) */
-@media (max-width: 959px) { .team, .trust, .last { content-visibility: auto; contain-intrinsic-size: auto 1020px; } .trust { contain-intrinsic-size: auto 2210px; } .last { contain-intrinsic-size: auto 560px; } }
+/* 첫 화면 아래 절은 모두 가까이 왔을 때 배치하고 그려요: 느린 폰의 첫 배치가 거리 한 절만 해요(전에는 아홉 절, 909칸에 0.37초). 미리 잡는 높이는 폭 360~600에서 잰 값이에요(어긋나면 아래로 바로 갈 때 화면이 튀어요) */
+@media (max-width: 959px) { .day, .trade, .team, .me, .kit, .trust, .last, .front > .site-footer { content-visibility: auto; } .day { contain-intrinsic-size: auto 3500px; } .trade { contain-intrinsic-size: auto 1480px; } .team { contain-intrinsic-size: auto 1180px; } .me { contain-intrinsic-size: auto 1220px; } .kit { contain-intrinsic-size: auto 1120px; } .trust { contain-intrinsic-size: auto 2370px; } .last { contain-intrinsic-size: auto 640px; } .front > .site-footer { contain-intrinsic-size: auto 760px; } .boot .day { content-visibility: hidden; } }
+.ios .site-header .get[data-play] { display: none; } /* 아이폰: 위 띠의 받기는 처음부터 빼요(calc.js가 늦게 와도 그렸다 사라지지 않게) */

@@ -160,7 +160,7 @@
   const like = () => (/cafe|mart/.test(chosen()) ? `&shop=${chosen()}` : '');   // 카페와 마트는 음식점 · 꽃집과 다른 견본
   const chosen = () => $('input[name=kind]:checked', form).dataset.shop;
   const typed = () => name.value.trim().replace(/\s+/g, ' ').slice(0, 20);
-  const pop = $('#pop');
+  const pop = $('#pop'), chips = [...form.querySelectorAll('.kinds label')], clock = $('.hero .clock');   // 휴대폰이 덮으면 안 되는 업종 칩(fitPop), 간판 안내가 피하는 해 줄(fitHere)
   const shopIn = $('input[name=shop]', form);
   // 다른 쪽에 갔다가 뒤로 오면 떠날 때의 이름 · 업종 그대로(이 탭의 방문 기록에만 있고 어디에도 보내지 않아요)
   const keep = (t, shop) => { try { history.replaceState({ ...history.state, name: t, shop }, ''); } catch { /* 기록을 막은 브라우저는 빈 이름으로 */ } };
@@ -181,9 +181,9 @@
     const here = $('#here');   // 아직 적지 않았으면 간판이 바뀔 자리를 가리켜요
     const x = parseFloat(sg.style.left), w = parseFloat(sg.style.width), west = at > 50;   // 거리 오른쪽 가게는 휴대폰이 왼쪽에 서요
     here.hidden = Boolean(t);
-    here.style.top = `${(parseFloat(sg.style.top) + parseFloat(sg.style.height)).toFixed(1)}%`;
     [here, pop].forEach((e) => { e.classList.toggle('west', west); e.style.left = `${(west ? x : x + w).toFixed(1)}%`; });
     here.style.setProperty('--half', `${(w / 2).toFixed(1)}cqw`);
+    fitHere();
     keep(t, k);
     const more = t ? `&name=${encodeURIComponent(t)}` : '';
     const kind = $('input[name=kind]:checked', form).value;
@@ -193,6 +193,7 @@
     $('#lastGo').href = `my/start?kind=${kind}${more}${like()}`;
     $$('.room .btn').forEach((a) => { a.href = `my/start?kind=${a.dataset.kind}${more}${a.dataset.kind === kind ? like() : ''}`; });
     $$('.room .peek').forEach((a) => { a.href = `pro/?kind=${a.dataset.kind}${more}${a.dataset.kind === kind ? like() : ''}`; });   // 만들기 전에 크게 보기: 적은 이름과 업종이 그대로 가요
+    fitPop();
     fitSigns();
   }
   let later = 0;
@@ -342,7 +343,30 @@
       if (hit) { sg.style.setProperty('--w', (part * .86).toFixed(3)); sg.style.setProperty('--l', `${(left > right ? part * 7 : 100 - part * 93).toFixed(1)}%`); }
     });
   }
-  addEventListener('resize', fitSigns);
+  // 2.6 고른 가게 옆에 휴대폰이 설 자리가 모자라면(폰의 글자 200%처럼 좁은 화면) 휴대폰은 접고 '크게 보기' 알약만 화면 안에 둬요:
+  // 화면 밖으로 나가 잘리거나 업종 칩을 덮지 않게. 거리가 옮겨 가는 움직임 · 휴대폰이 서는 움직임이 끝나면 다시 봐요
+  function fitPop() {
+    if (pop.hidden) return;
+    pop.classList.remove('tight');
+    pop.style.setProperty('--dx', '0px');
+    const p = pop.getBoundingClientRect(), tight = p.left < 0 || p.right > innerWidth || chips.some((e) => { const c = e.getBoundingClientRect(); return c.right > p.left && c.left < p.right && c.bottom > p.top && c.top < p.bottom; });
+    pop.classList.toggle('tight', tight);
+    if (!tight) return;
+    const b = $('b', pop).getBoundingClientRect();
+    pop.style.setProperty('--dx', `${Math.round(Math.max(8 - b.left, Math.min(0, innerWidth - 8 - b.right)))}px`);
+  }
+  // 2.6 짧은 노트북에서 해 줄이 첫 화면 안으로 올라와 간판 아래의 안내를 덮으면, 안내는 간판 위에 서요
+  function fitHere() {
+    const here = $('#here'), sg = $(`#street .sg-${chosen()}`), top = parseFloat(sg.style.top);
+    here.classList.remove('up');
+    here.style.top = `${(top + parseFloat(sg.style.height)).toFixed(1)}%`;
+    if (here.hidden || !clock || getComputedStyle(clock).position !== 'absolute') return;
+    const h = here.getBoundingClientRect(), c = clock.getBoundingClientRect();
+    if (h.bottom > c.top && h.top < c.bottom && h.right > c.left && h.left < c.right) { here.classList.add('up'); here.style.top = `${top.toFixed(1)}%`; }
+  }
+  addEventListener('resize', () => { fitHere(); fitPop(); fitSigns(); });
+  $('#street').addEventListener('transitionend', (e) => { if (e.target === e.currentTarget) { fitPop(); fitSigns(); } });
+  pop.addEventListener('animationend', () => { fitPop(); fitSigns(); });
   async function stand(hand) {
     if (save) return;
     const k = chosen(), kind = $('input[name=kind]:checked', form).value, scr = $('.scr', pop), old = $('iframe', scr);
@@ -357,6 +381,7 @@
       f.dataset.shop = k;
       scr.replaceChildren(f);
     }
+    fitPop();
     fitSigns();
     if (hand && fresh && !calm) { pop.classList.remove('new'); void pop.offsetWidth; pop.classList.add('new'); }
   }
