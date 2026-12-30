@@ -28,6 +28,7 @@
 <link rel="stylesheet" href="../assets/fonts/pretendard.css">
 <link rel="stylesheet" href="../calc/calc.css">
 <script src="../calc/calc.js"></script>
+<link rel="expect" href="#filled" blocking="render">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "교대 근무 달력 만들기", "url": "https://bamnat.app/shift/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "밤낮"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "4조 2교대는 어떤 순서인가요?", "acceptedAnswer": {"@type": "Answer", "text": "가장 흔한 것은 주간·야간·비번·휴무(주야비휴) 4일 순서예요. 회사에 따라 주주야야휴휴휴휴(8일)처럼 길게 도는 곳도 있어요. 위에서 순서를 골라 첫날만 넣으면 달력이 나와요."}}, {"@type": "Question", "name": "3조 2교대와 4조 3교대는 어떻게 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "3조 2교대는 세 조가 주간·야간 두 근무를 돌아가며(예: 주주야야휴휴), 4조 3교대는 네 조가 주간·오후·야간 세 근무를 돌아가요(예: 주주오오야야휴휴)."}}, {"@type": "Question", "name": "우리 회사 교대 순서를 잘 모르겠어요.", "acceptedAnswer": {"@type": "Answer", "text": "밤낮 앱의 회사 찾기에서 회사 이름으로 고르면 근무 순서와 시간이 맞춰져요. 없는 회사는 앱에서 알려 주시면 확인해서 더하고, 그동안은 순서를 직접 적어 써요."}}, {"@type": "Question", "name": "고른 순서는 어디에 남나요?", "acceptedAnswer": {"@type": "Answer", "text": "'이 브라우저에 기억해요'를 켜 두면 이 기기 브라우저에만 남아 다음에 열 때 바로 내 달력이 보여요. 서버로는 보내지 않고, 끄면 바로 지워요."}}, {"@type": "Question", "name": "아이폰에서도 매일 볼 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. '홈 화면에 더하기'를 누르고 안내대로 홈 화면에 더하면 아이콘이 생겨요. 누를 때마다 오늘·내일 근무가 맨 위에 크게 보이고, 인터넷이 잠깐 끊겨도 지난번에 연 달력이 열려요. 앱을 깔 수 없는 가족·동료에게 링크를 보내 같은 달력을 쓰게 해도 돼요."}}, {"@type": "Question", "name": "달력을 휴대폰에 넣고 알람도 맞출 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "밤낮 앱에서 같은 순서를 고르면 몇 년치가 한 번에 채워지고, 주간·야간마다 다른 시각에 울리는 근무 알람도 맞춰요. 쉬는 날엔 조용해요."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "밤낮", "item": "https://bamnat.app/"}, {"@type": "ListItem", "position": 2, "name": "교대 근무 달력 만들기", "item": "https://bamnat.app/shift/"}]}]</script>
 </head>
 <body class="sky k-shift">
@@ -205,12 +206,6 @@ $('home').onclick=function(){
     :ios?'공유 단추(네모에 위 화살표) › 홈 화면에 추가를 눌러요. 내 순서가 주소에 담겨 있어요.'
     :/SamsungBrowser/.test(ua)?'아래 메뉴(≡) › 현재 페이지 추가 › 홈 화면을 눌러요.':'오른쪽 위 ⋮ › 홈 화면에 추가를 눌러요.';
 };
-fetch(B.base+'remote/v1/presets.json').then(function(r){return r.json();}).catch(function(){return null;}).then(function(j){
-  pats=(j&&j.data&&j.data.patterns)||[{"name": "3조 2교대", "description": "주주야야휴휴", "codes": "DDNNOO"}, {"name": "4조 2교대", "description": "주야휴휴 (주야비휴)", "codes": "DNOO"}, {"name": "4조 3교대", "description": "주주오오야야휴휴", "codes": "DDEENNOO"}, {"name": "3교대 주 단위", "description": "주간 5일 · 오후 5일 · 야간 5일, 사이 2일 휴무", "codes": "DDDDDOOEEEEEOONNNNNOO"}, {"name": "격일 근무", "description": "근무 · 휴무 반복", "codes": "DO"}, {"name": "3조 2교대 9일", "description": "주주주야야야휴휴휴", "codes": "DDDNNNOOO"}];
-  $('pat').innerHTML=pats.filter(function(p){return p.codes!=='DDDDDOO';}).map(function(p){return '<option value="'+esc(p.codes)+'">'+esc(p.name)+' · '+esc(p.description)+'</option>';}).join('');
-  var c=$('custom').value.toUpperCase();if(pats.some(function(p){return p.codes===c;})){$('pat').value=c;$('custom').value='';}
-  draw();
-});
 // 순서가 없는 듀티(간호사처럼 달마다 바뀌는 근무표): '반복하지 않아요'를 켜면 달력 날짜를 눌러 근무를 칠해요.
 // 첫날보다 앞을 누르면 첫날이 그날로 옮겨지고, 사이 빈 날은 휴무로 채워요. 앱이 이어받는 길이(62일, 두 달)까지만.
 var paint='D',MAX=62;
@@ -231,7 +226,23 @@ $('pat').addEventListener('change',function(){own=true;$('custom').value='';draw
 $('keep').addEventListener('change',function(){own=true;store($('keep').checked);});
 $('ask').addEventListener('input',ask);
 $('prev').onclick=function(){off--;draw();};$('next').onclick=function(){off++;draw();};$('now').onclick=function(){off=0;draw();};
+// 넣어 둔 순서로 바로 그리고, 새 목록을 받으면 달라졌을 때만 고른 것을 그대로 둔 채 다시 채워요.
+function fill(list){
+  pats=list;
+  var c=$('custom').value.toUpperCase()||$('pat').value;
+  $('pat').innerHTML=pats.filter(function(p){return p.codes!=='DDDDDOO';}).map(function(p){return '<option value="'+esc(p.codes)+'">'+esc(p.name)+' · '+esc(p.description)+'</option>';}).join('');
+  if(c&&pats.some(function(p){return p.codes===c;})){$('pat').value=c;$('custom').value='';}
+  else if(c)$('custom').value=c;
+  draw();
+}
+var kept=[{"name": "3조 2교대", "description": "주주야야휴휴", "codes": "DDNNOO"}, {"name": "4조 2교대", "description": "주야휴휴 (주야비휴)", "codes": "DNOO"}, {"name": "4조 3교대", "description": "주주오오야야휴휴", "codes": "DDEENNOO"}, {"name": "3교대 주 단위", "description": "주간 5일 · 오후 5일 · 야간 5일, 사이 2일 휴무", "codes": "DDDDDOOEEEEEOONNNNNOO"}, {"name": "격일 근무", "description": "근무 · 휴무 반복", "codes": "DO"}, {"name": "3조 2교대 9일", "description": "주주주야야야휴휴휴", "codes": "DDDNNNOOO"}, {"name": "4조 3교대 12일", "description": "주주주오오오야야야휴휴휴", "codes": "DDDEEENNNOOO"}, {"name": "5조 3교대", "description": "주주오오야야휴휴휴휴", "codes": "DDEENNOOOO"}, {"name": "4조 2교대 8일", "description": "주주야야휴휴휴휴", "codes": "DDNNOOOO"}, {"name": "4조 2교대 8일 (주휴야휴)", "description": "주주휴휴야야휴휴", "codes": "DDOONNOO"}, {"name": "24시간 격일 맞교대", "description": "당번 · 비번 반복", "codes": "XB"}, {"name": "24시간 3조 맞교대", "description": "당번 · 비번 · 휴무 (소방 3조 1교대: 24시간 근무 뒤 이틀 쉬기)", "codes": "XBO"}, {"name": "24시간 4조 맞교대", "description": "당번 · 비번 · 당번 · 비번 · 휴무 · 휴무 · 휴무 · 휴무", "codes": "XBXBOOOO"}, {"name": "4조 2교대 (경찰 지구대·파출소)", "description": "주야비휴 · 12시간씩, 4일 주기", "codes": "DNBO"}, {"name": "3조 2교대 21일 (소방)", "description": "주간 5일 · 휴무 2일 · 야간·비번 7번 (주간 주의 쉬는 날이 다르면 고쳐 쓰세요)", "codes": "DDDDDOONBNBNBNBNBNBNB"}];
+function key(l){return JSON.stringify(l.filter(function(p){return p.codes!=='DDDDDOO';}).map(function(p){return [p.codes,p.name,p.description];}));}
+fill(kept);
+fetch(B.base+'remote/v1/presets.json').then(function(r){return r.json();}).then(function(j){
+  var got=j&&j.data&&j.data.patterns;if(got&&got.length&&key(got)!==key(kept))fill(got);
+}).catch(function(){});
 })();
 </script>
+<span id="filled" hidden></span>
 </body>
 </html>

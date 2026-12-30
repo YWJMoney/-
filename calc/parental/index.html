@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="../../assets/fonts/pretendard.css">
 <link rel="stylesheet" href="../../calc/calc.css">
 <script src="../../calc/calc.js"></script>
+<link rel="expect" href="#filled" blocking="render">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "출산휴가·육아휴직 급여 계산기", "url": "https://bamnat.app/calc/parental/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "밤낮"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "육아휴직 급여는 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "2025.1.1.부터 처음 3개월은 통상임금 100%(월 250만 원까지), 4~6개월은 100%(월 200만 원까지), 7개월부터는 80%(월 160만 원까지)예요. 쉬는 동안 다 받고, 복직 뒤에 나눠 주던 사후지급금은 없어졌어요(고용24 육아휴직급여 안내)."}}, {"@type": "Question", "name": "6+6은 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "아이가 생후 18개월이 되기 전에 부모가 함께 또는 차례로 육아휴직을 쓰면 각각 처음 6개월은 통상임금 100%를 받고, 달마다 상한이 250·250·300·350·400·450만 원으로 올라가요. 7개월부터는 보통과 같아요."}}, {"@type": "Question", "name": "한부모는 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "한부모 근로자는 처음 3개월 통상임금 100%를 월 300만 원까지 받고, 4개월부터는 보통과 같아요."}}, {"@type": "Question", "name": "출산전후휴가 90일은 어떻게 받나요?", "acceptedAnswer": {"@type": "Answer", "text": "90일(쌍둥이처럼 한 번에 둘 이상이면 120일) 가운데 처음 60일(75일)은 회사가 유급으로 줘요(근로기준법 제74조). 마지막 30일(45일)은 고용보험이 통상임금을 주는데, 고용노동부고시 제2026-67호(2026. 9. 18.~12. 31.)로는 90일에 660만 원, 30일에 220만 원까지예요. 회사가 우선지원대상기업이면 처음 60일도 고용보험이 상한까지 먼저 주고 회사가 나머지를 줘요. 미숙아를 낳으면 100일(7,333,330원까지)이에요."}}, {"@type": "Question", "name": "배우자 출산휴가는요?", "acceptedAnswer": {"@type": "Answer", "text": "20일이고 유급이에요(2025.2.23.부터). 우선지원대상기업 근로자는 고용보험이 20일에 1,684,210원까지 줘요(고용노동부고시 제2026-67호)."}}, {"@type": "Question", "name": "교대 근무 수당도 통상임금에 들어가나요?", "acceptedAnswer": {"@type": "Answer", "text": "매달 정해진 교대수당·직책수당처럼 일한 시간과 상관없이 정해진 돈은 들어가요. 야간·연장·휴일수당처럼 달마다 다른 돈은 들어가지 않아요. 통상임금은 통상임금 계산기에서 구할 수 있어요."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "밤낮", "item": "https://bamnat.app/"}, {"@type": "ListItem", "position": 2, "name": "무료 계산기", "item": "https://bamnat.app/calc/"}, {"@type": "ListItem", "position": 3, "name": "출산휴가·육아휴직 급여 계산기", "item": "https://bamnat.app/calc/parental/"}]}]</script>
 </head>
 <body class="sky k-calc">
@@ -138,5 +139,6 @@ save=B.keep(['month','months'],{kind:kind,birth:birth});
 B.shareButton($('share'),'육아휴직 급여 계산 결과');
 })();
 </script>
+<span id="filled" hidden></span>
 </body>
 </html>

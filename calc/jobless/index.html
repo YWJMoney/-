@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="../../assets/fonts/pretendard.css">
 <link rel="stylesheet" href="../../calc/calc.css">
 <script src="../../calc/calc.js"></script>
+<link rel="expect" href="#filled" blocking="render">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "실업급여 계산기", "url": "https://bamnat.app/calc/jobless/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "밤낮"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "실업급여는 누가 받나요?", "acceptedAnswer": {"@type": "Answer", "text": "그만두기 전 18개월 동안 고용보험에 든 날(피보험 단위기간)이 180일 이상이고, 권고사직·계약 만료·폐업처럼 스스로 원하지 않게 그만둔 뒤 일할 곳을 찾고 있는 분이 받아요(고용보험법 제40조). 스스로 그만둬도 임금 체불·통근 곤란처럼 정해진 까닭이면 받을 수 있어요(제58조, 시행규칙 별표 2)."}}, {"@type": "Question", "name": "하루 얼마를 받나요?", "acceptedAnswer": {"@type": "Answer", "text": "퇴직 전 3개월 평균임금의 60%예요(제46조). 2026.1.1.부터 그만둔 분은 하루 68,100원까지, 2025.12.31.까지 그만둔 분은 66,000원까지 받아요(시행령 제68조, 대통령령 제35934호). 반대로 최저시급 × 하루 소정근로시간 × 80%보다 적으면 그 금액을 받아요. 2026년 최저시급으로 8시간이면 66,048원이에요."}}, {"@type": "Question", "name": "며칠 동안 받나요?", "acceptedAnswer": {"@type": "Answer", "text": "그만둘 때 나이와 고용보험에 든 기간으로 정해요(별표 1, 2019.10.1. 이후 이직). 50세 미만은 1년 미만 120일, 1~3년 150일, 3~5년 180일, 5~10년 210일, 10년 이상 240일이고, 50세 이상과 장애인은 120·180·210·240·270일이에요."}}, {"@type": "Question", "name": "교대 근무로 야간수당이 많았어요. 들어가나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 평균임금에는 마지막 3개월에 받은 야간·연장·휴일 수당이 모두 들어가요. 다만 하루 상한이 있어서 평균임금이 113,500원(2026. 1. 1. 이후 이직)을 넘으면 더 늘지 않아요."}}, {"@type": "Question", "name": "어디서 신청하나요?", "acceptedAnswer": {"@type": "Answer", "text": "고용24에서 구직 등록과 수급자격 인정 신청을 하고, 정해진 날마다 실업 인정을 받아요. 회사가 이직확인서를 내야 해요. 정확한 금액은 고용센터가 정해요."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "밤낮", "item": "https://bamnat.app/"}, {"@type": "ListItem", "position": 2, "name": "무료 계산기", "item": "https://bamnat.app/calc/"}, {"@type": "ListItem", "position": 3, "name": "실업급여 계산기", "item": "https://bamnat.app/calc/jobless/"}]}]</script>
 </head>
 <body class="sky k-calc">
@@ -140,5 +141,6 @@ B.ready.then(function(){var t=D.today();if(!$('last').value)$('last').value=D.is
 B.shareButton($('share'),'실업급여 계산 결과');
 })();
 </script>
+<span id="filled" hidden></span>
 </body>
 </html>

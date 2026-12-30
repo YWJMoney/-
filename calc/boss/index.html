@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="../../assets/fonts/pretendard.css">
 <link rel="stylesheet" href="../../calc/calc.css">
 <script src="../../calc/calc.js"></script>
+<link rel="expect" href="#filled" blocking="render">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "사장님 인건비 계산기", "url": "https://bamnat.app/calc/boss/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "밤낮"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "알바 한 명 인건비는 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "시급 × 일한 시간에 주휴수당(1주 15시간 이상)을 더한 것이 직원이 받는 돈이고, 4대보험에 가입하면 사업주 몫을 더 내요. 2026년 사업주 몫은 국민연금 4.75%, 건강보험 3.595%, 장기요양 0.4724%, 고용보험 1.15%(실업급여 0.9% + 고용안정·직업능력개발 0.25%, 150명 미만)로 월급의 약 10.0%예요. 산재보험은 업종마다 달라 따로 내요."}}, {"@type": "Question", "name": "5명 미만 가게도 주휴수당을 줘야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 1주에 일하기로 한 시간이 15시간 이상이고 그 주를 다 나왔으면 사업장 크기와 상관없이 주휴수당을 줘요(근로기준법 제55조, 제18조 제3항). 5명 미만에서 빠지는 것은 야간·연장·휴일 가산수당 등이에요."}}, {"@type": "Question", "name": "주 15시간보다 적게 일하는 알바도 4대보험에 넣나요?", "acceptedAnswer": {"@type": "Answer", "text": "1개월 소정근로시간이 60시간 미만이면 국민연금·건강보험 사업장 가입 대상이 아니에요(국민연금법 시행령 제2조, 국민건강보험법 시행령 제9조). 고용보험은 3개월 넘게 계속 일하면 넣고, 산재보험은 모두 적용돼요."}}, {"@type": "Question", "name": "주휴수당은 한 달에 몇 번 주나요?", "acceptedAnswer": {"@type": "Answer", "text": "주휴일이 그달에 든 주마다 줘요. 이 계산기는 주휴일을 일요일로 보고 그달 일요일 수만큼 셈해서, 달마다 4번이나 5번이에요(밤낮 앱 사장님 인건비와 같은 셈)."}}, {"@type": "Question", "name": "퇴직금도 인건비로 잡아야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "1년 넘게 주 15시간 이상 일한 직원이 그만두면 1년에 30일분 평균임금 이상을 퇴직금으로 줘요(근로자퇴직급여 보장법 제8조). 그래서 매달 세전의 12분의 1쯤을 따로 모아 두는 사장님이 많아요."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "밤낮", "item": "https://bamnat.app/"}, {"@type": "ListItem", "position": 2, "name": "무료 계산기", "item": "https://bamnat.app/calc/"}, {"@type": "ListItem", "position": 3, "name": "사장님 인건비 계산기", "item": "https://bamnat.app/calc/boss/"}]}]</script>
 </head>
 <body class="sky k-calc">
@@ -161,5 +162,6 @@ B.ready.then(function(){
 B.shareButton($('share'),'사장님 인건비 계산 결과');
 })();
 </script>
+<span id="filled" hidden></span>
 </body>
 </html>

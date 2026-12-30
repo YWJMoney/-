@@ -886,11 +886,16 @@
       return i % 2 ? s : s.replace(B.DATE_CHUNK, function (m) { return '<span class="nw">' + m + '</span>'; });
     }).join('');
   };
+  // '11일 (입사 1년까지 써요)'처럼 괄호 말이 붙은 긴 값은 좁은 줄에서 괄호째 다음 줄로(calc.css .by): 줄 바꿈 뒤에도 값 칸이 제 폭만 써요.
+  B.valueCell = function (v) {
+    var m = /^([^<(]+) (\([^<]+\))$/.exec(v);
+    return m && v.length > 13 ? B.dateChunks(m[1]) + ' <span class="by">' + B.dateChunks(m[2]) + '</span>' : B.dateChunks(v);
+  };
   // 결과 표: [이름, 값, 꾸밈] 줄과 { note: '…' } 줄. 이름은 줄 머리(th)라 화면 낭독기가 '이름 – 값'으로 읽어요.
   B.rows = function (list) {
     return list.filter(Boolean).map(function (r) {
       if (r.note) return '<tr class="noterow"><td colspan="2" class="note' + (r.warn ? ' warn' : '') + '">' + r.note + '</td></tr>';
-      return '<tr' + (r[2] ? ' class="' + r[2] + '"' : '') + '><th scope="row">' + B.dateChunks(r[0]) + '</th><td>' + (r[1] == null ? '' : B.dateChunks(r[1])) + '</td></tr>';
+      return '<tr' + (r[2] ? ' class="' + r[2] + '"' : '') + '><th scope="row">' + B.dateChunks(r[0]) + '</th><td>' + (r[1] == null ? '' : B.valueCell(String(r[1]))) + '</td></tr>';
     }).join('');
   };
   // 입력값을 주소 꼬리에 두어 '결과 링크 보내기'로 나눠요(서버로는 아무것도 가지 않아요).
@@ -1002,7 +1007,11 @@
   };
 
   if (!hasDoc) return;
-  document.addEventListener('DOMContentLoaded', function () {
+  // 첫 쪽은 이 글을 쪽을 다 읽은 뒤에 끼워 불러요(첫 화면을 먼저 그리게): 그때는 DOMContentLoaded가 이미 지나갔을 수 있으니 이 글을 다 읽은 바로 뒤에 해요(아래의 B.ui까지 생긴 뒤).
+  // 쪽 안에 적힌 글(defer든 아니든)은 전처럼 DOMContentLoaded에. 끼워 넣은 글은 defer가 아니고, 그때 쪽은 이미 다 읽혔어요(readyState가 loading이 아님).
+  var me = document.currentScript, late = !!me && !me.defer && document.readyState !== 'loading';
+  var ready = function (f) { if (late) Promise.resolve().then(f); else document.addEventListener('DOMContentLoaded', f); };
+  ready(function () {
     if (B.ios(navigator.userAgent, navigator.maxTouchPoints || 0)) {
       document.documentElement.classList.add('ios');
       document.querySelectorAll('a[data-play]').forEach(function (a) {

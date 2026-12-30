@@ -601,6 +601,7 @@ table.lines tr.noterow td { text-align: left; white-space: normal; padding-left:
   .result table.lines td:last-child { flex: 0 1 auto; max-width: 60%; box-sizing: border-box; white-space: normal; overflow-wrap: normal; }
   .result table.lines tr.noterow td { flex: 1 1 auto; max-width: none; }
 }
+@container (min-width: 280.02px) and (max-width: 420px) { .result table.lines .by { display: block; } }
 /* [I50b-02] 좁은 칸(글자 200%·접은 폴드)에서는 이름 줄 아래에 값: 긴 금액이 이름을 세로로 세우지 않게(디자인 조건 12). 모든 계산기 결과 표. */
 .card { container-type: inline-size; }
 @container (max-width: 280px) {

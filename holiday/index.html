@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="../assets/fonts/pretendard.css">
 <link rel="stylesheet" href="../calc/calc.css">
 <script src="../calc/calc.js"></script>
+<link rel="expect" href="#filled" blocking="render">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "공휴일·연휴 달력", "url": "https://bamnat.app/holiday/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "밤낮"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "공휴일은 어떻게 정해지나요?", "acceptedAnswer": {"@type": "Answer", "text": "관공서의 공휴일에 관한 규정과 한국천문연구원 월력요항을 따라요. 대체공휴일·임시공휴일이 정해지면 밤낮 앱과 같은 자료를 고쳐 바로 반영해요."}}, {"@type": "Question", "name": "민간 회사도 공휴일에 쉬나요?", "acceptedAnswer": {"@type": "Answer", "text": "상시 5명 이상 사업장은 공휴일이 유급휴일이에요(근로기준법 제55조 제2항). 쉬는 날에 일하면 휴일 근로 수당을 받아요."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "밤낮", "item": "https://bamnat.app/"}, {"@type": "ListItem", "position": 2, "name": "공휴일·연휴 달력", "item": "https://bamnat.app/holiday/"}]}]</script>
 </head>
 <body class="sky k-holiday">
@@ -115,5 +116,6 @@ if($('pat')){fetch(B.base+'remote/v1/presets.json').then(function(r){return r.js
   $('first').value=D.iso(t);$('pat').addEventListener('change',draw);$('first').addEventListener('input',draw);}
 })();
 </script>
+<span id="filled" hidden></span>
 </body>
 </html>
