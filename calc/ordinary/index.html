@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="../../assets/fonts/pretendard.css">
 <link rel="stylesheet" href="../../calc/calc.css">
 <script src="../../calc/calc.js"></script>
+<link rel="expect" href="#filled" blocking="render">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "통상임금·명세서 맞춰 보기", "url": "https://bamnat.app/calc/ordinary/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "밤낮"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "통상임금이 뭔가요?", "acceptedAnswer": {"@type": "Answer", "text": "정기적이고 일률적으로, 정해진 근로에 대해 주기로 한 임금이에요(근로기준법 시행령 제6조). 연장·야간·휴일수당과 연차수당, 해고 예고 수당을 셈하는 기준이 돼요. 기본급과 매달 정해진 직책·자격·근속·교대수당이 대표적이에요."}}, {"@type": "Question", "name": "정기상여도 통상임금인가요?", "acceptedAnswer": {"@type": "Answer", "text": "대법원 2024. 12. 19. 선고 2020다247190·2023다302838 전원합의체 판결은 통상임금의 '고정성' 기준을 없애고, 재직 조건이나 근무일수 조건이 붙은 정기상여도 정해진 근로의 대가면 통상임금이라고 봤어요. 판결 뒤의 임금부터 적용돼요. 이 계산기는 1년 합계를 12로 나눠 한 달 몫으로 더해요."}}, {"@type": "Question", "name": "209시간은 어디서 나오나요?", "acceptedAnswer": {"@type": "Answer", "text": "주 40시간에 유급 주휴 8시간을 더한 48시간에 한 달 평균 주 수(365 ÷ 7 ÷ 12)를 곱한 약 208.6시간을 209시간으로 써요(근로기준법 시행령 제6조 제2항). 토요일 일부를 유급으로 정한 회사는 226·243시간, 연장 단가를 따로 180시간으로 정한 회사도 있어요."}}, {"@type": "Question", "name": "명세서 수당이 이 계산보다 적어요.", "acceptedAnswer": {"@type": "Answer", "text": "가장 흔한 까닭은 회사가 기본급만 나눠 시급을 정했거나, 월 기준시간이 달라서예요. 이 계산기가 '회사는 시급 ○원으로 셈한 것 같아요'로 거꾸로 찾아 줘요. 근로계약서·취업규칙·단체협약에서 통상임금 범위를 확인하고, 다르면 급여 담당자에게 물어봐요. 임금은 3년 안에 청구할 수 있어요(근로기준법 제49조)."}}, {"@type": "Question", "name": "야간수당은 왜 50%만 셈하나요?", "acceptedAnswer": {"@type": "Answer", "text": "밤 10시~아침 6시 근로는 일한 시간의 임금에 통상임금의 50%를 더 줘요(근로기준법 제56조 제3항). 명세서의 야간수당은 보통 이 더하는 몫만 적혀서 50%로 견줘요. 연장과 겹친 야간은 연장수당과 야간수당이 따로 붙어요."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "밤낮", "item": "https://bamnat.app/"}, {"@type": "ListItem", "position": 2, "name": "무료 계산기", "item": "https://bamnat.app/calc/"}, {"@type": "ListItem", "position": 3, "name": "통상임금·명세서 맞춰 보기", "item": "https://bamnat.app/calc/ordinary/"}]}]</script>
 </head>
 <body class="sky k-calc">
@@ -193,5 +194,6 @@ ids.forEach(function(i){$(i).addEventListener('input',calc);$(i).addEventListene
 B.shareButton($('share'),'통상시급 계산 결과');
 })();
 </script>
+<span id="filled" hidden></span>
 </body>
 </html>
