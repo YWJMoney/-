@@ -7,7 +7,7 @@
   if (hasDoc) document.documentElement.className += ' js';
   var base = hasDoc && document.currentScript ? document.currentScript.src.replace(/calc\/calc\.js.*$/, '') : '';
   // 자료를 못 받을 때 쓰는 값: 사이트를 만들 때 rates.json을 그대로 채워 넣어요(손으로 적지 않아요).
-  var FALLBACK = /*@rates*/{"rates":[{"from":"2025-01-01","version":"2025.1","source":"근로기준법 제50·53·56조, 2025년 최저임금 고시(시급 10,030원)","minimumHourlyWage":10030,"pensionRate":0.09,"healthRate":0.0709,"longTermCareRate":0.009182,"unemploymentRate":0.018},{"from":"2026-01-01","version":"2026.1","source":"근로기준법 제50·53·56조, 2026년 최저임금 고시(시급 10,320원)","minimumHourlyWage":10320,"pensionRate":0.095,"healthRate":0.0719,"longTermCareRate":0.009448,"unemploymentRate":0.018},{"from":"2027-01-01","version":"2027.1","source":"근로기준법 제50·53·56조, 2027년 최저임금 고시(시급 10,700원)","minimumHourlyWage":10700,"pensionRate":0.1,"healthRate":0.0719,"longTermCareRate":0.009994,"unemploymentRate":0.018}],"pensionBases":[{"from":"2025-07-01","min":400000,"max":6370000},{"from":"2026-07-01","min":410000,"max":6590000}]}/*@*/;
+  var FALLBACK = /*@rates*/{"rates":[{"from":"2025-01-01","version":"2025.1","source":"근로기준법 제50·53·56조, 2025년 최저임금 고시(시급 10,030원)","minimumHourlyWage":10030,"pensionRate":0.09,"healthRate":0.0709,"longTermCareRate":0.009182,"unemploymentRate":0.018},{"from":"2026-01-01","version":"2026.1","source":"근로기준법 제50·53·56조, 2026년 최저임금 고시(시급 10,320원)","minimumHourlyWage":10320,"pensionRate":0.095,"healthRate":0.0719,"longTermCareRate":0.009448,"unemploymentRate":0.018},{"from":"2027-01-01","version":"2027.1","source":"근로기준법 제50·53·56조, 2027년 최저임금 고시(시급 10,700원)","minimumHourlyWage":10700,"pensionRate":0.1,"healthRate":0.0719,"longTermCareRate":0.009994,"unemploymentRate":0.02}],"pensionBases":[{"from":"2025-07-01","min":400000,"max":6370000},{"from":"2026-07-01","min":410000,"max":6590000}]}/*@*/;
   var B = G.Bamnat = { base: base, data: { rates: [], pensionBases: [], taxTables: [] }, f: {} };
   if (FALLBACK) { B.data.rates = FALLBACK.rates || []; B.data.pensionBases = FALLBACK.pensionBases || []; }
   // 사람이 누르거나 적었는지(B.touched): 쪽을 열 때 처음 그리는 답은 움직임 없이 바로 보이고, 사람이 바꾼 뒤에만
@@ -113,7 +113,8 @@
   // 국민연금법 제88조(2025-03-20 개정, 2026-01-01 시행): 2026년 9.5%에서 해마다 0.5%p씩 올라 2033년 13%. 자료에 그해 줄이 없을 때만 써요.
   B.LAW_PENSION = { 2028: 0.105, 2029: 0.11, 2030: 0.115, 2031: 0.12, 2032: 0.125, 2033: 0.13 };
   // 건강보험료 근로자 몫 월 상한: 보건복지부고시 제2025-222호(2026년 1월분부터) 보수월액보험료 상한 9,183,480원의 절반.
-  B.HEALTH_CAP_2026 = 9183480 / 2;
+  // 2027년 1월분부터 9,431,580원(보건복지부고시 제2026-280호). 앱 core TakeHome.HEALTH_CAPS와 같은 값.
+  B.HEALTH_CAPS = { 2026: 9183480 / 2, 2027: 9431580 / 2 };
   B.pensionRateOn = function (day) {
     var r = rowOn(day), y = +day.slice(0, 4);
     if (r.from && +r.from.slice(0, 4) >= y && r.pensionRate != null) return r.pensionRate;
@@ -135,7 +136,12 @@
     byFrom(B.data.rates).forEach(function (r) { if (r.from <= day && r.longTermCareRate != null && r.healthRate != null) pick = [r.longTermCareRate, r.healthRate]; });
     return pick || [0.1314, 1];
   };
-  B.healthCapOn = function (day) { var v = latest(day, 'healthCapShare'); return v != null ? v : (+day.slice(0, 4) >= 2026 ? B.HEALTH_CAP_2026 : null); };
+  B.healthCapOn = function (day) {
+    var y = +day.slice(0, 4), year = 0, cap = null;
+    Object.keys(B.HEALTH_CAPS).forEach(function (k) { if (+k <= y) { year = +k; cap = B.HEALTH_CAPS[k]; } });
+    byFrom(B.data.rates).forEach(function (r) { if (r.from <= day && r.healthCapShare != null && +r.from.slice(0, 4) >= year) cap = r.healthCapShare; });
+    return cap;
+  };
   B.healthFloorOn = function (day) { return latest(day, 'healthMinShare'); };
   B.pensionBaseOn = function (day) {
     var pick = null;
@@ -247,6 +253,11 @@
   };
   // 알바 월급. mode: none(안 뗌)·biz(사업소득 원천징수, day에 받는 돈)·ins(4대보험). weeks: 한 달 주 수(기본 4.345, 이번 달 달력이면 그달 날 수 ÷ 7).
   // 주 15시간 미만은 국민연금·건강보험이 빠지고, 고용보험은 3개월 넘게 일하면 떼요(고용보험법 제10조, 시행령 제3조).
+  // 2027년 1월부터 고용보험은 시간이 아니라 월 보수 80만 원으로 갈라요. 모자라도 3개월 넘게 일하면 떼요(고용노동부 보도자료 2026-12-29,
+  // 앱 core EmploymentCover와 같은 차례). asks3m: 3개월 넘게 일하는지 물어야 하는지.
+  F.EMP_PAY_FROM = '2027-01-01';
+  F.EMP_PAY_MIN = 800000;
+  F.empByPay = function (pay, day) { return day >= F.EMP_PAY_FROM && pay >= F.EMP_PAY_MIN; };
   F.alba = function (o) {
     var weekMin = Math.round(o.weekMin), hol = weekMin >= 900 ? Math.min(Math.floor(weekMin / 5), 480) : 0;
     var hours = o.monthWorkMin != null ? Math.round((o.monthWorkMin + hol * o.weeks) / 60) : Math.round((weekMin + hol) / 60 * (o.weeks || F.WEEKS));
@@ -255,7 +266,8 @@
     else if (o.mode === 'ins') {
       var short = weekMin < 900;
       out.short = short;
-      out.th = F.takeHome({ gross: gross, free: 0, family: 1, kids: 0, day: o.day, off: short ? { pension: true, health: true, employment: !o.over3m } : {} });
+      out.asks3m = o.day >= F.EMP_PAY_FROM ? !F.empByPay(gross, o.day) : short;
+      out.th = F.takeHome({ gross: gross, free: 0, family: 1, kids: 0, day: o.day, off: { pension: short, health: short, employment: out.asks3m && !o.over3m } });
       out.ded = out.th.ded;
       out.notes = out.th.notes;
     } else out.ded = 0;
@@ -511,34 +523,39 @@
   // 구직급여(실업급여): 고용보험법 제45조(기초일액 = 평균임금, 통상임금이 더 크면 통상임금, 최저기초일액 = 최저임금 × 1일 소정근로시간),
   // 제46조(구직급여일액 = 기초일액 × 60%, 최저구직급여일액 = 최저기초일액 × 80%보다 적으면 그 금액), 제50조 [별표 1](소정급여일수, 2019.10.1. 이후 이직).
   // 기초일액 상한은 시행령 제68조: 2019.1.1.~2025.12.31. 이직 11만 원(구직급여 6만6천 원), 2026.1.1. 이후 이직 11만3,500원(6만8,100원,
-  // 대통령령 제35934호 2025.12.23. 공포, 부칙 제1조·제4조). 2027년 이직의 상한은 아직 고시 전이라 11만3,500원으로 셈하고 '확인 필요'로 보여 줘요.
+  // 대통령령 제35934호 2025.12.23. 공포, 부칙 제1조·제4조). 2027.1.1. 이후 이직은 최저시급 × 8시간 × 1.374
+  // (대통령령 제37052호 2026.12.31. 공포, 부칙 제2조): 2027년은 117,614원, 구직급여 70,568원. 그해 최저시급을 모르면 '확인 필요'로 보여 줘요.
   // 원 단위는 버림으로 셈해요(고용센터 결정액과 몇 원 다를 수 있어요).
-  F.JOBLESS = [{ from: '2019-10-01', cap: 110000 }, { from: '2026-01-01', cap: 113500 }];
+  F.JOBLESS = [{ from: '2019-10-01', cap: 110000 }, { from: '2026-01-01', cap: 113500 }, { from: '2027-01-01', wage: 1374 }];
   F.JOBLESS_DAYS = [[120, 150, 180, 210, 240], [120, 180, 210, 240, 270]];
-  F.JOBLESS_SURE = '2026-12-31';
+  F.JOBLESS_SURE = '2027-12-31';
   F.jobless = function (o) {
     var left = o.left || '', rule = null;
     F.JOBLESS.forEach(function (r) { if (left >= r.from) rule = r; });
     if (!rule) return null;
     var avg = o.days3 > 0 ? Math.floor((o.pay3 || 0) / o.days3) : 0, ord = Math.floor(o.ordinaryDaily || 0);
     var hours = Math.min(8, Math.max(1, o.hours || 8)), lowBase = Math.floor((o.minWage || 0) * hours);
-    var base = Math.max(avg, ord), capped = Math.min(base, rule.cap);
+    var cap = rule.wage ? Math.floor((o.minWage || 0) * 8 * rule.wage / 1000) : rule.cap;
+    var base = Math.max(avg, ord), capped = Math.min(base, cap);
     var floor = Math.floor(lowBase * 0.8), byRate = Math.floor(capped * 0.6), daily = Math.max(byRate, floor);
     var days = F.JOBLESS_DAYS[o.older ? 1 : 0][Math.min(4, Math.max(0, o.years || 0))];
-    return { avg: avg, base: base, byOrdinary: ord > avg, cap: rule.cap, capDaily: Math.floor(rule.cap * 0.6), capped: base > rule.cap,
+    return { avg: avg, base: base, byOrdinary: ord > avg, cap: cap, capDaily: Math.floor(cap * 0.6), capped: base > cap,
       floor: floor, byFloor: floor > byRate, daily: daily, days: days, total: daily * days, month: daily * 30, sure: left <= F.JOBLESS_SURE };
   };
   // 출산전후휴가: 근로기준법 제74조(90일, 한 번에 둘 이상이면 120일, 처음 60일·75일은 회사가 유급), 고용보험법 제75·76조.
-  // 고용보험 급여 상한은 고용노동부고시 제2026-67호(2026.9.18.~12.31.): 90일 660만 원, 120일 880만 원(30일에 220만 원).
+  // 고용보험 급여 상한(30일에): 2026년 220만 원(고용노동부고시 제2026-67호), 2027.1.1.~12.31. 225만 원(제2026-118호, 2026.12.30.: 90일 675만 · 100일 750만
+  // · 120일 900만 원). 2027년이 되기 전부터 받던 분도 1월 1일부터는 새 상한이에요(고시 Ⅴ-2). 여기서는 오늘의 상한으로 셈해요.
   // 마지막 30일(둘 이상이면 45일)은 고용보험이 통상임금을 상한까지 주고, 처음 60일·75일은 회사가 통상임금 그대로(우선지원대상기업은
   // 고용보험이 상한까지 먼저 주고 회사가 나머지, 근로기준법 제74조 제4항 단서). 통상임금이 최저임금보다 낮을 때의 하한은 확인 필요라 셈하지 않아요.
-  F.MATERNITY = { single: { days: 90, paid: 60, cap30: 2200000 }, multi: { days: 120, paid: 75, cap30: 2200000 } };
-  // 고시 제2026-67호의 적용 기간 끝. 이 날이 지나면 쪽이 '확인 필요'를 보여요(새 고시를 확인하면 값과 함께 옮겨요).
-  F.MATERNITY_SURE = '2026-12-31';
+  F.MATERNITY = { single: { days: 90, paid: 60 }, multi: { days: 120, paid: 75 } };
+  F.MATERNITY_CAPS = [{ from: '2026-01-01', cap30: 2200000 }, { from: '2027-01-01', cap30: 2250000 }];
+  // 마지막 고시의 유효기간 끝. 이 날이 지나면 쪽이 '확인 필요'를 보여요(새 고시를 확인하면 위에 한 줄을 더하고 이 날도 옮겨요).
+  F.MATERNITY_SURE = '2027-12-31';
   F.maternity = function (o) {
-    var k = F.MATERNITY[o.kind] || F.MATERNITY.single, w = Math.max(0, o.month || 0), rest = k.days - k.paid;
-    var company = Math.round(w * k.paid / 30), insured = Math.round(Math.min(w, k.cap30) * rest / 30);
-    return { days: k.days, paid: k.paid, rest: rest, company: company, insured: insured, total: company + insured, full: Math.round(w * k.days / 30), cut: w > k.cap30 };
+    var k = F.MATERNITY[o.kind] || F.MATERNITY.single, w = Math.max(0, o.month || 0), rest = k.days - k.paid, day = o.day || D.iso(D.today()), cap30 = F.MATERNITY_CAPS[0].cap30;
+    F.MATERNITY_CAPS.forEach(function (c) { if (day >= c.from) cap30 = c.cap30; });
+    var company = Math.round(w * k.paid / 30), insured = Math.round(Math.min(w, cap30) * rest / 30);
+    return { days: k.days, paid: k.paid, rest: rest, company: company, insured: insured, total: company + insured, full: Math.round(w * k.days / 30), cut: w > cap30, cap30: cap30, sure: day <= F.MATERNITY_SURE };
   };
   // 육아휴직 급여(2025.1.1.~, 사후지급금 없음): 1~3개월 통상임금 100%(월 250만 원), 4~6개월 100%(200만 원), 7개월부터 80%(160만 원).
   // 6+6(부모가 아이 생후 18개월 안에 함께·차례로): 처음 6개월 100%, 달마다 상한 250·250·300·350·400·450만 원. 한부모: 처음 3개월 100%(300만 원).
