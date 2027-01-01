@@ -14,7 +14,7 @@
 @media(max-width:760px) and (max-height:760px){:root{--N:25px;--I:32px;--U:34px;--AC:52px}}
 @media(max-width:760px) and (max-height:680px){:root{--A:14px;--Q:20px;--N:22px;--I:30px;--U:30px;--AC:42px}}
 @media(max-width:300px){:root{--S:12px;--A:13px;--F:15px;--M:16px;--Q:18px;--N:22px;--I:26px;--U:29px;--AC:38px}}
-*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%}body{margin:0;font:500 var(--F)/1.6 'Pretendard Variable',Pretendard,system-ui,sans-serif;letter-spacing:-.022em;color:var(--B);background:var(--G);word-break:keep-all;overflow-x:clip;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%}body{margin:0;font:500 var(--F)/1.6 'Pretendard Variable',Pretendard,system-ui,sans-serif;letter-spacing:-.022em;color:var(--B);background:var(--G);word-break:keep-all;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit}img{display:block}button,input{font:inherit;letter-spacing:inherit;color:inherit}
 h1,h2{font-weight:700;letter-spacing:-.05em;line-height:1.08;text-wrap:balance}h1{font-size:var(--U)}h2{font-size:var(--I)}
 .lead{font-size:var(--M);line-height:1.6;text-wrap:balance}

@@ -1014,12 +1014,15 @@
   B.iosNote = function (a) {
     var onShift = /\/shift\/$/.test(location.pathname), p = document.createElement('p');
     p.className = 'ios-note';
-    p.innerHTML = '밤낮 앱은 Android(Google Play)용이에요. 아이폰에서는 ' + (onShift ? '이 달력을 홈 화면에 더해 매일 오늘 근무를 봐요.' : '<a href="' + B.base + 'shift/">교대 근무 달력</a>과 계산기를 여기서 바로 써요.');
+    p.innerHTML = '아이폰 앱은 애플의 심사를 받고 있어요. 그동안 아이폰에서는 ' + (onShift ? '이 달력을 홈 화면에 더해 매일 오늘 근무를 봐요.' : '<a href="' + B.base + 'shift/">교대 근무 달력</a>과 계산기를 여기서 바로 써요.');
     a.replaceWith(p);
   };
 
   if (!hasDoc) return;
-  document.addEventListener('DOMContentLoaded', function () {
+  // 첫 쪽은 이 글을 쪽을 다 읽은 뒤에 끼워 불러요: 그때는 DOMContentLoaded가 이미 지나갔을 수 있으니 이 글을 다 읽은 바로 뒤에 해요.
+  var me = document.currentScript, late = !!me && !me.defer && document.readyState !== 'loading';
+  var ready = function (f) { if (late) Promise.resolve().then(f); else document.addEventListener('DOMContentLoaded', f); };
+  ready(function () {
     if (B.ios(navigator.userAgent, navigator.maxTouchPoints || 0)) {
       document.documentElement.classList.add('ios');
       document.querySelectorAll('a[data-play]').forEach(function (a) {
