@@ -49,7 +49,7 @@ const links = () => {
 };
 const setName = (v) => {
   typed = v.trim(); put('typed', typed); shop = typed || TR[trade][1];
-  $$('[data-shop]').forEach((x) => nameSign(x, x.dataset.shop ? typed || TR[x.dataset.shop][1] : shop));
+  $$('[data-shop]').forEach((x) => nameSign(x, x.dataset.shop ? (x.dataset.shop === trade && typed) || x.dataset.as || TR[x.dataset.shop][1] : shop));
   $$('.ask input[type=text]').forEach((i) => i.setCustomValidity([...typed].length === 1 ? '가게 이름을 두 글자 이상 적어 주세요.' : ''));
   links(); say('named');
 };
@@ -59,6 +59,8 @@ const setTrade = (t) => {
   $$('[data-t]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.t === t));
   setName(typed); say('trade');
 };
+const TELL = [['flower', /꽃|플라워|화원/], ['hair', /미용|헤어|네일|살롱|바버|이발|뷰티/], ['clean', /청소|클린|크린|세탁/], ['bistro', /식당|국수|김밥|분식|국밥|치킨|포차|카페|커피|베이커리/]];
+const tell = (v) => { const t = !look && !other && !get('hand') && TELL.find(([, w]) => w.test(v)); if (t && t[0] !== trade) setTrade(t[0]); };
 const setLook = (l) => { look = l; other = ''; put('look', l); links(); };
 const plan = () => fetch(`${SITE}api/billing/plans`).then((r) => (r.ok ? r.json() : null)).then((v) => {
   const d = v?.data ?? v;
@@ -70,7 +72,7 @@ const plan = () => fetch(`${SITE}api/billing/plans`).then((r) => (r.ok ? r.json(
   $$('[data-soon]').forEach((e) => { if (on[e.dataset.soon]) e.hidden = true; });
   const list = $$('.ok ul');
   $$('.ok li[data-when]').forEach((e) => { if (on[e.dataset.when]) list[0].append(e); });
-  $$('[data-plan]').forEach((e) => { e.textContent = p.trialDays ? `처음 ${p.trialDays}일은 무료예요. 그 뒤에도 쓰려면 요금제를 결제해야 해요. 체험이 끝나도 저절로 결제되지 않아요.` : '만들고 고치고 미리 보기까지 무료예요. 손님에게 여는 것은 요금제를 고른 뒤예요.'; });
+  $$('[data-plan]').forEach((e) => { e.textContent = p.trialDays ? `처음 ${p.trialDays}일은 무료예요. 저절로 결제되지 않고, 계속 쓸 때만 요금제를 결제해요.` : '만들고 고치고 미리 보기까지 무료예요. 손님에게 여는 것은 요금제를 고른 뒤예요.'; });
 }).catch(() => 0);
 let ruler = null;
 const bigText = () => {
@@ -82,7 +84,7 @@ const bigText = () => {
 };
 const start = () => {
   const inputs = $$('.ask input[type=text]');
-  inputs.forEach((i) => { i.value = typed; i.addEventListener('input', () => { setName(i.value); inputs.forEach((o) => { if (o !== i) o.value = i.value; }); }); });
+  inputs.forEach((i) => { i.value = typed; i.addEventListener('input', () => { setName(i.value); tell(i.value); inputs.forEach((o) => { if (o !== i) o.value = i.value; }); }); });
   let mine = -1e4;
   document.addEventListener('click', (e) => {
     if (e.target.closest('a[data-make]') && inputs[0]?.validationMessage) {
@@ -91,7 +93,7 @@ const start = () => {
     }
     const s = typed && !e.defaultPrevented && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) && e.target.closest('a[data-see]');
     if (s) { e.preventDefault(); const u = new URL(s.href), f = document.createElement('form'); f.method = 'post'; f.action = u.pathname; f.hidden = true; for (const [k, v] of [...u.searchParams, ['name', typed]]) { const i = document.createElement('input'); i.name = k; i.value = v; f.append(i); } document.body.append(f); f.submit(); f.remove(); return; }
-    const b = e.target.closest('[data-t]'), a = e.target.closest('a[href^="#"]'); if (b) { other = ''; if (K0) { Q0.delete('kind'); history.replaceState(history.state, '', `${location.pathname}?${Q0}${location.hash}`.replace(/\?(?=#|$)/, '')); } setTrade(b.dataset.t); }
+    const b = e.target.closest('[data-t]'), a = e.target.closest('a[href^="#"]'); if (b) { other = ''; put('hand', '1'); if (K0) { Q0.delete('kind'); history.replaceState(history.state, '', `${location.pathname}?${Q0}${location.hash}`.replace(/\?(?=#|$)/, '')); } setTrade(b.dataset.t); }
     if (a && !STILL) { HTML.style.scrollBehavior = 'smooth'; setTimeout(() => { HTML.style.scrollBehavior = ''; }, 1200); }
     if (a) { mine = performance.now(); history.replaceState({ ...history.state, y: scrollY }, ''); }
   });
@@ -154,7 +156,7 @@ const SPOT={
   fold:{name:[620,500,680,400],ph:[620,500,460,560],f:[['b5',620,740,860,0,0,.6,0],['b6',270,350,460,-38,0,0,.7],['b5',970,350,520,38,0,0,.6],['b3',1010,250,370,20,0,0,.9],['b2',220,260,350,-10,0,0,1],['b7',1070,580,450,8,1,0,.45],['b3',170,600,460,-14,1,0,.3],['b2',900,840,640,6,1,.62,.1],['b1',350,850,660,-4,1,.66,0],['b4',630,960,540,0,1,.7,.05]]}};
 const im=(n,a,w)=>`<div class="ph">${/^flower/.test(n)?`<img src="${PH(n)}" alt="${a}" decoding="async">`:''}<b class="w" data-w="${w}"></b></div>`;
 const K={
-hair:{y:{tall:.22,wide:.5,fold:.2,slim:.25},tel:1,tx:[['얼굴형과 손질 습관을 <br>먼저 묻고 잘라요','광주 봉선동'],['거울 앞에 앉으면 <br>먼저 이야기해요','저녁 8시까지, 한 분씩 봐 드려요'],['긴 머리 하이라이트','88,000원부터'],['느슨하게 땋은 머리','드라이와 땋은 머리 30,000원부터']],bar:['여성 커트 22,000원','오늘 영업, 오후 8시까지','날짜와 시간 보기'],
+hair:{y:{tall:.22,wide:.5,fold:.2,slim:.25},tel:1,tx:[['얼굴형과 손질 습관을 <br>먼저 묻고 잘라요','광주 봉선동'],['거울 앞에 앉으면 <br>먼저 이야기해요','밤 10시까지, 한 분씩 봐 드려요'],['긴 머리 하이라이트','88,000원부터'],['느슨하게 땋은 머리','드라이와 땋은 머리 30,000원부터']],bar:['여성 커트 22,000원','오늘 영업, 오후 8시까지','날짜와 시간 보기'],
   html:`<img class="bg" alt=""><div class="mr">${im('hair-2','밝은 줄을 가늘게 섞은 긴 머리','하이라이트')}${im('hair-4','뒤로 땋은 머리','땋은 머리')}<canvas class="etch"></canvas><canvas class="fog"></canvas></div>`,
   fit(S,p,j){S.q('.bg').src=U(`mir-${p}-clear`);const d=j.r*2*j.w;S.D=d;at(S.q('.mr'),j.cx*j.w,j.cy*j.h,d,d);for(const e of S.a('.ph .w'))fill(e,e.dataset.w,d*.7,d*.5)},
   async name(S,s,p,j,ok){const [A,B]=await Promise.all([pic(U(`mir-${p}-clear`)),pic(U(`mir-${p}-fog`)),font(s,'hair')]);if(!ok())return;const f=S.q('.fog'),e=S.q('.etch'),D=Math.round(S.D*(S.lite?.6:1)),k=A.naturalWidth/j.w,d0=S.D,x0=(j.cx*j.w-d0/2)*k,y0=(j.cy*j.h-d0/2)*k,w=d0*k,T=cv(D,D),t=T.getContext('2d',{willReadFrequently:true});pen(t,s,D);f.width=f.height=e.width=e.height=D;const g=f.getContext('2d');g.drawImage(B,x0,y0,w,w,0,0,D,D);if(!s)return;drips(t,D,s,S.lite?2:4);
@@ -171,7 +173,7 @@ bistro:{y:{tall:0,wide:.12,fold:.1},f:1,tx:[['묵은지로 끓이는 찌개, <br
    const k=A.naturalWidth/j.w,z=S.lite?.6:1,[y,H]=S.box,x0=j.x[0],W=j.x[j.x.length-1]-x0,CH=j.t1-j.t0,T=cv(W*k,H*k),t=T.getContext('2d');if(s){t.scale(k,k);t.fillStyle='#2a140b';t.textAlign='center';t.font='700 100px SC';const L=W/CH>1.8&&s.trim().length<6?[s.trim()]:two(s),n=L.length,M=L.map(l=>t.measureText(l));let fs=1e9;for(const m of M)fs=Math.min(fs,W*.84/m.width*100);fs=Math.min(fs,CH*(n>1?.425:.6));t.font=`700 ${fs}px SC`;L.forEach((l,i)=>{const m=t.measureText(l),h=m.actualBoundingBoxAscent-m.actualBoundingBoxDescent;t.fillText(l,W/2,j.t0-y+CH*.455+(i-(n-1)/2)*fs*1.03+h/2)})}
    S.cv.forEach((e,i)=>{const x=j.x[i],w=j.x[i+1]-x;e.width=w*k*z;e.height=H*k*z;const c=e.getContext('2d');c.scale(z,z);c.drawImage(A,x*k,y*k,w*k,H*k,0,0,w*k,H*k);c.globalCompositeOperation='multiply';c.globalAlpha=.94;c.drawImage(T,(x0-x)*k,0)})},
   state(S,i){S.a('.bk .ph').forEach((x,k)=>x.classList.toggle('on',k==Math.max(0,i-1)));S.a('.mat .w').forEach((x,k)=>x.classList.toggle('on',k==i-1))}},
-flower:{y:{tall:.3,wide:.5,fold:.5},tx:[['새벽 시장에서 <br>그날 꽃을 골라 와요','전주 효자동'],['누구에게 줄 꽃인지 <br>말씀만 해 주세요','저녁 7시까지 열어요'],['꽃다발','30,000원 · 받는 분과 좋아하는 색을 여쭤봐요'],['흰 꽃다발','60,000원 · 결혼식과 인사 자리에 어울려요']],bar:['꽃다발 작은 것 30,000원','오늘 영업, 오후 7시까지','날짜와 시간 보기'],
+flower:{y:{tall:.3,wide:.5,fold:.5},tx:[['새벽 시장에서 <br>그날 꽃을 골라 와요','전주 효자동'],['누구에게 줄 꽃인지 <br>말씀만 해 주세요','밤 10시까지 열어요'],['꽃다발','30,000원 · 받는 분과 좋아하는 색을 여쭤봐요'],['흰 꽃다발','60,000원 · 결혼식과 인사 자리에 어울려요']],bar:['꽃다발 작은 것 30,000원','오늘 영업, 오후 7시까지','날짜와 시간 보기'],
   html:`<img class="bg" alt=""><div class="fls"></div><b class="w wd"></b>${im('flower-1','분홍 장미를 가운데 둔 꽃다발','꽃다발')}${im('flower-2','흰 장미를 크게 가운데 둔 꽃다발','흰 꽃다발')}`.replaceAll('"ph"','"ph ov"'),
   fit(S,p){S.q('.bg').src=U('flo-wall-'+p);const j=SPOT[p],[px,py,pw,ph]=j.ph;S.q('.fls').replaceChildren(...j.f.map(([b,x,y,s,r,z,k,d])=>{const e=new Image;e.className='fl';e.alt='';e.src=U('flo-'+b);at(e,x,y,s,s,`z-index:${z?4:1};--r:${r}deg;--k:${k};--t:${d}s;--ox:${(x-px)*.1}px;--oy:${(y-py)*.07}px`);return e}));at(S.q('.wd'),...j.name);for(const e of S.a('.ov')){at(e,px,py,pw,ph);const w=e.querySelector('.w');fill(w,w.dataset.w,pw*.9,ph*.6)}},
   async name(S,s,p,j,ok){await font(s);if(ok())fill(S.q('.wd'),s,...SPOT[p].name.slice(2))},
@@ -414,9 +416,9 @@ const intro = async () => {
 };
 const answers = $('.gv dl'), FIRST = answers.innerHTML, four = (k) => [1, 2, 3, 4].map((i) => `${k}-${i}`);
 const ASKS = {
-  hair: [['무엇을 가장 잘하세요?', '얼굴형과 손질 습관을 먼저 묻고 자르기'], ['어디에 있어요?', '광주 봉선동'], ['시술과 값을 알려 주세요', '여성 커트 22,000원, 열 펌 110,000원부터'], ['언제 여세요?', '저녁 8시까지, 한 분씩'], ['가게 사진 네 장', four('hair')]],
+  hair: [['무엇을 가장 잘하세요?', '얼굴형과 손질 습관을 먼저 묻고 자르기'], ['어디에 있어요?', '광주 봉선동'], ['시술과 값을 알려 주세요', '여성 커트 22,000원, 열 펌 110,000원부터'], ['언제 여세요?', '밤 10시까지, 한 분씩'], ['가게 사진 네 장', four('hair')]],
   bistro: [['어떤 가게인가요? 한마디로', '묵은지로 끓이는 찌개, 매일 만드는 반찬'], ['어디에 있어요?', '목포시 용해동'], ['대표 메뉴와 값을 알려 주세요', '묵은지 김치찌개 9,000원, 철판 닭갈비 12,000원'], ['언제 여세요?', '오전 11시부터 오후 9시까지'], ['음식과 가게 사진 네 장', four('dish')]],
-  flower: [['무엇을 하는 가게인가요?', '새벽 시장에서 그날 꽃을 골라 와요'], ['어디에 있어요?', '전주 효자동'], ['많이 찾는 것과 값을 알려 주세요', '꽃다발 30,000원, 화병 꽃 60,000원'], ['언제 여세요?', '저녁 7시까지'], ['꽃 사진 네 장', four('flower')]],
+  flower: [['무엇을 하는 가게인가요?', '새벽 시장에서 그날 꽃을 골라 와요'], ['어디에 있어요?', '전주 효자동'], ['많이 찾는 것과 값을 알려 주세요', '꽃다발 30,000원, 화병 꽃 60,000원'], ['언제 여세요?', '밤 10시까지'], ['꽃 사진 네 장', four('flower')]],
 };
 const GB = $('.gv .scr'), GL = new Shot(GB);
 GL.el.setAttribute('role', 'img');
