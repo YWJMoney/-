@@ -230,7 +230,7 @@
   /* ---------- 4. 누구의 근무든 ---------- */
   // 알바와 현장은 따로(알바는 주휴·알바 월급, 현장은 일당), 혼자 하는 가게, 투자도 한 자리씩.
   var WHO = [
-    { tab: '교대 근무자', tag: '교대 근무자', h: '근무 순서만 고르면<br>몇 년치가 한 번에', img: '01-calendar', alt: '밤낮 앱의 한 달 근무 달력', li: [['3조2교대·4조2교대·4조3교대·주야비휴', '순서와 첫날만 고르면 달력이 채워져요.'], ['근무마다 다른 알람', '주간·야간마다 다른 시각, 쉬는 날엔 조용해요.'], ['야간·휴일 수당까지', '이번 달 예상 월급을 미리 봐요.']], more: ['shift/', '내 교대 순서로 달력 만들어 보기'] },
+    { tab: '교대 근무자', tag: '교대 근무자', h: '근무 순서만 고르면<br>몇 년치가 한 번에', img: '01-calendar', alt: '밤낮 앱의 한 달 근무 달력', li: [['3조2교대·4조2교대·4조3교대·주야비휴', '순서와 첫날만 고르면 달력이 채워져요.'], ['근무마다 다른 알람', '주간·야간마다 다른 시각, 쉬는 날엔 조용해요.'], ['야간·휴일 수당까지', '이번 달 예상 월급을 미리 봐요.']], more: ['shift/', '내 교대 순서로 달력 만들어&nbsp;보기'] },
     { tab: '간호사·병원', tag: '매달 바뀌는 듀티표', h: '근무표 나오는 날,<br>찍으면 한 달 끝', img: '02-roster', alt: '밤낮 앱의 근무표 사진 넣기 화면', li: [['사진·엑셀·PDF 근무표', '열면 내 줄을 찾아 달력에 넣어요.'], ['헷갈리는 날은 따로', '바로 고칠 수 있게 짚어 줘요.'], ['나이트 뒤 잘 시간', '오늘 하루 줄에 낮잠까지 들어가요.']], more: ['form/duty/', '듀티표 예시 보기'] },
     { tab: '직장인', tag: '일근·사무직', h: '야근·연차·공휴일을<br>한 달력에', img: '12-leave', alt: '밤낮 앱의 남은 연차 화면', li: [['연차는 저절로', '입사일만 넣으면 생기는 날·없어지는 날까지.'], ['야근·특근은 그 자리에서', '날짜를 눌러 적으면 이번 달 월급에 들어가요.'], ['공휴일·대체공휴일', '내 달력에 함께 보여요.']], more: ['calc/salary/', '월급 실수령액 계산하기'] },
     { tab: '알바', tag: '알바·시급', h: '일한 시간만 적으면<br>주휴까지 이번 달 월급', img: '05-pay', alt: '밤낮 앱의 이번 달 예상 월급 화면', li: [['일한 날과 시간', '출퇴근 시각을 적으면 이번 달 시간이 쌓여요.'], ['주휴수당은 주마다', '주 15시간을 넘긴 주를 따져 더해요.'], ['세금·4대보험 뺀 금액', '통장에 들어올 돈을 미리 봐요.']], more: ['calc/alba/', '알바 월급 계산하기'] },
@@ -249,14 +249,14 @@
   var dots = function (t) { return String(t).replace(/ · /g, '&nbsp;· ').replace(/(\S)·(?=\S)/g, '$1\u2060·<wbr>'); };
   function whoPic(w) {
     var k = 'who-' + w.img, s = whoSky[k];
-    var dir = s ? 'assets/app/sky/who-' : 'assets/app/', wh = s || [360, 640];
+    var dir = s ? '../assets/app/sky/who-' : '../assets/app/', wh = s || [360, 640];
     return '<div class="pic"><img src="' + dir + w.img + '-360.webp" srcset="' + dir + w.img + '-360.webp 360w, ' + dir + w.img + '-720.webp 720w" sizes="300px" width="' + wh[0] + '" height="' + wh[1] + '" alt="' + w.alt + '" loading="lazy" decoding="async"></div>';
   }
   // 현장 · 가게 · 사장님 칸 끝에는 홈페이지 길 한 줄(모집 쪽이 열려 있을 때).
   var whoPro = !!(whoPanel && whoPanel.getAttribute('data-pro'));
   function whoBoss(w) {
     // 제 줄에 서요(한 줄에 두 링크가 서면 글 칸 폭 재기가 어긋나요).
-    return w.boss && whoPro ? '<div><a class="tbtn" href="pro/">' + dots('내 업체 홈페이지도 무료로') + ICON.chev.replace('<svg ', '<svg class="chev" ') + '</a></div>' : '';
+    return w.boss && whoPro ? '<div><a class="tbtn" href="../pro/">' + dots('내 업체 홈페이지도 무료로') + ICON.chev.replace('<svg ', '<svg class="chev" ') + '</a></div>' : '';
   }
   function whoTxt(w) {
     return '<div class="txt"><span class="tag">' + dots(w.tag) + '</span><h3>' + dots(w.h) + '</h3><ul>' +
