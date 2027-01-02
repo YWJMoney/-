@@ -443,7 +443,7 @@ ul.links li .muted { font-size: 14px; }
 }
 @media print {
   /* 아래 받기 띠·앱 카드·보내기 단추는 종이에 찍히지 않아요. */
-  .site-header, .site-footer, .page-hero, .skip, .dock, .cta, .share, .app-line, .ios-note { display: none !important; }
+  .site-header, .site-footer, .page-hero, .skip, .dock, .cta, .share, .app-line { display: none !important; }
   main.tool { margin-top: 0; }
   body { font-family: var(--font); }
 }
@@ -601,6 +601,7 @@ table.lines tr.noterow td { text-align: left; white-space: normal; padding-left:
   .result table.lines td:last-child { flex: 0 1 auto; max-width: 60%; box-sizing: border-box; white-space: normal; overflow-wrap: normal; }
   .result table.lines tr.noterow td { flex: 1 1 auto; max-width: none; }
 }
+@container (min-width: 280.02px) and (max-width: 420px) { .result table.lines .by { display: block; } }
 /* [I50b-02] 좁은 칸(글자 200%·접은 폴드)에서는 이름 줄 아래에 값: 긴 금액이 이름을 세로로 세우지 않게(디자인 조건 12). 모든 계산기 결과 표. */
 .card { container-type: inline-size; }
 @container (max-width: 280px) {
@@ -753,11 +754,6 @@ input[aria-invalid] { border-color: var(--caution); }
 .btns { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 0; }
 .btns .btn, .btns .chip { margin: 0; }
 /* 아이폰: 받기 단추 대신 한 줄 */
-.ios-note { display: block; margin-top: 16px; padding: 12px 14px; border-radius: var(--radius-s); background: var(--surface-2); color: var(--text-2); font-size: 14.5px; line-height: 1.5; }
-.hero .ios-note, .final .ios-note { background: rgba(255, 255, 255, 0.08); color: rgba(242, 236, 225, 0.86); }
-.hero .ios-note a, .final .ios-note a { color: var(--gold-2); }
-.cta .ios-note { background: var(--surface); color: var(--text-2); }
-.cta .ios-note a { color: var(--accent-ink); }
 /* 인쇄는 어두운 모드에서도 흰 종이에 밝은 색으로(검은 여백·흐린 글자 없이). */
 @media print {
   :root:not([data-theme='light']), :root[data-theme='dark'] {
@@ -808,6 +804,51 @@ input[aria-invalid] { border-color: var(--caution); }
 ul.src { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 6px; }
 ul.src li { color: var(--text-2); font-size: 14px; line-height: 1.5; }
 ul.src a { color: inherit; }
+
+/* 결과 카드의 '셈의 근거': 접어 두고, 펴면 조문마다 한 줄(48) */
+.laws { box-shadow: none; }
+.laws summary { min-height: 60px; font-size: 14px; color: var(--hero-2); }
+.laws summary::after { color: var(--hero-2); }
+.laws summary:hover { color: #FFFFFF; }
+.laws div a { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 6px 0; border-top: 1px solid rgba(255, 255, 255, 0.14); font-size: 14px; line-height: 20px; text-decoration: none; }
+.laws p { margin: 0 0 8px; font-size: 13px; line-height: 20px; color: var(--hero-2); }
+.laws small { display: block; font-size: 13px; line-height: 18px; color: var(--hero-2); }
+
+/* 외국인 근로자 급여 계산기(calc/worker/): 머리의 말 고르기, 카드 안의 접은 칸, 결과 줄의 한국어 이름, 받은 돈과 견주기 */
+.worker .glabel { display: block; margin: 16px 0 0; }
+.langs { position: relative; box-shadow: none; }
+.langs > summary { min-height: 48px; padding: 0 12px; border-radius: 24px; background: var(--pill); font-size: 14px; gap: 6px; white-space: nowrap; }
+.langs > summary svg { width: 18px; height: 18px; flex: none; }
+.langs > summary::after { width: 18px; height: 18px; margin: 0; }
+.langs ul { position: absolute; right: 0; top: 54px; z-index: 60; margin: 0; padding: 8px; list-style: none; min-width: 200px; background: var(--surface); border-radius: var(--radius-s); box-shadow: 0 10px 34px rgba(20, 22, 43, 0.22); }
+.langs li a { display: flex; align-items: center; min-height: 48px; padding: 0 14px; border-radius: 12px; color: var(--text); text-decoration: none; font-size: 15px; font-weight: 500; }
+.langs li a:hover { background: var(--surface-2); }
+.langs li a[aria-current='page'] { color: var(--accent-ink); font-weight: 700; }
+.worker .fold { margin-top: 14px; box-shadow: inset 0 1px 0 var(--line); }
+.worker .fold + .fold { margin-top: 0; }
+.worker .fold[open] { padding-bottom: 8px; }
+.worker .fold > label:first-of-type { margin-top: 0; }
+.worker .chips.wd { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.worker .chips.wd > .chip { width: 100%; min-width: 0; min-height: 48px; padding: 0; }
+/* 중국어 · 일본어는 낱말 사이가 없어 글자 사이에서 꺾여요. */
+.worker:lang(zh), .worker:lang(ja), .worker:lang(th) { word-break: normal; line-break: strict; }
+/* 우리 글꼴에는 베트남어 ơ · ư가 없어 한 낱말 안에서 글꼴이 섞여요. 이 말은 처음부터 기기 글꼴로 */
+.worker:lang(vi) { font-family: system-ui, Roboto, 'Segoe UI', 'Noto Sans', sans-serif; }
+.worker .gap .btn { font-family: inherit; }
+@media (min-width: 1024px) { .k-calc.worker main.tool > .cmp { grid-column: 1; margin-top: 24px; } .k-calc.worker main.tool > .result { grid-row: 1 / span 3; align-self: start; } .k-calc.worker main.tool { grid-template-rows: auto auto 1fr; } }
+@media (max-width: 300px) { .worker .brand > span:last-child { display: none; } .langs > summary { max-width: 118px; white-space: normal; padding: 0 8px; font-size: 13px; line-height: 17px; } .langs > summary svg { display: none; } .worker .chips.wd { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.worker .wk-day { width: auto; min-width: 48px; padding: 0 6px; }
+.worker .result table.lines td.note { font-size: 14px; line-height: 21px; font-weight: 400; color: var(--hero-2); }
+.worker .result table.lines td.note.warn { color: #FFD27A; font-weight: 700; }
+.worker .result .chips { margin: 0 0 6px; }
+.worker .result .chips .chip { background: rgba(255, 255, 255, 0.14); color: #FFFFFF; }
+.worker .result .chips .chip[aria-pressed='true'] { background: #FFFFFF; color: #14162B; }
+.worker table.lines th small { display: block; font-size: 13px; line-height: 19px; font-weight: 400; color: var(--hero-2); }
+.gap { margin-top: 16px; }
+.gap > strong { display: block; font-size: 18px; line-height: 26px; }
+.gap.less > strong { color: var(--caution); }
+.gap.same > strong { color: var(--good); }
+.gap pre { margin: 8px 0 0; padding: 16px; border-radius: var(--radius-s); background: var(--surface-2); font: inherit; font-size: 15px; line-height: 24px; white-space: pre-wrap; overflow-wrap: anywhere; }
 
 /* 2.0.0 글자 200%(폭 380이 190으로)와 아주 좁은 화면. 단추 글은 두 줄 안에(한 낱말씩 네 줄로 서지 않게), 카드·본문
    안쪽 여백을 줄여 글 상자가 네댓 글자씩 꺾이지 않게. 같은 부품(.btn·.card·.cta·main)을 쓰는 모든 쪽에 같이 적용돼요. */

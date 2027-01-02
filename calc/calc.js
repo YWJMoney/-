@@ -176,7 +176,7 @@
     var income = floor10(amount * percent / 100), local = floor10(income / 10);
     return { percent: percent, income: income, local: local, total: income + local };
   };
-  // 근로자 몫 4대보험. off: { pension, health, employment } 중 빼는 줄(주 15시간 미만 등).
+  // 근로자 몫 4대보험. off: { pension, health, employment } 중 빼는 줄(한 달 60시간 미만 등).
   F.insurance = function (taxable, day, off) {
     off = off || {};
     var r = rowOn(day), pr = B.pensionRateOn(day), hr = r.healthRate != null ? r.healthRate : 0.0719, ur = r.unemploymentRate, pb = B.pensionBaseOn(day), notes = [];
@@ -252,21 +252,24 @@
     return { hours: hours, hourly: month > 0 && hours > 0 ? month / hours : 0 };
   };
   // 알바 월급. mode: none(안 뗌)·biz(사업소득 원천징수, day에 받는 돈)·ins(4대보험). weeks: 한 달 주 수(기본 4.345, 이번 달 달력이면 그달 날 수 ÷ 7).
-  // 주 15시간 미만은 국민연금·건강보험이 빠지고, 고용보험은 3개월 넘게 일하면 떼요(고용보험법 제10조, 시행령 제3조).
+  // 한 달 60시간 미만은 국민연금·건강보험이 빠지고(F.monthShort), 고용보험은 2026년까지 주 15시간 미만이면 3개월 넘게 일할 때 떼요(고용보험법 제10조, 시행령 제3조).
   // 2027년 1월부터 고용보험은 시간이 아니라 월 보수 80만 원으로 갈라요. 모자라도 3개월 넘게 일하면 떼요(고용노동부 보도자료 2026-12-29,
   // 앱 core EmploymentCover와 같은 차례). asks3m: 3개월 넘게 일하는지 물어야 하는지.
   F.EMP_PAY_FROM = '2027-01-01';
   F.EMP_PAY_MIN = 800000;
   F.empByPay = function (pay, day) { return day >= F.EMP_PAY_FROM && pay >= F.EMP_PAY_MIN; };
+  // 한 주에 일하기로 한 분 → 한 달이 60시간이 안 되는지: 국민연금법 시행령 제2조 제4호와 국민건강보험법 시행령 제9조 제1호는 주 15시간이 아니라 '1개월 소정근로 60시간'으로
+  // 갈라요(주 13시간 49분부터 들어요). 앱 core ShortHours.short와 같은 셈.
+  F.monthShort = function (weekMin) { return Math.floor(weekMin * 365 / 84) < 3600; };
   F.alba = function (o) {
     var weekMin = Math.round(o.weekMin), hol = weekMin >= 900 ? Math.min(Math.floor(weekMin / 5), 480) : 0;
     var hours = o.monthWorkMin != null ? Math.round((o.monthWorkMin + hol * o.weeks) / 60) : Math.round((weekMin + hol) / 60 * (o.weeks || F.WEEKS));
     var gross = hours * o.wage, out = { weekMin: weekMin, holMin: hol, hours: hours, gross: gross, mode: o.mode, notes: [] };
     if (o.mode === 'biz') { out.w = F.withholding(gross, o.day, o.keeps); out.ded = out.w.total; }
     else if (o.mode === 'ins') {
-      var short = weekMin < 900;
+      var short = F.monthShort(weekMin);
       out.short = short;
-      out.asks3m = o.day >= F.EMP_PAY_FROM ? !F.empByPay(gross, o.day) : short;
+      out.asks3m = o.day >= F.EMP_PAY_FROM ? !F.empByPay(gross, o.day) : weekMin < 900;
       out.th = F.takeHome({ gross: gross, free: 0, family: 1, kids: 0, day: o.day, off: { pension: short, health: short, employment: out.asks3m && !o.over3m } });
       out.ded = out.th.ded;
       out.notes = out.th.notes;
@@ -292,7 +295,7 @@
   // ---------- 사장님 인건비 [I50b-01·T50-09] (앱 core LaborCost와 같은 식) ----------
   // 사업주 4대보험: 국민연금·건강보험·장기요양은 근로자와 같은 몫, 고용보험은 실업급여 몫 + 고용안정·직업능력개발 0.25%
   // (고용산재보험료징수법 시행령 제12조 제1항 제1호 가목, 150명 미만). 사업주 몫에는 건강보험 하한·상한을 두지 않아요(앱과 같음).
-  // off.pension·off.health: 주 15시간 미만은 국민연금·건강보험 사업장 가입 대상이 아니에요(국민연금법 시행령 제2조, 국민건강보험법 시행령 제9조).
+  // off.pension·off.health: 한 달 60시간 미만은 국민연금·건강보험 사업장 가입 대상이 아니에요(국민연금법 시행령 제2조, 국민건강보험법 시행령 제9조).
   F.STABILITY = 0.0025;
   F.employer = function (pay, day, off) {
     off = off || {};
@@ -312,7 +315,7 @@
     var total = th.ins.pension + th.ins.health + th.ins.care + employment;
     return { pension: th.ins.pension, health: th.ins.health, care: th.ins.care, employment: employment, total: total, cost: th.gross + total, employmentRate: ur / 2 + F.STABILITY };
   };
-  // o: { month: 'YYYY-MM', wage, days: [[요일 1(월)~7(일), 출근 분, 퇴근 분], …], breaks: 법정 휴게 빼기, insured: 4대보험, shortOff: 주 15시간 미만이면 연금·건강 빼기 }
+  // o: { month: 'YYYY-MM', wage, days: [[요일 1(월)~7(일), 출근 분, 퇴근 분], …], breaks: 법정 휴게 빼기, insured: 4대보험, shortOff: 한 달 60시간 미만이면 연금·건강 빼기 }
   // 그달 날마다 그 요일 근무를 더하고(시간 × 시급, 원 미만 반올림), 주휴는 1주 15시간 이상이면 min(1주 분 ÷ 5, 8시간) × 그달 일요일 수
   // (주휴일이 그달에 든 주마다). 사업주 4대보험은 기본급 + 주휴에 그달 1일 요율로.
   F.labor = function (o) {
@@ -328,7 +331,7 @@
     var week = Object.keys(paid).reduce(function (a, k) { return a + paid[k]; }, 0);
     var hol = week >= 900 ? Math.min(Math.floor(week / 5), 480) : 0;
     var base = Math.round(minutes / 60 * o.wage), holiday = o.holidayPay === false ? 0 : Math.round(hol / 60 * o.wage * sundays), pay = base + holiday;
-    var short = week < 900, day = (m ? m[0] : '2026-01') + '-01';
+    var short = F.monthShort(week), day = (m ? m[0] : '2026-01') + '-01';
     var ins = o.insured ? F.employer(pay, day, short && o.shortOff ? { pension: true, health: true } : null) : null;
     var insurance = ins ? ins.total : 0;
     return { minutes: minutes, workDays: workDays, week: week, holMin: hol, sundays: sundays, base: base, holiday: holiday, pay: pay,
@@ -519,6 +522,28 @@
     return out;
   };
 
+  // 퇴직소득세(소득세법 제48조 · 제55조 제2항, 지방소득세 10%). 표와 식은 국세청 '퇴직소득 세액계산'
+  // (nts.go.kr cntntsId=7880, 2026-12-27 확인), 앱 core SeveranceTax와 같은 식이에요. 근속연수의 1년이 안 되는 끝은 1년으로, 세액은 10원 미만 버림.
+  F.severanceTax = function (amount, hire, last) {
+    var n = 1, end = D.plusDays(last, 1);
+    while (D.plusYears(hire, n) < end) n++;
+    var cut = Math.min(amount, n <= 5 ? 1e6 * n : n <= 10 ? 5e6 + 2e6 * (n - 5) : n <= 20 ? 15e6 + 25e5 * (n - 10) : 4e7 + 3e6 * (n - 20));
+    var year = (amount - cut) / n * 12, base = 0;
+    [[3e8, 1517e5, 0.35], [1e8, 617e5, 0.45], [7e7, 452e5, 0.55], [8e6, 8e6, 0.6]].some(function (s) {
+      if (year <= s[0]) return false;
+      base = Math.floor(year - s[1] - (year - s[0]) * s[2] + 1e-6);
+      return true;
+    });
+    var tax = 0;
+    [[1e9, 0.45, 6594e4], [5e8, 0.42, 3594e4], [3e8, 0.4, 2594e4], [15e7, 0.38, 1994e4], [88e6, 0.35, 1544e4], [5e7, 0.24, 576e4], [14e6, 0.15, 126e4], [0, 0.06, 0]].some(function (s) {
+      if (base <= s[0]) return false;
+      tax = base * s[1] - s[2];
+      return true;
+    });
+    var income = floor10(tax / 12 * n + 1e-6), local = floor10(income / 10);
+    return { years: n, income: income, local: local, total: income + local, net: amount - income - local };
+  };
+
   // ---------- 2.0.0 (검토 I50b-04) 그만두거나 쉴 때 ----------
   // 구직급여(실업급여): 고용보험법 제45조(기초일액 = 평균임금, 통상임금이 더 크면 통상임금, 최저기초일액 = 최저임금 × 1일 소정근로시간),
   // 제46조(구직급여일액 = 기초일액 × 60%, 최저구직급여일액 = 최저기초일액 × 80%보다 적으면 그 금액), 제50조 [별표 1](소정급여일수, 2019.10.1. 이후 이직).
@@ -696,7 +721,7 @@
   };
   // 받기 링크마다 지금 실을 것으로 다시 써요(달력을 그릴 때, 받기를 누를 때).
   B.relink = function () {
-    if (hasDoc) document.querySelectorAll('a[data-play]').forEach(function (a) { a.href = B.playLink(a.dataset.play, a.dataset.medium); });
+    if (hasDoc) document.querySelectorAll('a[data-play]').forEach(function (a) { a.href = B.getLink(a); });
   };
 
   // ---------- 롤샷 광고로 온 방문 알리기 ----------
@@ -903,16 +928,66 @@
       return i % 2 ? s : s.replace(B.DATE_CHUNK, function (m) { return '<span class="nw">' + m + '</span>'; });
     }).join('');
   };
+  // '11일 (입사 1년까지 써요)'처럼 괄호 말이 붙은 긴 값은 좁은 줄에서 괄호째 다음 줄로(calc.css .by): 줄 바꿈 뒤에도 값 칸이 제 폭만 써요.
+  B.valueCell = function (v) {
+    var m = /^([^<(]+) (\([^<]+\))$/.exec(v);
+    return m && v.length > 13 ? B.dateChunks(m[1]) + ' <span class="by">' + B.dateChunks(m[2]) + '</span>' : B.dateChunks(v);
+  };
   // 결과 표: [이름, 값, 꾸밈] 줄과 { note: '…' } 줄. 이름은 줄 머리(th)라 화면 낭독기가 '이름 – 값'으로 읽어요.
   B.rows = function (list) {
     return list.filter(Boolean).map(function (r) {
       if (r.note) return '<tr class="noterow"><td colspan="2" class="note' + (r.warn ? ' warn' : '') + '">' + r.note + '</td></tr>';
-      return '<tr' + (r[2] ? ' class="' + r[2] + '"' : '') + '><th scope="row">' + B.dateChunks(r[0]) + '</th><td>' + (r[1] == null ? '' : B.dateChunks(r[1])) + '</td></tr>';
+      return '<tr' + (r[2] ? ' class="' + r[2] + '"' : '') + '><th scope="row">' + B.dateChunks(r[0]) + '</th><td>' + (r[1] == null ? '' : B.valueCell(String(r[1]))) + '</td></tr>';
     }).join('');
   };
-  // 입력값을 주소 꼬리에 두어 '결과 링크 보내기'로 나눠요(서버로는 아무것도 가지 않아요).
+  // 셈의 근거: 결과 줄마다 그 셈이 나온 조문을 '셈의 근거'(접은 칸)에 모아요. 누르면 국가법령정보센터의 그 조문이 열려요.
+  // 줄 이름으로 고르고(LAW_ROWS), 안내 글에 적힌 조문도 같이 담아요.
+  B.LAW_ROWS = [
+    [/주휴/, '근로기준법 제55조'], [/야간 가산|그중 야간|야간수당/, '근로기준법 제56조'], [/8시간 넘은|그중 연장/, '근로기준법 제50조'], [/연장 가산|연장수당/, '근로기준법 제56조'],
+    [/휴일 가산|휴일 근로|휴일수당/, '근로기준법 제56조'], [/^국민연금/, '국민연금법 제88조'], [/^건강보험/, '국민건강보험법 제69조'], [/^장기요양/, '노인장기요양보험법 제9조'],
+    [/^고용보험/, '고용산재보험료징수법 제13조'], [/^근로소득세|^소득세 \(\(일당/, '소득세법 제134조'], [/^사업소득세/, '소득세법 제129조'], [/^지방소득세/, '지방세법 제103조의13'],
+    [/^1일 평균임금$|^1일 평균임금 \(/, '근로기준법 제2조'], [/^1일 평균임금 × 30일/, '근로자퇴직급여 보장법 제8조'], [/^퇴직소득세/, '소득세법 제55조'], [/^통상임금 \(한 달\)/, '근로기준법 시행령 제6조'],
+    [/연차(?!수당의)/, '근로기준법 제60조'], [/^하루 최저/, '고용보험법 제46조'], [/^받는 날 수/, '고용보험법 제50조'], [/개월 월$/, '고용보험법 제70조'], [/^처음 \d+일/, '근로기준법 제74조'], [/^마지막 \d+일/, '고용보험법 제76조']
+  ];
+  B.LAW_TEXT = /((?:근로기준법|최저임금법|소득세법|국민연금법|국민건강보험법|고용보험법)(?: 시행령)?|근로자퇴직급여 보장법|부가가치세법) (제\d+조(?:의\d+)?)/g;
+  B.lawUrl = function (law) {
+    var at = law.lastIndexOf(' 제'), name = law.slice(0, at).replace(/ /g, '');
+    if (name === '고용산재보험료징수법') name = '고용보험및산업재해보상보험의보험료징수등에관한법률';
+    return 'https://www.law.go.kr/' + encodeURI('법령/' + name + '/' + law.slice(at + 1));
+  };
+  // rows: [줄 이름, …], notes: [안내 글, …] → [[조문, 어느 줄], …] 조문마다 한 번
+  B.lawsOf = function (rows, notes) {
+    var out = [], put = function (law, what) {
+      var had = out.filter(function (x) { return x[0] === law; })[0];
+      if (!had) out.push([law, what ? [what] : []]); else if (what && had[1].indexOf(what) < 0) had[1].push(what);
+    };
+    rows.forEach(function (r) {
+      B.LAW_ROWS.forEach(function (m) { if (m[0].test(r)) put(m[1], r.replace(/\s*[(（].*$/, '').replace(/^그중 /, '')); });
+      String(r).replace(B.LAW_TEXT, function (_, a, b) { put(a + ' ' + b, ''); });
+    });
+    notes.forEach(function (n) { String(n).replace(B.LAW_TEXT, function (_, a, b) { put(a + ' ' + b, ''); }); });
+    return out;
+  };
+  B.laws = function () {
+    var box = B.$('laws'), table = B.$('lines');
+    if (!box || !table) return;
+    var draw = function () {
+      var text = function (s) { return [].map.call(table.querySelectorAll(s), function (e) { return e.textContent; }); };
+      var list = B.lawsOf(text('th[scope="row"]'), text('td.note'));
+      box.hidden = !list.length;
+      box.querySelector('div').innerHTML = list.map(function (x) {
+        return '<a href="' + B.lawUrl(x[0]) + '" target="_blank" rel="noopener"><span>' + x[0] + (x[1].length ? '<small>' + x[1].join(' · ') + '</small>' : '') + '</span><span aria-hidden="true">›</span></a>';
+      }).join('');
+    };
+    draw();
+    if (typeof MutationObserver !== 'undefined') new MutationObserver(draw).observe(table, { childList: true });
+  };
+  // 넣은 값은 주소의 '#' 뒤에 둬요: '?' 뒤의 글은 그 주소를 열 때 쪽을 주는 서버로 가지만 '#' 뒤는 브라우저 밖으로 나가지 않아요.
+  // 앞서 나눈 주소('?wage=…')도 그대로 읽어요.
+  B.query = function () { var h = String(location.hash || '').slice(1); return new URLSearchParams(h.indexOf('=') > 0 ? h : location.search); };
+  // 입력값을 주소 꼬리에 두어 '결과 보내기'로 나눠요.
   B.keep = function (ids, chipBoxes) {
-    var q = new URLSearchParams(location.search);
+    var q = B.query();
     ids.forEach(function (id) {
       var el = B.$(id); if (!el || !q.has(id)) return;
       if (el.type === 'checkbox') el.checked = q.get(id) === '1';
@@ -927,7 +1002,7 @@
         var p = new URLSearchParams();
         ids.forEach(function (id) { var el = B.$(id); if (!el) return; var v = el.type === 'checkbox' ? (el.checked ? '1' : '0') : String(el.value).replace(/,/g, ''); if (v !== '') p.set(id, v); });
         Object.keys(chipBoxes || {}).forEach(function (k) { var v = chipBoxes[k].get(); if (v != null) p.set(k, v); });
-        try { history.replaceState(null, '', location.pathname + '?' + p.toString()); } catch (e) {}
+        try { history.replaceState(null, '', location.pathname + '#' + p.toString()); } catch (e) {}
       }, 250);
     };
   };
@@ -1002,37 +1077,41 @@
       sync();
     }
     btn.addEventListener('click', function () {
-      var u = location.href;
-      if (navigator.share) navigator.share({ title: title, url: u }).catch(function () {});
-      else if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { msg.textContent = '링크를 복사했어요. 카톡에 붙여 넣어 보내요.'; }, function () { msg.textContent = '복사하지 못했어요. 주소창의 주소를 복사해 주세요.'; });
+      // 받는 분이 열지 않아도 답을 알게 '무엇: 얼마'를 글로 같이 보내요. 주소에는 그 답이 나온 값이 다 들어 있어요.
+      var u = location.href, head = card && card.querySelector('#head'), say = title + (big ? '\n' + (head && head.textContent.trim() ? head.textContent.trim() + ' ' : '') + big.textContent.trim() : '');
+      if (navigator.share) navigator.share({ title: title, text: say, url: u }).catch(function () {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(say + '\n' + u).then(function () { msg.textContent = '링크를 복사했어요. 카톡에 붙여 넣어 보내요.'; }, function () { msg.textContent = '복사하지 못했어요. 주소창의 주소를 복사해 주세요.'; });
       else msg.textContent = '주소창의 주소를 복사해 보내요.';
     });
   };
 
-  // 밤낮은 Android 앱이에요. 아이폰·아이패드에서는 받기 단추 자리에 한 줄로 알리고, 이 사이트에서 바로 쓰는 곳으로 이어요.
+  // 아이폰 앱이 2027-01-02에 앱스토어에 나왔어요: 아이폰 · 아이패드에서는 받기 단추가 앱스토어로 가요.
+  // 두 스토어 단추를 나란히 둔 쪽(data-apple이 있는 첫 쪽과 앱 쪽)은 그 휴대폰의 것만 남기고, 단추가 하나인 쪽은 그 단추가 갈 곳을 바꿔요. 컴퓨터에는 적힌 그대로예요.
+  B.APPLE = 'https://apps.apple.com/kr/app/id6851518287';
   B.ios = function (ua, touch) { return /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && touch > 1); };
-  B.iosNote = function (a) {
-    var onShift = /\/shift\/$/.test(location.pathname), p = document.createElement('p');
-    p.className = 'ios-note';
-    p.innerHTML = '아이폰 앱은 애플의 심사를 받고 있어요. 그동안 아이폰에서는 ' + (onShift ? '이 달력을 홈 화면에 더해 매일 오늘 근무를 봐요.' : '<a href="' + B.base + 'shift/">교대 근무 달력</a>과 계산기를 여기서 바로 써요.');
-    a.replaceWith(p);
+  B.onIos = typeof navigator !== 'undefined' && B.ios(navigator.userAgent || '', navigator.maxTouchPoints || 0);
+  B.getLink = function (a) { return B.onIos ? B.APPLE : B.playLink(a.dataset.play, a.dataset.medium); };
+  B.stores = function () {
+    var two = function (a) { return a.parentElement && a.parentElement.querySelector('a[data-apple]'); };
+    if (B.onIos) document.querySelectorAll('a[data-play]').forEach(function (a) {
+      if (two(a)) { two(a).classList.remove('light', 'line'); a.remove(); return; }
+      a.childNodes.forEach(function (n) { if (n.nodeType === 3) n.data = n.data.replace('Google Play', 'App Store'); });
+    });
+    else if (/Android/.test(navigator.userAgent)) document.querySelectorAll('a[data-apple]').forEach(function (a) { a.remove(); });
   };
 
   if (!hasDoc) return;
-  // 첫 쪽은 이 글을 쪽을 다 읽은 뒤에 끼워 불러요: 그때는 DOMContentLoaded가 이미 지나갔을 수 있으니 이 글을 다 읽은 바로 뒤에 해요.
+  // 첫 쪽은 이 글을 쪽을 다 읽은 뒤에 끼워 불러요(첫 화면을 먼저 그리게): 그때는 DOMContentLoaded가 이미 지나갔을 수 있으니 이 글을 다 읽은 바로 뒤에 해요(아래의 B.ui까지 생긴 뒤).
+  // 쪽 안에 적힌 글(defer든 아니든)은 전처럼 DOMContentLoaded에. 끼워 넣은 글은 defer가 아니고, 그때 쪽은 이미 다 읽혔어요(readyState가 loading이 아님).
   var me = document.currentScript, late = !!me && !me.defer && document.readyState !== 'loading';
   var ready = function (f) { if (late) Promise.resolve().then(f); else document.addEventListener('DOMContentLoaded', f); };
   ready(function () {
-    if (B.ios(navigator.userAgent, navigator.maxTouchPoints || 0)) {
-      document.documentElement.classList.add('ios');
-      document.querySelectorAll('a[data-play]').forEach(function (a) {
-        if (a.closest('.dock') || a.classList.contains('get') || a.classList.contains('app-line')) a.hidden = true; else if (!a.closest('.ios-skip')) B.iosNote(a);
-      });
-      var dk = document.getElementById('dock'); if (dk) dk.hidden = true;
-    }
+    B.stores();
     B.relink();
+    if (B.onIos) document.documentElement.classList.add('ios', 'stores'); // 첫 쪽은 이 표시가 설 때까지 Play로 가는 단추를 감춰 둬요(front/src/base.css)
+    B.laws();
     // 받기를 누르는 그때의 설정을 실어요(계산하며 바뀐 시급·순서).
-    document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[data-play]'); if (a) { a.href = B.playLink(a.dataset.play, a.dataset.medium); if (typeof fetch === 'function') B.pageSend(location, document, fetch.bind(G), null, typeof navigator !== 'undefined' ? navigator : null, pgStore, 'app_get'); } }, true);
+    document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[data-play]'); if (a) { a.href = B.getLink(a); if (typeof fetch === 'function') B.pageSend(location, document, fetch.bind(G), null, typeof navigator !== 'undefined' ? navigator : null, pgStore, 'app_get'); } }, true);
     document.querySelectorAll('input[data-money]').forEach(B.money);
     B.ui();
   });
